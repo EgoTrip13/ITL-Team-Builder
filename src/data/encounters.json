@@ -1,0 +1,1219 @@
+[
+  {
+    "id": "campaign_normal",
+    "name": "Campaign (Normal)",
+    "subtitle": "Story Progression • 4-Unit Squad",
+    "mode": "Campaign",
+    "teamSize": 4,
+    "element": "Neutral",
+    "accuracyTarget": 50,
+    "immunities": [],
+    "traps": [],
+    "priorities": [
+      { "kind": "tag", "value": "AoE", "weight": 14, "reason": "Clears multi-wave campaign trash quickly" },
+      { "kind": "tag", "value": "DEF Down", "weight": 12, "reason": "Amplifies wave & stage boss clear speed" },
+      { "kind": "subRole", "value": "Healer", "weight": 15, "reason": "Keeps frontline alive across 3 waves" },
+      { "kind": "subRole", "value": "Shielder", "weight": 10, "reason": "Prevents burst deaths on stage bosses" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "sustain",
+        "label": "Sustain (Healer or Shielder)",
+        "kind": "subRole",
+        "anyOf": ["Healer", "Shielder"],
+        "severity": "critical",
+        "explanation": "Campaign stages punish zero-sustain squads across consecutive waves."
+      },
+      {
+        "id": "wave_clear",
+        "label": "AoE Wave Clear",
+        "kind": "tag",
+        "anyOf": ["AoE"],
+        "severity": "warning",
+        "explanation": "At least one AoE attacker prevents slow single-target wave stalls."
+      }
+    ],
+    "strategySummary": "Run a classic balanced 4-unit core (1 Tank, 1 Melee DPS, 1 Ranged DPS, 1 Healer/Support). AoE damage + DEF Down carries early chapters smoothly."
+  },
+  {
+    "id": "campaign_insane",
+    "name": "Campaign (Insane)",
+    "subtitle": "High-Scaling Story • ~100 Accuracy Check",
+    "mode": "Campaign",
+    "teamSize": 4,
+    "element": "Neutral",
+    "accuracyTarget": 100,
+    "immunities": [],
+    "traps": [],
+    "priorities": [
+      { "kind": "tag", "value": "DEF Down", "weight": 16, "reason": "Breaks high Insane enemy armor scaling" },
+      { "kind": "tag", "value": "Weaken", "weight": 14, "reason": "Multiplies team DPS against bulky elites" },
+      { "kind": "tag", "value": "Shield", "weight": 14, "reason": "Absorbs Insane burst spikes on wave entry" },
+      { "kind": "tag", "value": "Cleanse", "weight": 10, "reason": "Clears lethal Insane debuffs before boss nukes" },
+      { "kind": "tag", "value": "Launch", "weight": 10, "reason": "Crowd control stops deadly elite wave casts" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "sustain",
+        "label": "Strong Sustain (Healer + Shielder)",
+        "kind": "subRole",
+        "anyOf": ["Healer", "Shielder"],
+        "severity": "critical",
+        "explanation": "Insane waves hit hard enough to wipe unprotected DPS within seconds."
+      },
+      {
+        "id": "core_debuff",
+        "label": "Core Damage Debuff (DEF Down / Weaken)",
+        "kind": "tag",
+        "anyOf": ["DEF Down", "Weaken"],
+        "severity": "warning",
+        "explanation": "Insane bosses require DEF Down or Weaken to beat enrage/attrition timers."
+      }
+    ],
+    "strategySummary": "Requires ~100 Accuracy on neutral debuffers and reliable mitigation (Shields + Heals). Crowd control (Launch/Shock) works well on waves."
+  },
+  {
+    "id": "arena_standard",
+    "name": "Arena (Offense)",
+    "subtitle": "4v4 PvP • Speed, Control & Burst Meta",
+    "mode": "Arena",
+    "teamSize": 4,
+    "element": "Neutral",
+    "accuracyTarget": 180,
+    "immunities": [],
+    "traps": [],
+    "priorities": [
+      { "kind": "tag", "value": "Speed Up", "weight": 20, "reason": "First-turn initiative decides Arena matches" },
+      { "kind": "tag", "value": "Immunity", "weight": 18, "reason": "Blocks enemy Launch/Shock opener combos" },
+      { "kind": "tag", "value": "Launch", "weight": 16, "reason": "Interrupts enemy carries before they cast" },
+      { "kind": "tag", "value": "Shock", "weight": 15, "reason": "Locks down priority targets" },
+      { "kind": "tag", "value": "Buff Strip", "weight": 15, "reason": "Strips enemy Immunity and Shields" },
+      { "kind": "tag", "value": "AoE", "weight": 14, "reason": "Cleaves opposing backline rapidly" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "arena_control_or_speed",
+        "label": "Speed Boost or Hard Control",
+        "kind": "tag",
+        "anyOf": ["Speed Up", "Launch", "Shock"],
+        "severity": "warning",
+        "explanation": "Without turn-order control or disruption, faster defense teams wipe your carries first."
+      },
+      {
+        "id": "arena_protection",
+        "label": "Immunity, Cleanse, or Team Shield",
+        "kind": "tag",
+        "anyOf": ["Immunity", "Cleanse", "Shield"],
+        "severity": "warning",
+        "explanation": "Protects your nukers against opposing control openers."
+      }
+    ],
+    "strategySummary": "Prioritize Speed Up, Immunity, Buff Strip, and AoE cleave or Launch/Shock lockdown. Paragon Relic sets shine on Supports."
+  },
+  {
+    "id": "spire_fire",
+    "name": "Fire Spire",
+    "subtitle": "Elemental Tower • Fire Invokers Only",
+    "mode": "Spire",
+    "teamSize": 4,
+    "element": "Fire",
+    "requiredElement": "Fire",
+    "stagePreset": "spire_5",
+    "defaultStageId": "floors_21_40",
+    "accuracyTarget": 110,
+    "immunities": [],
+    "traps": [],
+    "priorities": [
+      { "kind": "tag", "value": "Burn", "weight": 14, "reason": "Strong Fire faction synergy across spire floors" },
+      { "kind": "tag", "value": "DEF Down", "weight": 15, "reason": "Speeds up high-floor boss kills" },
+      { "kind": "subRole", "value": "Healer", "weight": 18, "reason": "Sustain is scarce inside mono-element Spires" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "sustain",
+        "label": "Fire Sustain (Heal or Shield)",
+        "kind": "subRole",
+        "anyOf": ["Healer", "Shielder"],
+        "severity": "critical",
+        "explanation": "Higher Fire Spire floors punish mono-Fire squads lacking healing or shields."
+      }
+    ],
+    "strategySummary": "Strictly locked to Fire Invokers. Pick your floor range to scale Accuracy & Resistance targets."
+  },
+  {
+    "id": "spire_water",
+    "name": "Water Spire",
+    "subtitle": "Elemental Tower • Water Invokers Only",
+    "mode": "Spire",
+    "teamSize": 4,
+    "element": "Water",
+    "requiredElement": "Water",
+    "stagePreset": "spire_5",
+    "defaultStageId": "floors_21_40",
+    "accuracyTarget": 110,
+    "immunities": [],
+    "traps": [],
+    "priorities": [
+      { "kind": "tag", "value": "RES Down", "weight": 14, "reason": "Guarantees Slow/Freeze and DEF Down land" },
+      { "kind": "tag", "value": "Slow", "weight": 12, "reason": "Reduces incoming wave pressure" },
+      { "kind": "subRole", "value": "Healer", "weight": 18, "reason": "Anchors mono-Water sustain" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "sustain",
+        "label": "Water Sustain (Heal or Shield)",
+        "kind": "subRole",
+        "anyOf": ["Healer", "Shielder"],
+        "severity": "critical",
+        "explanation": "Mono-Water Spire floors require steady healing or shields."
+      }
+    ],
+    "strategySummary": "Strictly locked to Water Invokers. Pair Water shields/heals with AoE control and DEF/RES Down."
+  },
+  {
+    "id": "spire_earth",
+    "name": "Earth Spire",
+    "subtitle": "Elemental Tower • Earth Invokers Only",
+    "mode": "Spire",
+    "teamSize": 4,
+    "element": "Earth",
+    "requiredElement": "Earth",
+    "stagePreset": "spire_5",
+    "defaultStageId": "floors_21_40",
+    "accuracyTarget": 110,
+    "immunities": [],
+    "traps": [],
+    "priorities": [
+      { "kind": "tag", "value": "Heal", "weight": 16, "reason": "Earth excels at bruiser attrition fights" },
+      { "kind": "tag", "value": "Poison", "weight": 12, "reason": "Melts high-HP Spire bosses" },
+      { "kind": "tag", "value": "DEF Down", "weight": 15, "reason": "Accelerates floor clear speed" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "sustain",
+        "label": "Earth Sustain (Healer/Shielder)",
+        "kind": "subRole",
+        "anyOf": ["Healer", "Shielder"],
+        "severity": "critical",
+        "explanation": "Ruthos and Droviss carry deep Earth Spire floors."
+      }
+    ],
+    "strategySummary": "Strictly locked to Earth Invokers. Ruthos + Droviss anchor frontline mitigation and HP-scaling heals."
+  },
+  {
+    "id": "spire_wind",
+    "name": "Wind Spire",
+    "subtitle": "Elemental Tower • Wind Invokers Only",
+    "mode": "Spire",
+    "teamSize": 4,
+    "element": "Wind",
+    "requiredElement": "Wind",
+    "stagePreset": "spire_5",
+    "defaultStageId": "floors_21_40",
+    "accuracyTarget": 110,
+    "immunities": [],
+    "traps": [],
+    "priorities": [
+      { "kind": "tag", "value": "Speed Up", "weight": 16, "reason": "Out-tempos enemy spire waves" },
+      { "kind": "tag", "value": "Weaken", "weight": 14, "reason": "Boosts Wind multi-hit carry output" },
+      { "kind": "subRole", "value": "Healer", "weight": 16, "reason": "Keeps squishy Wind carries healthy" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "sustain",
+        "label": "Wind Sustain",
+        "kind": "subRole",
+        "anyOf": ["Healer", "Shielder"],
+        "severity": "critical",
+        "explanation": "Wind carries are fragile without a dedicated healer or shielder."
+      }
+    ],
+    "strategySummary": "Strictly locked to Wind Invokers. Leverage Speed Up and high-tempo multi-hit carries."
+  },
+  {
+    "id": "spire_light",
+    "name": "Light Spire",
+    "subtitle": "Elemental Tower • Light Invokers Only",
+    "mode": "Spire",
+    "teamSize": 4,
+    "element": "Light",
+    "requiredElement": "Light",
+    "stagePreset": "spire_5",
+    "defaultStageId": "floors_21_40",
+    "accuracyTarget": 115,
+    "immunities": [],
+    "traps": [],
+    "priorities": [
+      { "kind": "tag", "value": "Shield", "weight": 16, "reason": "Light shields absorb massive Spire hits" },
+      { "kind": "tag", "value": "Cleanse", "weight": 14, "reason": "Neutralizes Dark corruption floors" },
+      { "kind": "tag", "value": "DEF Down", "weight": 15, "reason": "Pushes Light burst damage" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "sustain",
+        "label": "Light Sustain (Shield/Heal)",
+        "kind": "subRole",
+        "anyOf": ["Healer", "Shielder"],
+        "severity": "critical",
+        "explanation": "Light shields and cleansers anchor deep Light Spire clears."
+      }
+    ],
+    "strategySummary": "Strictly locked to Light Invokers. Light excels at shields, cleanses, and burst nukes."
+  },
+  {
+    "id": "spire_dark",
+    "name": "Dark Spire",
+    "subtitle": "Elemental Tower • Dark Invokers Only",
+    "mode": "Spire",
+    "teamSize": 4,
+    "element": "Dark",
+    "requiredElement": "Dark",
+    "stagePreset": "spire_5",
+    "defaultStageId": "floors_21_40",
+    "accuracyTarget": 115,
+    "immunities": [],
+    "traps": [],
+    "priorities": [
+      { "kind": "tag", "value": "Weaken", "weight": 16, "reason": "Dark debuffers stack multiplicative damage" },
+      { "kind": "tag", "value": "RES Down", "weight": 14, "reason": "Ensures heavy Dark debuff chains land" },
+      { "kind": "subRole", "value": "Healer", "weight": 16, "reason": "Prevents attrition wipes on boss waves" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "sustain",
+        "label": "Dark Sustain",
+        "kind": "subRole",
+        "anyOf": ["Healer", "Shielder"],
+        "severity": "critical",
+        "explanation": "Dark teams deal huge damage but need healing or shields to survive high floors."
+      }
+    ],
+    "strategySummary": "Strictly locked to Dark Invokers. Stack Weaken, DEF Down, and sustained healing."
+  },
+  {
+    "id": "clan_sorgott",
+    "name": "Sorgott, the Crypt King",
+    "subtitle": "Clan Boss • Accessory Farm • Stages 1–20",
+    "mode": "Clan Boss",
+    "teamSize": 5,
+    "element": "Fire",
+    "stagePreset": "standard_20",
+    "defaultStageId": "stage_10",
+    "stageElements": [
+      "Fire", "Earth", "Wind", "Water", "Fire", "Earth", "Wind", "Water", "Fire", "Earth",
+      "Wind", "Water", "Fire", "Earth", "Wind", "Water", "Fire", "Earth", "Wind", "Water"
+    ],
+    "accuracyTarget": 174,
+    "resistanceTarget": 160,
+    "immunities": ["Control"],
+    "corruptions": ["Manaburn", "Crush"],
+    "traps": [
+      {
+        "type": "control_immune",
+        "severity": "medium_penalty",
+        "penaltyPoints": 18,
+        "label": "Control Immune",
+        "description": "Sorgott is immune to Launch and Shock; pure crowd-control kits lose major value."
+      }
+    ],
+    "priorities": [
+      { "kind": "tag", "value": "Cleanse", "weight": 26, "reason": "Clears debuffs so Sorgott's Despair Feast doesn't spike his DEF" },
+      { "kind": "tag", "value": "Immunity", "weight": 20, "reason": "Blocks incoming debuffs & Manaburn/Crush" },
+      { "kind": "tag", "value": "AoE", "weight": 18, "reason": "Clears continuous Crypt Rat swarms" },
+      { "kind": "tag", "value": "DEF Down", "weight": 20, "reason": "Essential for maximizing Clan Boss damage chests" },
+      { "kind": "tag", "value": "Weaken", "weight": 20, "reason": "Multiplies full 5-unit damage output" },
+      { "kind": "tag", "value": "Shield", "weight": 14, "reason": "Mitigates MAX HP-based damage that bypasses DEF" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "sorgott_cleanse",
+        "label": "Debuff Cleanse or Immunity",
+        "kind": "tag",
+        "anyOf": ["Cleanse", "Immunity"],
+        "severity": "critical",
+        "explanation": "Sorgott's Defense grows with every debuff on your team—bring Cleanse or Immunity."
+      },
+      {
+        "id": "sorgott_dmg_debuff",
+        "label": "DEF Down or Weaken",
+        "kind": "tag",
+        "anyOf": ["DEF Down", "Weaken"],
+        "severity": "critical",
+        "explanation": "Without DEF Down or Weaken, Clan Boss damage falls far short of top Accessory chests."
+      },
+      {
+        "id": "sorgott_sustain",
+        "label": "Dedicated Healer",
+        "kind": "subRole",
+        "anyOf": ["Healer"],
+        "severity": "critical",
+        "explanation": "Long Clan Boss timers require reliable sustained healing."
+      }
+    ],
+    "strategySummary": "Stages 1–20 rotate Fire/Earth/Wind/Water. Bring Cleanse/Immunity (prevents Despair Feast DEF scaling), AoE for Crypt Rats, HP/Shield sustain (damage bypasses DEF), plus DEF Down + Weaken."
+  },
+  {
+    "id": "clan_sedula",
+    "name": "Sedula, the Abyssal Tyrant",
+    "subtitle": "Clan Boss • Daily UTC Rotation • Easy–Nightmare",
+    "mode": "Clan Boss",
+    "teamSize": 5,
+    "element": "Water",
+    "rotatableElement": true,
+    "stagePreset": "sedula_5",
+    "defaultStageId": "hard",
+    "accuracyTarget": 380,
+    "resistanceTarget": 370,
+    "immunities": ["Control"],
+    "corruptions": [],
+    "traps": [
+      {
+        "type": "burn_immune",
+        "severity": "medium_penalty",
+        "penaltyPoints": 28,
+        "label": "Avoid Burn/Bleed Reliance",
+        "description": "Sedula punishes Burn & Bleed reliant teams; focus on raw direct DPS & AoE."
+      },
+      {
+        "type": "bleed_immune",
+        "severity": "medium_penalty",
+        "penaltyPoints": 26,
+        "label": "Avoid Bleed Reliance",
+        "description": "Sedula favors direct damage bursts & Tentacle AoE over Bleed."
+      },
+      {
+        "type": "control_immune",
+        "severity": "medium_penalty",
+        "penaltyPoints": 18,
+        "label": "Control Immune",
+        "description": "Sedula ignores Launch and Shock effects."
+      }
+    ],
+    "priorities": [
+      { "kind": "tag", "value": "Immunity", "weight": 24, "reason": "Blocks Sedula's ACC Down and debuff spread" },
+      { "kind": "tag", "value": "AoE", "weight": 22, "reason": "Clears Crusher/Spitter/Slicer Tentacles before they sink your Ship" },
+      { "kind": "tag", "value": "Weaken", "weight": 22, "reason": "Mandatory multiplier for Abyssal damage thresholds" },
+      { "kind": "tag", "value": "DEF Down", "weight": 22, "reason": "Cuts through Sedula's high armor" },
+      { "kind": "tag", "value": "Single Target Burst", "weight": 18, "reason": "Breaks Standard Clam fast and nukes Sedula when she rises" },
+      { "kind": "tag", "value": "Shield", "weight": 14, "reason": "Protects carries during Tentacle Rave" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "sedula_debuffs",
+        "label": "DEF Down + Weaken / RES Down",
+        "kind": "tag",
+        "anyOf": ["DEF Down", "Weaken", "RES Down"],
+        "severity": "critical",
+        "explanation": "Sedula scales from 310 ACC (Easy/Normal) up to 635 ACC (Nightmare); bring core damage debuffs."
+      },
+      {
+        "id": "sedula_aoe",
+        "label": "AoE Tentacle Clear",
+        "kind": "tag",
+        "anyOf": ["AoE"],
+        "severity": "warning",
+        "explanation": "Tentacles sink your Ship if left alive—bring AoE cleave."
+      }
+    ],
+    "strategySummary": "No Corruptions (don't bring Tolerance gear). Rotates element daily at 00:00 UTC. Bring Immunity, AoE to clear Tentacles, fast burst for the Clam, and direct damage (avoid Burn/Bleed reliance)."
+  },
+  {
+    "id": "relic_ulgorim",
+    "name": "Ulgorim, the Horde King",
+    "subtitle": "Relic Boss • Heal Totems • Stages 1–20",
+    "mode": "Relic Boss",
+    "teamSize": 5,
+    "element": "Earth",
+    "stagePreset": "standard_20",
+    "defaultStageId": "stage_10",
+    "stageElements": [
+      "Earth", "Wind", "Water", "Fire", "Earth", "Wind", "Water", "Fire", "Earth", "Wind",
+      "Water", "Fire", "Earth", "Wind", "Water", "Fire", "Earth", "Wind", "Water", "Fire"
+    ],
+    "accuracyTarget": 174,
+    "resistanceTarget": 160,
+    "immunities": ["Control"],
+    "corruptions": ["Blight", "Daze"],
+    "traps": [
+      {
+        "type": "control_immune",
+        "severity": "medium_penalty",
+        "penaltyPoints": 16,
+        "label": "Control Immune",
+        "description": "Ulgorim resists standard Launch/Shock lockdowns."
+      }
+    ],
+    "priorities": [
+      { "kind": "tag", "value": "Heal Reduction", "weight": 34, "reason": "Shuts down Ulgorim's Heal Totems & self-healing (Pyla, Ruthos, Ballus shine)" },
+      { "kind": "class", "value": "Ranged Attacker", "weight": 14, "reason": "Ranged Invokers safely burn Ancestral & Power Totems" },
+      { "kind": "tag", "value": "Cleanse", "weight": 18, "reason": "Removes Blight and Daze Corruptions" },
+      { "kind": "tag", "value": "DEF Down", "weight": 18, "reason": "Accelerates burn-down between invincible Warchant channels" },
+      { "kind": "tag", "value": "Weaken", "weight": 16, "reason": "Boosts total raid DPS" },
+      { "kind": "tag", "value": "AoE", "weight": 12, "reason": "Clears Ancestral & Power Totems quickly" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "ulgorim_heal_red",
+        "label": "Heal Reduction",
+        "kind": "tag",
+        "anyOf": ["Heal Reduction"],
+        "severity": "critical",
+        "explanation": "Ulgorim rapidly regenerates HP without consistent Heal Reduction (e.g., Pyla, Ruthos, Ballus)."
+      },
+      {
+        "id": "ulgorim_cleanse",
+        "label": "Cleanse / Immunity for Blight & Daze",
+        "kind": "tag",
+        "anyOf": ["Cleanse", "Immunity"],
+        "severity": "warning",
+        "explanation": "Daze and Blight corruptions cripple team healing and cast speed (Tolerance turns negative at Stage 11+)."
+      }
+    ],
+    "strategySummary": "Stages 1–20 rotate Earth/Wind/Water/Fire. Heal Reduction is #1 priority for Heal Totems. Bring Ranged DPS, Cleanse for Blight/Daze, and hit the selected stage's ACC target."
+  },
+  {
+    "id": "relic_althar",
+    "name": "Althar, the Bone Lich",
+    "subtitle": "Relic Boss • Anti-Bleed Trap • Stages 1–20",
+    "mode": "Relic Boss",
+    "teamSize": 5,
+    "element": "Wind",
+    "stagePreset": "standard_20",
+    "defaultStageId": "stage_10",
+    "stageElements": [
+      "Wind", "Water", "Fire", "Earth", "Wind", "Water", "Fire", "Earth", "Wind", "Water",
+      "Fire", "Earth", "Wind", "Water", "Fire", "Earth", "Wind", "Water", "Fire", "Earth"
+    ],
+    "accuracyTarget": 174,
+    "resistanceTarget": 160,
+    "immunities": ["Control", "Bleed"],
+    "corruptions": ["Fatigue", "Crush"],
+    "traps": [
+      {
+        "type": "bleed_immune",
+        "severity": "hard_penalty",
+        "penaltyPoints": 52,
+        "label": "Bloodless (Anti-Bleed!)",
+        "description": "Any Bleed cast on Althar grants him 10 seconds of Invincibility — never bring Bleed!"
+      },
+      {
+        "type": "control_immune",
+        "severity": "medium_penalty",
+        "penaltyPoints": 16,
+        "label": "Control Immune",
+        "description": "Althar cannot be stunned/launched."
+      }
+    ],
+    "priorities": [
+      { "kind": "tag", "value": "AoE", "weight": 22, "reason": "Wipes Althar's revived Undead Minions before they overwhelm you" },
+      { "kind": "tag", "value": "Cleanse", "weight": 20, "reason": "Strips Fatigue and Crush debuffs" },
+      { "kind": "tag", "value": "Immunity", "weight": 16, "reason": "Prevents Fatigue/Crush application during add waves" },
+      { "kind": "tag", "value": "DEF Down", "weight": 18, "reason": "Speeds up boss + minion burst windows" },
+      { "kind": "tag", "value": "Shield", "weight": 14, "reason": "Buffers necrotic AoE waves" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "althar_aoe",
+        "label": "Reliable AoE Damage",
+        "kind": "tag",
+        "anyOf": ["AoE"],
+        "severity": "critical",
+        "explanation": "Leaving Althar's undead minions alive causes overwhelming damage spikes."
+      },
+      {
+        "id": "althar_cleanse",
+        "label": "Cleanse or Immunity",
+        "kind": "tag",
+        "anyOf": ["Cleanse", "Immunity"],
+        "severity": "warning",
+        "explanation": "Removes Althar's Fatigue & Crush corruptions."
+      }
+    ],
+    "strategySummary": "HARD RULE: Never bring Bleed (triggers 10s Invincibility via Bloodless). Stages 1–20 rotate Wind/Water/Fire/Earth. Bring strong AoE for undead summons, high direct burst, and Cleanse/Immunity."
+  },
+  {
+    "id": "relic_sakiel",
+    "name": "Sakiel, the Fallen Angel",
+    "subtitle": "Relic Boss • Anti-Burn & Anti-Bleed • Stages 1–20",
+    "mode": "Relic Boss",
+    "teamSize": 5,
+    "element": "Water",
+    "stagePreset": "standard_20",
+    "defaultStageId": "stage_10",
+    "stageElements": [
+      "Water", "Fire", "Earth", "Wind", "Water", "Earth", "Wind", "Water", "Fire", "Earth",
+      "Wind", "Water", "Fire", "Earth", "Wind", "Water", "Fire", "Earth", "Wind", "Water"
+    ],
+    "accuracyTarget": 174,
+    "resistanceTarget": 160,
+    "immunities": ["Control"],
+    "corruptions": ["Bloodrot", "Mana Shock"],
+    "traps": [
+      {
+        "type": "burn_accelerates_boss",
+        "severity": "hard_penalty",
+        "penaltyPoints": 55,
+        "label": "Burn Accelerates Sakiel!",
+        "description": "Sakiel takes 50% less Burn damage AND speeds up his skills on Burn ticks — avoid Burn specialists like Kalix!"
+      },
+      {
+        "type": "bleed_immune",
+        "severity": "hard_penalty",
+        "penaltyPoints": 46,
+        "label": "Bleed Accelerates Sakiel!",
+        "description": "Sakiel takes 50% less Bleed damage and brings his skills back faster — avoid Bleed!"
+      },
+      {
+        "type": "control_immune",
+        "severity": "medium_penalty",
+        "penaltyPoints": 16,
+        "label": "Control Immune",
+        "description": "Sakiel is immune to Launch and Shock."
+      }
+    ],
+    "priorities": [
+      { "kind": "tag", "value": "Buff Strip", "weight": 24, "reason": "Blocks and strips Sakiel's lethal self-buffs across both phases" },
+      { "kind": "tag", "value": "Heal Reduction", "weight": 18, "reason": "Shuts down Sakiel's Demon phase sustain" },
+      { "kind": "tag", "value": "DEF Down", "weight": 20, "reason": "Core multiplier for clean direct burst" },
+      { "kind": "tag", "value": "Weaken", "weight": 18, "reason": "Boosts direct-damage carries" },
+      { "kind": "tag", "value": "Shield", "weight": 18, "reason": "Absorbs Fallen Angel judgment nukes" },
+      { "kind": "tag", "value": "Cleanse", "weight": 16, "reason": "Cleanses Bloodrot & Mana Shock stacks" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "sakiel_sustain",
+        "label": "Shield + Healer Mitigation",
+        "kind": "tag",
+        "anyOf": ["Shield", "Heal"],
+        "severity": "critical",
+        "explanation": "Sakiel's 2-phase fight punishes teams without strong shields and healing."
+      },
+      {
+        "id": "sakiel_strip_or_debuff",
+        "label": "Buff Strip or Heal Reduction",
+        "kind": "tag",
+        "anyOf": ["Buff Strip", "Heal Reduction", "DEF Down"],
+        "severity": "warning",
+        "explanation": "Bring Buff Strip, Heal Reduction, and high RES so Sakiel can't steal your buffs."
+      }
+    ],
+    "strategySummary": "HARD RULE: Do NOT bring Burn or Bleed (both deal 50% less damage and speed up his skills!). Stages 1–20 rotate Water/Fire/Earth/Wind. Favor direct burst, Buff Strip, Heal Reduction, and high RES."
+  },
+  {
+    "id": "crest_yskara",
+    "name": "Yskara, the Frost Sovereign",
+    "subtitle": "Crest Boss • Melee +100% ATK • Stages 1–20",
+    "mode": "Crest Boss",
+    "teamSize": 5,
+    "element": "Water",
+    "stagePreset": "standard_20",
+    "defaultStageId": "stage_10",
+    "stageElements": [
+      "Water", "Fire", "Earth", "Wind", "Water", "Fire", "Earth", "Wind", "Water", "Fire",
+      "Earth", "Wind", "Water", "Fire", "Earth", "Wind", "Water", "Fire", "Earth", "Wind"
+    ],
+    "accuracyTarget": 174,
+    "resistanceTarget": 160,
+    "immunities": ["Control"],
+    "corruptions": ["Fatigue", "Frost"],
+    "traps": [
+      {
+        "type": "non_melee_slowed",
+        "severity": "hard_penalty",
+        "penaltyPoints": 34,
+        "label": "Blizzard Slows Non-Melee",
+        "description": "Yskara's Blizzard slows non-melee attackers while Melee Attackers gain +100% ATK vs Heart of Ice!"
+      },
+      {
+        "type": "control_immune",
+        "severity": "medium_penalty",
+        "penaltyPoints": 15,
+        "label": "Control Immune",
+        "description": "Yskara cannot be crowd-controlled."
+      }
+    ],
+    "priorities": [
+      { "kind": "class", "value": "Melee Attacker", "weight": 30, "reason": "Melee Attackers get +100% ATK and bypass Blizzard's ranged slow" },
+      { "kind": "tag", "value": "Cleanse", "weight": 22, "reason": "Clears Frost and Fatigue Corruptions" },
+      { "kind": "tag", "value": "Speed Up", "weight": 18, "reason": "Boosts Move/Skill SPD to reach Frost Shards & Heart of Ice" },
+      { "kind": "tag", "value": "DEF Down", "weight": 18, "reason": "Maximizes Melee burst damage" },
+      { "kind": "tag", "value": "Weaken", "weight": 16, "reason": "Amplifies frontline melee stack" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "yskara_melee",
+        "label": "Melee DPS Core",
+        "kind": "class",
+        "anyOf": ["Melee Attacker"],
+        "severity": "critical",
+        "explanation": "Melee Attackers receive +100% ATK and avoid Yskara's ranged slow."
+      },
+      {
+        "id": "yskara_cleanse",
+        "label": "Cleanse / Immunity for Frost & Fatigue",
+        "kind": "tag",
+        "anyOf": ["Cleanse", "Immunity"],
+        "severity": "warning",
+        "explanation": "Frost and Fatigue drain skill cadence unless cleansed."
+      }
+    ],
+    "strategySummary": "Stages 1–20 rotate Water/Fire/Earth/Wind. Stack Melee Attackers (+100% ATK, immune to Blizzard slow), destroy the Heart of Ice so Yskara can't revive, and bring Cleanse/Speed Up."
+  },
+  {
+    "id": "crest_pentiax",
+    "name": "Pentiax, the Corrupted Dragon",
+    "subtitle": "Titan Spark Boss • Mindfog & Nightmare • Stages 1–20",
+    "mode": "Crest Boss",
+    "teamSize": 5,
+    "element": "Earth",
+    "stagePreset": "standard_20",
+    "defaultStageId": "stage_10",
+    "stageElements": [
+      "Earth", "Wind", "Water", "Fire", "Earth", "Wind", "Water", "Fire", "Earth", "Wind",
+      "Water", "Fire", "Earth", "Wind", "Water", "Fire", "Earth", "Wind", "Water", "Fire"
+    ],
+    "accuracyTarget": 174,
+    "resistanceTarget": 160,
+    "immunities": ["Control"],
+    "corruptions": ["Mindfog", "Nightmare"],
+    "traps": [
+      {
+        "type": "control_immune",
+        "severity": "medium_penalty",
+        "penaltyPoints": 15,
+        "label": "Control Immune",
+        "description": "Pentiax ignores Launch and Shock."
+      }
+    ],
+    "priorities": [
+      { "kind": "tag", "value": "Immunity", "weight": 28, "reason": "Blocks Mindfog and Nightmare debuffs before they land" },
+      { "kind": "tag", "value": "Cleanse", "weight": 24, "reason": "Purges Voidfire & Soulburn stacks" },
+      { "kind": "subRole", "value": "Healer", "weight": 20, "reason": "Sustains squad through Roar of the Eternal" },
+      { "kind": "tag", "value": "DEF Down", "weight": 18, "reason": "Boosts direct dragon-slaying DPS" },
+      { "kind": "tag", "value": "Weaken", "weight": 16, "reason": "Multiplies team burst" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "pentiax_cleanse",
+        "label": "Immunity or Cleanse",
+        "kind": "tag",
+        "anyOf": ["Immunity", "Cleanse"],
+        "severity": "critical",
+        "explanation": "Pentiax's Mindfog and Nightmare Corruptions require Immunity or fast Cleanse."
+      }
+    ],
+    "strategySummary": "Titan Spark Boss (Stages 1–20 rotate Earth/Wind/Water/Fire). Bring Immunity to block Mindfog/Nightmare, steady healing, and DEF Down + Weaken."
+  },
+  {
+    "id": "crest_galvos",
+    "name": "Galvos, the Iron Catalyst",
+    "subtitle": "Crest Boss • Debuff & Buff Synergy • Stages 1–20",
+    "mode": "Crest Boss",
+    "teamSize": 5,
+    "element": "Fire",
+    "stagePreset": "standard_20",
+    "defaultStageId": "stage_10",
+    "stageElements": [
+      "Fire", "Earth", "Wind", "Water", "Fire", "Earth", "Wind", "Water", "Fire", "Earth",
+      "Wind", "Water", "Fire", "Earth", "Wind", "Water", "Fire", "Earth", "Wind", "Water"
+    ],
+    "accuracyTarget": 174,
+    "resistanceTarget": 160,
+    "immunities": ["Control"],
+    "corruptions": ["Atrophy", "Daze"],
+    "traps": [
+      {
+        "type": "control_immune",
+        "severity": "medium_penalty",
+        "penaltyPoints": 18,
+        "label": "Control Immune",
+        "description": "Galvos resists Shock and Launch."
+      }
+    ],
+    "priorities": [
+      { "kind": "subRole", "value": "Buffer", "weight": 22, "reason": "Iron Catalyst: buffs on your team directly lower Galvos's damage dealt" },
+      { "kind": "subRole", "value": "Debuffer", "weight": 22, "reason": "Iron Catalyst: debuffs on Galvos raise the damage he takes" },
+      { "kind": "tag", "value": "RES Down", "weight": 20, "reason": "Ensures steady debuff uptime on high stages" },
+      { "kind": "tag", "value": "Shield", "weight": 20, "reason": "Buffers frontline Tank through heavy hits" },
+      { "kind": "tag", "value": "DEF Down", "weight": 18, "reason": "Stacks with Iron Catalyst damage amplification" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "galvos_debuff",
+        "label": "Steady Debuffs (DEF Down / Weaken / RES Down)",
+        "kind": "tag",
+        "anyOf": ["DEF Down", "Weaken", "RES Down"],
+        "severity": "critical",
+        "explanation": "Debuffs on Galvos amplify all damage he takes via Iron Catalyst."
+      },
+      {
+        "id": "galvos_buff",
+        "label": "Team Buffs or Shield",
+        "kind": "tag",
+        "anyOf": ["DEF Up", "ATK Up", "Speed Up", "Shield", "Immunity"],
+        "severity": "warning",
+        "explanation": "Active buffs on your squad directly reduce Galvos's outgoing damage."
+      }
+    ],
+    "strategySummary": "Stages 1–20 rotate Fire/Earth/Wind/Water. Run 1 dedicated Tank, Supports to keep buffs up (reduces boss damage), and a steady stream of debuffs (increases boss damage taken)."
+  },
+  {
+    "id": "crest_hyxxis",
+    "name": "Hyxxis, the Broodmother",
+    "subtitle": "Crest Boss • Anti-Burn/Bleed • Stages 1–20",
+    "mode": "Crest Boss",
+    "teamSize": 5,
+    "element": "Earth",
+    "stagePreset": "standard_20",
+    "defaultStageId": "stage_10",
+    "stageElements": [
+      "Earth", "Wind", "Water", "Fire", "Earth", "Wind", "Water", "Fire", "Earth", "Wind",
+      "Water", "Fire", "Earth", "Wind", "Water", "Fire", "Earth", "Wind", "Water", "Fire"
+    ],
+    "accuracyTarget": 174,
+    "resistanceTarget": 160,
+    "immunities": ["Control"],
+    "corruptions": ["Manaburn", "Crush"],
+    "traps": [
+      {
+        "type": "burn_accelerates_boss",
+        "severity": "hard_penalty",
+        "penaltyPoints": 48,
+        "label": "Burn Cuts Ensacment CD!",
+        "description": "Every Burn cast on Hyxxis reduces Ensacment cooldown by 1s — avoid Burn!"
+      },
+      {
+        "type": "bleed_immune",
+        "severity": "hard_penalty",
+        "penaltyPoints": 46,
+        "label": "Bleed Cuts Ensacment CD!",
+        "description": "Every Bleed cast on Hyxxis reduces Ensacment cooldown by 1s — avoid Bleed!"
+      },
+      {
+        "type": "control_immune",
+        "severity": "medium_penalty",
+        "penaltyPoints": 16,
+        "label": "Control Immune",
+        "description": "Hyxxis is immune to Crowd Control."
+      }
+    ],
+    "priorities": [
+      { "kind": "tag", "value": "AoE", "weight": 24, "reason": "Breaks all 4 Brood Eggs before they hatch into Slinks after 10s" },
+      { "kind": "subRole", "value": "Healer", "weight": 22, "reason": "Dedicated healing keeps frontline alive through Crush & Manaburn" },
+      { "kind": "tag", "value": "DEF Down", "weight": 18, "reason": "Speeds up egg & boss kills without DoT traps" },
+      { "kind": "tag", "value": "Weaken", "weight": 18, "reason": "Amplifies direct damage bursts" },
+      { "kind": "tag", "value": "Cleanse", "weight": 16, "reason": "Clears Manaburn and Crush debuffs" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "hyxxis_aoe",
+        "label": "AoE Egg Clear",
+        "kind": "tag",
+        "anyOf": ["AoE"],
+        "severity": "critical",
+        "explanation": "Brood Eggs hatch into Slinks after 10s if not broken quickly."
+      },
+      {
+        "id": "hyxxis_healer",
+        "label": "Dedicated Healer",
+        "kind": "subRole",
+        "anyOf": ["Healer"],
+        "severity": "critical",
+        "explanation": "Hyxxis requires sturdy Tanks and a dedicated Healer."
+      }
+    ],
+    "strategySummary": "HARD RULE: Never bring Burn or Bleed (each cast cuts Ensacment cooldown by 1s). Stages 1–20 rotate Earth/Wind/Water/Fire. Bring sturdy Tanks, a dedicated Healer, and AoE to smash Brood Eggs."
+  },
+  {
+    "id": "crest_koltmos",
+    "name": "Koltmos, the Doomclaw",
+    "subtitle": "Crest Boss • Ranged Burst & Anti-Bleed • Stages 1–20",
+    "mode": "Crest Boss",
+    "teamSize": 5,
+    "element": "Water",
+    "stagePreset": "standard_20",
+    "defaultStageId": "stage_10",
+    "stageElements": [
+      "Water", "Fire", "Earth", "Wind", "Water", "Fire", "Earth", "Wind", "Water", "Fire",
+      "Earth", "Wind", "Water", "Fire", "Earth", "Wind", "Water", "Fire", "Earth", "Wind"
+    ],
+    "accuracyTarget": 174,
+    "resistanceTarget": 160,
+    "immunities": ["Control"],
+    "corruptions": ["Blight", "Mana Shock"],
+    "traps": [
+      {
+        "type": "bleed_immune",
+        "severity": "hard_penalty",
+        "penaltyPoints": 44,
+        "label": "80% Bleed Reduction",
+        "description": "Reptis' hide cuts Bleed damage by 80% — never bring Bleed specialists!"
+      },
+      {
+        "type": "control_immune",
+        "severity": "medium_penalty",
+        "penaltyPoints": 16,
+        "label": "Control Immune",
+        "description": "Koltmos resists Control debuffs."
+      }
+    ],
+    "priorities": [
+      { "kind": "class", "value": "Ranged Attacker", "weight": 24, "reason": "Ranged Attackers safely destroy all 4 Doomclaw Pillars" },
+      { "kind": "tag", "value": "Single Target Burst", "weight": 20, "reason": "Drops Doomclaws fast before they heal and buff Koltmos" },
+      { "kind": "tag", "value": "Heal Reduction", "weight": 16, "reason": "Counters Doomclaw pillar healing" },
+      { "kind": "tag", "value": "DEF Down", "weight": 18, "reason": "Boosts direct burst damage" },
+      { "kind": "tag", "value": "Cleanse", "weight": 16, "reason": "Removes Blight & Mana Shock" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "koltmos_ranged",
+        "label": "Ranged Burst DPS",
+        "kind": "class",
+        "anyOf": ["Ranged Attacker"],
+        "severity": "warning",
+        "explanation": "Ranged Attackers excel at burning down Koltmos's 4 Doomclaw pillars."
+      },
+      {
+        "id": "koltmos_sustain",
+        "label": "Healer or Shielder",
+        "kind": "subRole",
+        "anyOf": ["Healer", "Shielder"],
+        "severity": "critical",
+        "explanation": "Steady sustain is required to survive Blight and Mana Shock."
+      }
+    ],
+    "strategySummary": "Stages 1–20 rotate Water/Fire/Earth/Wind. Avoid Bleed (cut by 80%). Favor Ranged Attackers, high direct burst for Doomclaw pillars, and Blight/Mana Shock cleanses."
+  },
+  {
+    "id": "omnissi_astral",
+    "name": "Astral Omnissi Garuda",
+    "subtitle": "Essence Boss • Open Daily • Stages 1–20",
+    "mode": "Omnissi",
+    "teamSize": 5,
+    "element": "Astral",
+    "stagePreset": "standard_20",
+    "defaultStageId": "stage_10",
+    "accuracyTarget": 174,
+    "resistanceTarget": 160,
+    "immunities": ["Control"],
+    "corruptions": ["Atrophy", "Crush"],
+    "traps": [
+      {
+        "type": "control_immune",
+        "severity": "medium_penalty",
+        "penaltyPoints": 16,
+        "label": "Control Immune",
+        "description": "Astral Garuda is immune to Launch and Shock."
+      }
+    ],
+    "priorities": [
+      { "kind": "tag", "value": "Single Target Burst", "weight": 20, "reason": "Heavy direct damage beats Astral Garuda's Star Thief buff stealing" },
+      { "kind": "subRole", "value": "Healer", "weight": 20, "reason": "Strong heals sustain through Atrophy & Crush" },
+      { "kind": "tag", "value": "Weaken", "weight": 20, "reason": "Crucial DPS multiplier vs high-HP Astral Garuda" },
+      { "kind": "tag", "value": "DEF Down", "weight": 20, "reason": "Essential armor shred" },
+      { "kind": "tag", "value": "Cleanse", "weight": 18, "reason": "Clears Atrophy and Crush debuffs" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "astral_cleanse",
+        "label": "Cleanse or Strong Healing",
+        "kind": "tag",
+        "anyOf": ["Cleanse", "Heal"],
+        "severity": "critical",
+        "explanation": "Astral Garuda inflicts Atrophy and Crush while stealing team buffs."
+      },
+      {
+        "id": "astral_debuff",
+        "label": "Core Damage Debuff (DEF Down / Weaken)",
+        "kind": "tag",
+        "anyOf": ["DEF Down", "Weaken"],
+        "severity": "critical",
+        "explanation": "High boss HP requires multiplicative debuffs."
+      }
+    ],
+    "strategySummary": "Open daily (Stages 1–20). Bring heavy direct damage, strong healers, DEF Down + Weaken, and be cautious with stealable buffs (Star Thief)."
+  },
+  {
+    "id": "omnissi_fire",
+    "name": "Fire Omnissi Garuda",
+    "subtitle": "Essence Boss • Burn Immune • Stages 1–20",
+    "mode": "Omnissi",
+    "teamSize": 5,
+    "element": "Fire",
+    "stagePreset": "standard_20",
+    "defaultStageId": "stage_10",
+    "accuracyTarget": 174,
+    "resistanceTarget": 160,
+    "immunities": ["Burn", "Control"],
+    "corruptions": ["Manaburn", "Daze"],
+    "traps": [
+      {
+        "type": "burn_immune",
+        "severity": "hard_penalty",
+        "penaltyPoints": 48,
+        "label": "Immune to Burn",
+        "description": "Fire Omnissi is 100% immune to Burn — Burn carries like Kalix are heavily penalized."
+      },
+      {
+        "type": "control_immune",
+        "severity": "medium_penalty",
+        "penaltyPoints": 15,
+        "label": "Control Immune",
+        "description": "Garuda bosses cannot be Launched or Shocked."
+      }
+    ],
+    "priorities": [
+      { "kind": "tag", "value": "Cleanse", "weight": 24, "reason": "Multiple sources of debuff removal counter Manaburn & Daze" },
+      { "kind": "tag", "value": "Immunity", "weight": 22, "reason": "Blocks Fire Garuda's Manaburn and Daze" },
+      { "kind": "tag", "value": "DEF Down", "weight": 20, "reason": "Core burst multiplier for Water carries" },
+      { "kind": "tag", "value": "Weaken", "weight": 18, "reason": "Amplifies Water carry output" },
+      { "kind": "tag", "value": "Shield", "weight": 16, "reason": "Absorbs Scorched Breath & Ignic Hail" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "fire_omnissi_cleanse",
+        "label": "Immunity or Debuff Cleanse",
+        "kind": "tag",
+        "anyOf": ["Cleanse", "Immunity"],
+        "severity": "critical",
+        "explanation": "Fire Garuda demands Immunity or Cleanse (ideally 2 sources) plus strong RES."
+      }
+    ],
+    "strategySummary": "Immune to Burn (never bring Burn specialists like Kalix). Favor Water carries, Immunity/Cleanse for Manaburn & Daze, DEF Down, and Weaken."
+  },
+  {
+    "id": "omnissi_water",
+    "name": "Water Omnissi Garuda",
+    "subtitle": "Essence Boss • Mindfog & Frost • Stages 1–20",
+    "mode": "Omnissi",
+    "teamSize": 5,
+    "element": "Water",
+    "stagePreset": "standard_20",
+    "defaultStageId": "stage_10",
+    "accuracyTarget": 174,
+    "resistanceTarget": 160,
+    "immunities": ["Control"],
+    "corruptions": ["Mindfog", "Frost"],
+    "traps": [
+      {
+        "type": "control_immune",
+        "severity": "medium_penalty",
+        "penaltyPoints": 15,
+        "label": "Control Immune",
+        "description": "Garuda bosses are immune to Control debuffs."
+      }
+    ],
+    "priorities": [
+      { "kind": "tag", "value": "Immunity", "weight": 24, "reason": "Blocks Heal Reduction, Mindfog & Frost before they land" },
+      { "kind": "tag", "value": "Cleanse", "weight": 22, "reason": "Purges slows and Heal Reduction debuffs" },
+      { "kind": "tag", "value": "Speed Up", "weight": 18, "reason": "Counters Frost slowdowns" },
+      { "kind": "tag", "value": "DEF Down", "weight": 20, "reason": "Boosts Earth carry burst" },
+      { "kind": "tag", "value": "Weaken", "weight": 18, "reason": "Stacks damage on boss windows" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "water_omnissi_cleanse",
+        "label": "Immunity or Cleanse",
+        "kind": "tag",
+        "anyOf": ["Immunity", "Cleanse"],
+        "severity": "critical",
+        "explanation": "Water Garuda inflicts Heal Reduction, Mindfog, and Frost slows."
+      }
+    ],
+    "strategySummary": "Favor Earth carries for elemental advantage, Immunity/Cleanse to block Heal Reduction & Frost, Speed Up to counter slow, plus DEF Down and Weaken."
+  },
+  {
+    "id": "omnissi_earth",
+    "name": "Earth Omnissi Garuda",
+    "subtitle": "Essence Boss • Bleed Immune • Stages 1–20",
+    "mode": "Omnissi",
+    "teamSize": 5,
+    "element": "Earth",
+    "stagePreset": "standard_20",
+    "defaultStageId": "stage_10",
+    "accuracyTarget": 174,
+    "resistanceTarget": 160,
+    "immunities": ["Bleed", "Control"],
+    "corruptions": ["Bloodrot", "Paralysis"],
+    "traps": [
+      {
+        "type": "bleed_immune",
+        "severity": "hard_penalty",
+        "penaltyPoints": 48,
+        "label": "Immune to Bleed",
+        "description": "Earth Garuda is 100% immune to Bleed — never bring Bleed specialists!"
+      },
+      {
+        "type": "control_immune",
+        "severity": "medium_penalty",
+        "penaltyPoints": 15,
+        "label": "Control Immune",
+        "description": "Garuda bosses are immune to Control debuffs."
+      }
+    ],
+    "priorities": [
+      { "kind": "tag", "value": "Buff Strip", "weight": 26, "reason": "Purges or steals Earth Garuda's defensive buffs" },
+      { "kind": "tag", "value": "Shield", "weight": 20, "reason": "Tanky frontline & shields survive Shattered Earth" },
+      { "kind": "tag", "value": "DEF Down", "weight": 20, "reason": "Cuts through Earth Garuda's stone armor" },
+      { "kind": "tag", "value": "Weaken", "weight": 18, "reason": "Amplifies Wind carry DPS" },
+      { "kind": "tag", "value": "Cleanse", "weight": 16, "reason": "Clears Bloodrot & Paralysis" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "earth_omnissi_strip",
+        "label": "Buff Strip or Armor Shred",
+        "kind": "tag",
+        "anyOf": ["Buff Strip", "DEF Down"],
+        "severity": "warning",
+        "explanation": "Earth Garuda stacks strong self-buffs that should be stripped or shredded."
+      },
+      {
+        "id": "earth_omnissi_sustain",
+        "label": "Sturdy Sustain (Healer/Shielder)",
+        "kind": "subRole",
+        "anyOf": ["Healer", "Shielder"],
+        "severity": "critical",
+        "explanation": "Earth Garuda hits hard with Bloodrot and Paralysis."
+      }
+    ],
+    "strategySummary": "Immune to Bleed (never bring Bleed carries). Favor Wind carries, tanky Invokers, Buff Strip to remove her buffs, and Bloodrot/Paralysis cleanses."
+  },
+  {
+    "id": "omnissi_wind",
+    "name": "Wind Omnissi Garuda",
+    "subtitle": "Essence Boss • Move SPD Down • Stages 1–20",
+    "mode": "Omnissi",
+    "teamSize": 5,
+    "element": "Wind",
+    "stagePreset": "standard_20",
+    "defaultStageId": "stage_10",
+    "accuracyTarget": 174,
+    "resistanceTarget": 160,
+    "immunities": ["Control"],
+    "corruptions": ["Fatigue", "Nightmare"],
+    "traps": [
+      {
+        "type": "control_immune",
+        "severity": "medium_penalty",
+        "penaltyPoints": 15,
+        "label": "Control Immune",
+        "description": "Garuda bosses are immune to Control debuffs."
+      }
+    ],
+    "priorities": [
+      { "kind": "tag", "value": "Slow", "weight": 26, "reason": "Move SPD Down directly counters Wind Garuda's high-speed kit" },
+      { "kind": "tag", "value": "Cleanse", "weight": 20, "reason": "Clears Fatigue and Nightmare Corruptions" },
+      { "kind": "tag", "value": "DEF Down", "weight": 20, "reason": "Amplifies Fire carry burst" },
+      { "kind": "tag", "value": "Weaken", "weight": 18, "reason": "Multiplies team damage" },
+      { "kind": "tag", "value": "Speed Up", "weight": 14, "reason": "Offsets Wind Garuda's 50% Move SPD Down" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "wind_omnissi_sustain",
+        "label": "Healer or Shielder",
+        "kind": "subRole",
+        "anyOf": ["Healer", "Shielder"],
+        "severity": "critical",
+        "explanation": "Wind Garuda's Fatigue & Nightmare bursts require dependable sustain."
+      }
+    ],
+    "strategySummary": "Favor Fire carries for elemental advantage, Slow (Move SPD Down) to check Wind Garuda's speed, plus Cleanse for Fatigue & Nightmare."
+  },
+  {
+    "id": "omnissi_light",
+    "name": "Light Omnissi Garuda",
+    "subtitle": "Essence Boss • Shields > Heals • Stages 1–20",
+    "mode": "Omnissi",
+    "teamSize": 5,
+    "element": "Light",
+    "stagePreset": "standard_20",
+    "defaultStageId": "stage_10",
+    "accuracyTarget": 174,
+    "resistanceTarget": 160,
+    "immunities": ["Control"],
+    "corruptions": ["Blight", "Paralysis"],
+    "traps": [
+      {
+        "type": "heal_punish",
+        "severity": "medium_penalty",
+        "penaltyPoints": 18,
+        "label": "Punishes Heavy Healing",
+        "description": "Light Garuda counters healing-centric plans & Vampire sets — bring Shields and high Attack output instead!"
+      },
+      {
+        "type": "control_immune",
+        "severity": "medium_penalty",
+        "penaltyPoints": 15,
+        "label": "Control Immune",
+        "description": "Garuda bosses are immune to Control debuffs."
+      }
+    ],
+    "priorities": [
+      { "kind": "tag", "value": "Shield", "weight": 28, "reason": "Blocking damage with Shields beats healing back against Light Garuda" },
+      { "kind": "tag", "value": "Single Target Burst", "weight": 22, "reason": "Raw attack output outperforms attrition plans" },
+      { "kind": "tag", "value": "DEF Down", "weight": 20, "reason": "Maximizes Dark/direct burst" },
+      { "kind": "tag", "value": "Weaken", "weight": 18, "reason": "Accelerates kill speed" },
+      { "kind": "tag", "value": "Immunity", "weight": 16, "reason": "Prevents Blight & Paralysis" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "light_omnissi_shield",
+        "label": "Team Shield / Damage Blocking",
+        "kind": "tag",
+        "anyOf": ["Shield", "Immunity"],
+        "severity": "critical",
+        "explanation": "Light Garuda punishes heal-heavy & Vampire plans—rely on Shields and raw burst damage."
+      }
+    ],
+    "strategySummary": "Favor Dark carries, Team Shields (damage blocked beats damage healed), and high burst DPS. Avoid Vampire Relics and double-healer attrition plans."
+  },
+  {
+    "id": "omnissi_dark",
+    "name": "Dark Omnissi Garuda",
+    "subtitle": "Essence Boss • High ACC & Debuffs • Stages 1–20",
+    "mode": "Omnissi",
+    "teamSize": 5,
+    "element": "Dark",
+    "stagePreset": "standard_20",
+    "defaultStageId": "stage_10",
+    "accuracyTarget": 174,
+    "resistanceTarget": 160,
+    "immunities": ["Control"],
+    "corruptions": ["Manaburn", "Mana Shock"],
+    "traps": [
+      {
+        "type": "control_immune",
+        "severity": "medium_penalty",
+        "penaltyPoints": 15,
+        "label": "Control Immune",
+        "description": "Garuda bosses are immune to Control debuffs."
+      }
+    ],
+    "priorities": [
+      { "kind": "tag", "value": "RES Down", "weight": 22, "reason": "Helps land debuffs consistently on Dark Garuda" },
+      { "kind": "tag", "value": "DEF Down", "weight": 22, "reason": "Core multiplier for Light direct carries" },
+      { "kind": "tag", "value": "Weaken", "weight": 20, "reason": "Boosts direct damage without MAX HP scaling" },
+      { "kind": "tag", "value": "Cleanse", "weight": 18, "reason": "Clears Manaburn and Mana Shock" },
+      { "kind": "tag", "value": "Slow", "weight": 16, "reason": "Slows Dark Garuda's eclipse cycle" }
+    ],
+    "essentialChecks": [
+      {
+        "id": "dark_omnissi_debuffs",
+        "label": "High-ACC Debuffer (DEF Down / Weaken / RES Down)",
+        "kind": "tag",
+        "anyOf": ["DEF Down", "Weaken", "RES Down"],
+        "severity": "critical",
+        "explanation": "Dark Garuda requires consistent debuffs and enough ACC to clear the stage threshold."
+      },
+      {
+        "id": "dark_omnissi_sustain",
+        "label": "Healer or Shielder",
+        "kind": "subRole",
+        "anyOf": ["Healer", "Shielder"],
+        "severity": "critical",
+        "explanation": "Sustain through Manaburn and Mana Shock bursts."
+      }
+    ],
+    "strategySummary": "Favor Light carries, high Accuracy debuffers (DEF Down, Weaken, RES Down), and Cleanse for Manaburn/Mana Shock. Avoid relying on enemy MAX-HP damage or stealable survival buffs."
+  }
+]

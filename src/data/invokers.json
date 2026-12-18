@@ -1,0 +1,2013 @@
+[
+  {
+    "id": "ballus",
+    "name": "Ballus",
+    "title": "the Bull",
+    "iconUrl": "/icons/invokers/ballus.webp",
+    "rarity": "Rare",
+    "element": "Fire",
+    "faction": "Lightseekers",
+    "class": "Tank",
+    "subRoles": [
+      "Debuffer",
+      "Bruiser"
+    ],
+    "primaryScaling": "DEF%",
+    "damageType": "Physical",
+    "tags": [
+      "Taunt",
+      "Heal Reduction",
+      "Burn",
+      "DEF Up"
+    ],
+    "tierGrade": "A",
+    "modeGrades": {
+      "Campaign": "S",
+      "Spire": "A"
+    },
+    "acquisition": "starter",
+    "acquisitionNote": "Free early Campaign starter Tank",
+    "gearProfile": {
+      "preferredSets": [
+        "Defense",
+        "Accuracy"
+      ],
+      "statNote": "Stack DEF% for frontline durability plus Accuracy to land Taunt and Heal Reduction.",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "pyla",
+    "name": "Pyla",
+    "title": "the Fumebanner",
+    "iconUrl": "/icons/invokers/pyla.webp",
+    "rarity": "Epic",
+    "element": "Fire",
+    "faction": "Ironbands",
+    "class": "Support",
+    "subRoles": [
+      "Debuffer",
+      "Buffer"
+    ],
+    "primaryScaling": "HP%",
+    "damageType": "DoT",
+    "tags": [
+      "Heal Reduction",
+      "Weaken",
+      "RES Down",
+      "Poison"
+    ],
+    "tierGrade": "S",
+    "modeGrades": {
+      "Relic Boss": "S+",
+      "Clan Boss": "S"
+    },
+    "acquisition": "login",
+    "acquisitionNote": "Free Daily Login Calendar reward",
+    "gearProfile": {
+      "preferredSets": [
+        "Accuracy",
+        "Health"
+      ],
+      "statNote": "Hit the encounter Accuracy threshold first so Heal Reduction, Weaken, and RES Down never miss on Ulgorim or Clan Bosses.",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "furnos",
+    "name": "Furnos",
+    "title": "the Iron Wall",
+    "iconUrl": "/icons/invokers/furnos.webp",
+    "rarity": "Legendary",
+    "element": "Fire",
+    "faction": "Ironbands",
+    "class": "Tank",
+    "subRoles": [
+      "Shielder",
+      "Buffer"
+    ],
+    "primaryScaling": "HP%",
+    "damageType": "Physical",
+    "tags": [
+      "Shield",
+      "Immunity",
+      "Taunt",
+      "DEF Up"
+    ],
+    "tierGrade": "S",
+    "modeGrades": {
+      "Clan Boss": "S",
+      "Spire": "S+"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Health",
+        "Defense"
+      ],
+      "statNote": "HP%-scaling Fire tank providing Immunity & Shields without triggering Burn traps.",
+      "needsAccuracy": false
+    }
+  },
+  {
+    "id": "brandis",
+    "name": "Brandis",
+    "title": "Brandis",
+    "iconUrl": "/icons/invokers/brandis.webp",
+    "rarity": "Legendary",
+    "element": "Fire",
+    "faction": "Lightseekers",
+    "class": "Melee Attacker",
+    "subRoles": [
+      "Nuker",
+      "Debuffer"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "DoT",
+    "tags": [
+      "Burn",
+      "Single Target Burst",
+      "Weaken"
+    ],
+    "tierGrade": "S",
+    "modeGrades": {
+      "Spire": "S+",
+      "Crest Boss": "S"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Attack",
+        "Critical Rate"
+      ],
+      "statNote": "High-output Fire melee Burn carry (shines vs Pentiax & Yskara; avoid vs Sakiel & Fire Omnissi).",
+      "targetCritRate": "70–75%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "granvil",
+    "name": "Granvil",
+    "title": "Granvil",
+    "iconUrl": "/icons/invokers/granvil.webp",
+    "rarity": "Epic",
+    "element": "Fire",
+    "faction": "Stonehearts",
+    "class": "Melee Attacker",
+    "subRoles": [
+      "Nuker",
+      "AoE"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "Physical",
+    "tags": [
+      "Bleed",
+      "AoE",
+      "Single Target Burst"
+    ],
+    "tierGrade": "A",
+    "modeGrades": {
+      "Crest Boss": "S",
+      "Campaign": "S"
+    },
+    "acquisition": "fusion",
+    "acquisitionNote": "Accessible Fire Melee Bleed carry",
+    "gearProfile": {
+      "preferredSets": [
+        "Critical Rate",
+        "Attack"
+      ],
+      "statNote": "Direct Bleed Fire melee carry — great vs Yskara and Pentiax without Burn trap risks.",
+      "targetCritRate": "70–75%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "akara",
+    "name": "Akara",
+    "title": "the Cleaver",
+    "iconUrl": "/icons/invokers/akara.webp",
+    "rarity": "Rare",
+    "element": "Fire",
+    "faction": "Ironbands",
+    "class": "Melee Attacker",
+    "subRoles": [
+      "Bruiser"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "Physical",
+    "tags": [
+      "Burn",
+      "Single Target Burst",
+      "DEF Down"
+    ],
+    "tierGrade": "B",
+    "modeGrades": {
+      "Spire": "A",
+      "Campaign": "B"
+    },
+    "acquisition": "starter",
+    "acquisitionNote": "Accessible Rare Fire Melee DPS",
+    "gearProfile": {
+      "preferredSets": [
+        "Attack",
+        "Critical Rate"
+      ],
+      "statNote": "Easy-to-awaken Fire melee DEF Down breaker; avoid vs Burn-immune/Sakiel fights.",
+      "targetCritRate": "70–75%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "ozmol",
+    "name": "Ozmol",
+    "title": "the Vulcanist",
+    "iconUrl": "/icons/invokers/ozmol.webp",
+    "rarity": "Legendary",
+    "element": "Fire",
+    "faction": "Ironbands",
+    "class": "Ranged Attacker",
+    "subRoles": [
+      "Nuker",
+      "AoE"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "Physical",
+    "tags": [
+      "AoE",
+      "Single Target Burst",
+      "ATK Up",
+      "DEF Down"
+    ],
+    "tierGrade": "S+",
+    "modeGrades": {
+      "Crest Boss": "S+",
+      "Campaign": "S+",
+      "Clan Boss": "S"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Critical Damage",
+        "Critical Rate"
+      ],
+      "statNote": "Direct-damage Fire ranged carry (no Burn trap!) bringing ATK Up & DEF Down.",
+      "targetCritRate": "70–75%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "alasinthe",
+    "name": "Alasinthe",
+    "title": "Alasinthe",
+    "iconUrl": "/icons/invokers/alasinthe.webp",
+    "rarity": "Epic",
+    "element": "Fire",
+    "faction": "Magi",
+    "class": "Ranged Attacker",
+    "subRoles": [
+      "AoE",
+      "Debuffer"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "DoT",
+    "tags": [
+      "Burn",
+      "AoE",
+      "DEF Down"
+    ],
+    "tierGrade": "A",
+    "modeGrades": {
+      "Campaign": "S",
+      "Spire": "S",
+      "Crest Boss": "S"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Attack",
+        "Accuracy"
+      ],
+      "statNote": "Strong AoE Burn + DEF Down wave clearer (bench vs Fire Omnissi and Sakiel).",
+      "targetCritRate": "65–70%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "plaxi",
+    "name": "Plaxi",
+    "title": "The Monarch",
+    "iconUrl": "/icons/invokers/plaxi.webp",
+    "rarity": "Legendary",
+    "element": "Fire",
+    "faction": "Eldrin",
+    "class": "Support",
+    "subRoles": [
+      "Healer",
+      "Buffer"
+    ],
+    "primaryScaling": "HP%",
+    "damageType": "Magical",
+    "tags": [
+      "Heal",
+      "ATK Up",
+      "Immunity",
+      "Cleanse"
+    ],
+    "tierGrade": "S",
+    "modeGrades": {
+      "Spire": "S+",
+      "Clan Boss": "S",
+      "Crest Boss": "S"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Health",
+        "Paragon"
+      ],
+      "statNote": "Premier Fire Spire healer with Immunity + Cleanse + ATK Up.",
+      "needsAccuracy": false
+    }
+  },
+  {
+    "id": "ruthos",
+    "name": "Ruthos",
+    "title": "the Enthralled",
+    "iconUrl": "/icons/invokers/ruthos.webp",
+    "rarity": "Epic",
+    "element": "Earth",
+    "faction": "Lightseekers",
+    "class": "Tank",
+    "subRoles": [
+      "Shielder",
+      "Cleanser",
+      "Debuffer"
+    ],
+    "primaryScaling": "HP%",
+    "damageType": "Physical",
+    "tags": [
+      "Shield",
+      "Cleanse",
+      "Heal Reduction",
+      "Taunt"
+    ],
+    "tierGrade": "S",
+    "modeGrades": {
+      "Clan Boss": "S+",
+      "Relic Boss": "S+",
+      "Campaign": "S+"
+    },
+    "acquisition": "fusion",
+    "acquisitionNote": "Early progression & Fusion-accessible S-tier Tank",
+    "gearProfile": {
+      "preferredSets": [
+        "Health",
+        "Accuracy"
+      ],
+      "statNote": "Build HP% (not pure DEF%) — Ruthos's teamwide shield scales directly off Max HP. Add Accuracy for reliable Heal Reduction on Ulgorim.",
+      "needsAccuracy": true,
+      "slotOverrides": {
+        "Gloves": "HP%",
+        "Chest": "HP%",
+        "Belt": "HP% or Accuracy (vs Ulgorim)",
+        "Pauldrons": "HP%"
+      }
+    }
+  },
+  {
+    "id": "droviss",
+    "name": "Droviss",
+    "title": "the Warbeater",
+    "iconUrl": "/icons/invokers/droviss.webp",
+    "rarity": "Rare",
+    "element": "Earth",
+    "faction": "Ironbands",
+    "class": "Support",
+    "subRoles": [
+      "Healer",
+      "Buffer"
+    ],
+    "primaryScaling": "HP%",
+    "damageType": "Magical",
+    "tags": [
+      "Heal",
+      "ATK Up",
+      "Crit Rate Up"
+    ],
+    "tierGrade": "S",
+    "modeGrades": {
+      "Campaign": "S",
+      "Spire": "S+",
+      "Clan Boss": "A"
+    },
+    "acquisition": "starter",
+    "acquisitionNote": "Accessible F2P Earth Healer & Buffer",
+    "gearProfile": {
+      "preferredSets": [
+        "Health",
+        "Paragon"
+      ],
+      "statNote": "Droviss's team healing scales off Max HP — prioritize HP% and Skill Speed to maintain ATK Up + Crit Rate Up uptime.",
+      "needsAccuracy": false
+    }
+  },
+  {
+    "id": "gladstone",
+    "name": "Gladstone",
+    "title": "Admiral Gladstone",
+    "iconUrl": "/icons/invokers/gladstone.webp",
+    "rarity": "Legendary",
+    "element": "Earth",
+    "faction": "Freeborn",
+    "class": "Tank",
+    "subRoles": [
+      "Shielder",
+      "Buffer"
+    ],
+    "primaryScaling": "DEF%",
+    "damageType": "Physical",
+    "tags": [
+      "Taunt",
+      "Shield",
+      "DEF Up",
+      "Cleanse"
+    ],
+    "tierGrade": "S",
+    "modeGrades": {
+      "Clan Boss": "S+",
+      "Crest Boss": "S",
+      "Spire": "S+"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Defense",
+        "Health"
+      ],
+      "statNote": "DEF%-scaling Earth tank with team DEF Up and emergency Cleanse.",
+      "needsAccuracy": false
+    }
+  },
+  {
+    "id": "bastrel",
+    "name": "Bastrel",
+    "title": "the Kineticist",
+    "iconUrl": "/icons/invokers/bastrel.webp",
+    "rarity": "Rare",
+    "element": "Earth",
+    "faction": "Magi",
+    "class": "Tank",
+    "subRoles": [
+      "Controller",
+      "Shielder"
+    ],
+    "primaryScaling": "DEF%",
+    "damageType": "Physical",
+    "tags": [
+      "Taunt",
+      "Shield",
+      "Launch",
+      "DEF Up"
+    ],
+    "tierGrade": "B",
+    "modeGrades": {
+      "Spire": "A",
+      "Campaign": "B"
+    },
+    "acquisition": "starter",
+    "acquisitionNote": "Starter Earth Tank",
+    "gearProfile": {
+      "preferredSets": [
+        "Defense",
+        "Health"
+      ],
+      "statNote": "DEF% frontline tank for early Earth Spire and Campaign waves.",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "kollodon",
+    "name": "Kollodon",
+    "title": "the Summit",
+    "iconUrl": "/icons/invokers/kollodon.webp",
+    "rarity": "Legendary",
+    "element": "Earth",
+    "faction": "Beastbloods",
+    "class": "Melee Attacker",
+    "subRoles": [
+      "Bruiser",
+      "Debuffer"
+    ],
+    "primaryScaling": "DEF%",
+    "damageType": "Physical",
+    "tags": [
+      "DEF Down",
+      "Single Target Burst",
+      "DEF Up",
+      "Heal Reduction"
+    ],
+    "tierGrade": "S",
+    "modeGrades": {
+      "Crest Boss": "S+",
+      "Relic Boss": "S",
+      "Omnissi": "S+"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Defense",
+        "Critical Rate"
+      ],
+      "statNote": "Scales melee damage off DEF% — build DEF% Chest/Pauldrons + 70% Crit Rate.",
+      "targetCritRate": "70–75%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "benkoro",
+    "name": "Benkoro",
+    "title": "the Void Wrangler",
+    "iconUrl": "/icons/invokers/benkoro.webp",
+    "rarity": "Epic",
+    "element": "Earth",
+    "faction": "Cambion",
+    "class": "Melee Attacker",
+    "subRoles": [
+      "Bruiser",
+      "Debuffer"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "Physical",
+    "tags": [
+      "Bleed",
+      "Heal Reduction",
+      "Single Target Burst"
+    ],
+    "tierGrade": "A",
+    "modeGrades": {
+      "Relic Boss": "S",
+      "Crest Boss": "S"
+    },
+    "acquisition": "fusion",
+    "acquisitionNote": "Accessible Earth Melee Bruiser",
+    "gearProfile": {
+      "preferredSets": [
+        "Critical Rate",
+        "Accuracy"
+      ],
+      "statNote": "Melee Heal Reduction + Bleed fighter — strong against both Ulgorim and Yskara.",
+      "targetCritRate": "70–75%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "braith",
+    "name": "Braith",
+    "title": "Braith",
+    "iconUrl": "/icons/invokers/braith.webp",
+    "rarity": "Rare",
+    "element": "Earth",
+    "faction": "Eldrin",
+    "class": "Melee Attacker",
+    "subRoles": [
+      "Bruiser",
+      "Debuffer"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "Physical",
+    "tags": [
+      "DEF Down",
+      "Single Target Burst"
+    ],
+    "tierGrade": "B",
+    "modeGrades": {
+      "Campaign": "A",
+      "Crest Boss": "A"
+    },
+    "acquisition": "starter",
+    "acquisitionNote": "Free Campaign Starter Melee DPS",
+    "gearProfile": {
+      "preferredSets": [
+        "Critical Rate",
+        "Attack"
+      ],
+      "statNote": "Budget Melee DEF Down breaker — effective vs Yskara and Water Omnissi when maxed.",
+      "targetCritRate": "70–75%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "aldous",
+    "name": "Aldous",
+    "title": "the Atomage",
+    "iconUrl": "/icons/invokers/aldous.webp",
+    "rarity": "Legendary",
+    "element": "Earth",
+    "faction": "Magi",
+    "class": "Ranged Attacker",
+    "subRoles": [
+      "Debuffer",
+      "AoE"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "DoT",
+    "tags": [
+      "Poison",
+      "RES Down",
+      "Weaken",
+      "AoE"
+    ],
+    "tierGrade": "S",
+    "modeGrades": {
+      "Clan Boss": "S",
+      "Omnissi": "S+"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Accuracy",
+        "Attack"
+      ],
+      "statNote": "Stacks heavy Poison + RES Down + Weaken (avoid vs Poison-immune Althar and Pentiax).",
+      "targetCritRate": "60–70%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "falrae",
+    "name": "Falrae",
+    "title": "Falrae",
+    "iconUrl": "/icons/invokers/falrae.webp",
+    "rarity": "Epic",
+    "element": "Earth",
+    "faction": "Eldrin",
+    "class": "Ranged Attacker",
+    "subRoles": [
+      "Nuker",
+      "Debuffer"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "Physical",
+    "tags": [
+      "DEF Down",
+      "Single Target Burst",
+      "Buff Strip"
+    ],
+    "tierGrade": "A",
+    "modeGrades": {
+      "Omnissi": "S+",
+      "Spire": "S"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Critical Rate",
+        "Accuracy"
+      ],
+      "statNote": "Direct-damage Earth archer with Buff Strip — safe vs Poison-immune bosses & Water Omnissi.",
+      "targetCritRate": "70–75%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "arcton",
+    "name": "Arcton",
+    "title": "Tundrapaw",
+    "iconUrl": "/icons/invokers/arcton.webp",
+    "rarity": "Legendary",
+    "element": "Water",
+    "faction": "Beastbloods",
+    "class": "Tank",
+    "subRoles": [
+      "Shielder",
+      "Controller"
+    ],
+    "primaryScaling": "HP%",
+    "damageType": "Physical",
+    "tags": [
+      "Shield",
+      "Taunt",
+      "Slow",
+      "DEF Up"
+    ],
+    "tierGrade": "S",
+    "modeGrades": {
+      "Spire": "S+",
+      "Relic Boss": "S"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Health",
+        "Defense"
+      ],
+      "statNote": "Bulky Water HP% shield tank — anchors Sakiel, Fire Omnissi, and Water Spire.",
+      "needsAccuracy": false
+    }
+  },
+  {
+    "id": "kalistia",
+    "name": "Kalistia",
+    "title": "Judicator Kalistia",
+    "iconUrl": "/icons/invokers/kalistia.webp",
+    "rarity": "Epic",
+    "element": "Water",
+    "faction": "Lightseekers",
+    "class": "Tank",
+    "subRoles": [
+      "Shielder",
+      "Buffer"
+    ],
+    "primaryScaling": "HP%",
+    "damageType": "Physical",
+    "tags": [
+      "Shield",
+      "Taunt",
+      "DEF Up",
+      "Buff Strip"
+    ],
+    "tierGrade": "A",
+    "modeGrades": {
+      "Relic Boss": "S",
+      "Spire": "S"
+    },
+    "acquisition": "fusion",
+    "acquisitionNote": "Accessible Water Shield Tank",
+    "gearProfile": {
+      "preferredSets": [
+        "Health",
+        "Accuracy"
+      ],
+      "statNote": "Water HP% Shield Tank with Buff Strip — ideal budget tank for Sakiel & Water Spire.",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "ardell",
+    "name": "Ardell",
+    "title": "The Torrent",
+    "iconUrl": "/icons/invokers/ardell.webp",
+    "rarity": "Legendary",
+    "element": "Water",
+    "faction": "Eldrin",
+    "class": "Melee Attacker",
+    "subRoles": [
+      "Nuker",
+      "Debuffer"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "Physical",
+    "tags": [
+      "DEF Down",
+      "Single Target Burst",
+      "Buff Strip"
+    ],
+    "tierGrade": "S+",
+    "modeGrades": {
+      "Relic Boss": "S+",
+      "Crest Boss": "S+",
+      "Clan Boss": "S+"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Critical Damage",
+        "Critical Rate"
+      ],
+      "statNote": "Premier direct-damage Water melee carry — destroys Sakiel, Fire Omnissi, and Yskara. Target 70–75% Crit Rate.",
+      "targetCritRate": "70–75%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "almea",
+    "name": "Almea",
+    "title": "Almea",
+    "iconUrl": "/icons/invokers/almea.webp",
+    "rarity": "Epic",
+    "element": "Water",
+    "faction": "Eldrin",
+    "class": "Melee Attacker",
+    "subRoles": [
+      "Nuker",
+      "Debuffer"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "Physical",
+    "tags": [
+      "Single Target Burst",
+      "DEF Down",
+      "Slow"
+    ],
+    "tierGrade": "S",
+    "modeGrades": {
+      "Relic Boss": "S",
+      "Crest Boss": "S"
+    },
+    "acquisition": "fusion",
+    "acquisitionNote": "Fusion-accessible Water Melee DPS",
+    "gearProfile": {
+      "preferredSets": [
+        "Critical Rate",
+        "Attack"
+      ],
+      "statNote": "Accessible direct-damage Water melee carry — shines vs Sakiel, Fire Omnissi, and Yskara.",
+      "targetCritRate": "70–75%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "walron",
+    "name": "Walron",
+    "title": "the Avalanche",
+    "iconUrl": "/icons/invokers/walron.webp",
+    "rarity": "Legendary",
+    "element": "Water",
+    "faction": "Beastbloods",
+    "class": "Ranged Attacker",
+    "subRoles": [
+      "Nuker",
+      "AoE",
+      "Debuffer"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "Magical",
+    "tags": [
+      "AoE",
+      "RES Down",
+      "Slow",
+      "Single Target Burst"
+    ],
+    "tierGrade": "S+",
+    "modeGrades": {
+      "Relic Boss": "S+",
+      "Campaign": "S+",
+      "Omnissi": "S+"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Critical Damage",
+        "Critical Rate"
+      ],
+      "statNote": "Direct Water AoE nuker — safe vs Sakiel & Fire Omnissi. Target 70–75% Crit Rate + Accuracy for RES Down.",
+      "targetCritRate": "70–75%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "veyna",
+    "name": "Veyna",
+    "title": "Sawtooth Veyna",
+    "iconUrl": "/icons/invokers/veyna.webp",
+    "rarity": "Epic",
+    "element": "Water",
+    "faction": "Freeborn",
+    "class": "Ranged Attacker",
+    "subRoles": [
+      "Nuker",
+      "Debuffer"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "Physical",
+    "tags": [
+      "Weaken",
+      "Single Target Burst",
+      "Buff Strip"
+    ],
+    "tierGrade": "A",
+    "modeGrades": {
+      "Relic Boss": "S",
+      "Omnissi": "S"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Critical Rate",
+        "Accuracy"
+      ],
+      "statNote": "Direct Water marksman with Weaken + Buff Strip for Sakiel and Fire Omnissi.",
+      "targetCritRate": "70–75%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "bea",
+    "name": "Bea",
+    "title": "the Cleaner",
+    "iconUrl": "/icons/invokers/bea.webp",
+    "rarity": "Rare",
+    "element": "Water",
+    "faction": "Nocturna",
+    "class": "Ranged Attacker",
+    "subRoles": [
+      "Nuker",
+      "AoE"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "Physical",
+    "tags": [
+      "AoE",
+      "Slow",
+      "Buff Strip"
+    ],
+    "tierGrade": "B",
+    "modeGrades": {
+      "Relic Boss": "A",
+      "Spire": "A"
+    },
+    "acquisition": "starter",
+    "acquisitionNote": "Starter Water Ranged Attacker",
+    "gearProfile": {
+      "preferredSets": [
+        "Critical Rate",
+        "Attack"
+      ],
+      "statNote": "Budget Water DPS with Buff Strip — safe direct damage for early Sakiel & Fire Omnissi.",
+      "targetCritRate": "70–75%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "akrila",
+    "name": "Akrila",
+    "title": "the Oathpainter",
+    "iconUrl": "/icons/invokers/akrila.webp",
+    "rarity": "Legendary",
+    "element": "Water",
+    "faction": "Cambion",
+    "class": "Support",
+    "subRoles": [
+      "Healer",
+      "Cleanser",
+      "Buffer"
+    ],
+    "primaryScaling": "HP%",
+    "damageType": "Magical",
+    "tags": [
+      "Heal",
+      "Cleanse",
+      "DEF Up",
+      "Buff Strip"
+    ],
+    "tierGrade": "S",
+    "modeGrades": {
+      "Relic Boss": "S+",
+      "Spire": "S+",
+      "Clan Boss": "S"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Paragon",
+        "Health"
+      ],
+      "statNote": "Water healer with Cleanse & Buff Strip — tailor-made for Sakiel and Water Spire.",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "arissa",
+    "name": "Arissa",
+    "title": "Arissa",
+    "iconUrl": "/icons/invokers/arissa.webp",
+    "rarity": "Rare",
+    "element": "Water",
+    "faction": "Lightseekers",
+    "class": "Support",
+    "subRoles": [
+      "Healer",
+      "Cleanser"
+    ],
+    "primaryScaling": "HP%",
+    "damageType": "Magical",
+    "tags": [
+      "Heal",
+      "Cleanse",
+      "RES Down"
+    ],
+    "tierGrade": "A",
+    "modeGrades": {
+      "Spire": "S",
+      "Clan Boss": "A",
+      "Relic Boss": "A"
+    },
+    "acquisition": "login",
+    "acquisitionNote": "Accessible early-game Water Healer & Cleanser",
+    "gearProfile": {
+      "preferredSets": [
+        "Health",
+        "Paragon"
+      ],
+      "statNote": "HP% Water healer with Cleanse & RES Down — dependable Sorgott, Sakiel, and Water Spire support.",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "giiya",
+    "name": "Giiya",
+    "title": "the Peddler",
+    "iconUrl": "/icons/invokers/giiya.webp",
+    "rarity": "Legendary",
+    "element": "Wind",
+    "faction": "Cambion",
+    "class": "Support",
+    "subRoles": [
+      "Buffer",
+      "Debuffer",
+      "Healer"
+    ],
+    "primaryScaling": "HP%",
+    "damageType": "Magical",
+    "tags": [
+      "Speed Up",
+      "ATK Up",
+      "DEF Down",
+      "Heal",
+      "Cleanse"
+    ],
+    "tierGrade": "S+",
+    "modeGrades": {
+      "Clan Boss": "S+",
+      "Arena": "S+",
+      "Relic Boss": "S+"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Paragon",
+        "Accuracy"
+      ],
+      "statNote": "Maximize Skill Speed and Accuracy so Giiya cycles DEF Down, Speed Up, and Cleanse continuously.",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "sebastin",
+    "name": "Sebastin",
+    "title": "the Dreamweaver",
+    "iconUrl": "/icons/invokers/sebastin.webp",
+    "rarity": "Legendary",
+    "element": "Wind",
+    "faction": "Freeborn",
+    "class": "Support",
+    "subRoles": [
+      "Cleanser",
+      "Healer",
+      "Controller"
+    ],
+    "primaryScaling": "HP%",
+    "damageType": "Magical",
+    "tags": [
+      "Cleanse",
+      "Immunity",
+      "Heal",
+      "Weaken",
+      "Slow"
+    ],
+    "tierGrade": "S+",
+    "modeGrades": {
+      "Clan Boss": "S+",
+      "Arena": "S+",
+      "Crest Boss": "S+"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Paragon",
+        "Health"
+      ],
+      "statNote": "High HP%, Resistance, and Skill Speed keep Sebastin cleansing corruptions before boss nukes.",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "zukudo",
+    "name": "Zukudo",
+    "title": "Zukudo",
+    "iconUrl": "/icons/invokers/zukudo.webp",
+    "rarity": "Legendary",
+    "element": "Wind",
+    "faction": "Cambion",
+    "class": "Tank",
+    "subRoles": [
+      "Buffer",
+      "Controller"
+    ],
+    "primaryScaling": "DEF%",
+    "damageType": "Physical",
+    "tags": [
+      "Taunt",
+      "Speed Up",
+      "DEF Up",
+      "Launch"
+    ],
+    "tierGrade": "S",
+    "modeGrades": {
+      "Spire": "S+",
+      "Arena": "S"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Defense",
+        "Paragon"
+      ],
+      "statNote": "Wind Spire frontline Tank offering team DEF Up, Speed Up, and Arena Launch.",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "atanna",
+    "name": "Atanna",
+    "title": "the Convincer",
+    "iconUrl": "/icons/invokers/atanna.webp",
+    "rarity": "Epic",
+    "element": "Wind",
+    "faction": "Nocturna",
+    "class": "Tank",
+    "subRoles": [
+      "Shielder",
+      "Debuffer"
+    ],
+    "primaryScaling": "HP%",
+    "damageType": "Physical",
+    "tags": [
+      "Taunt",
+      "Shield",
+      "Weaken"
+    ],
+    "tierGrade": "A",
+    "modeGrades": {
+      "Spire": "S",
+      "Clan Boss": "A"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Health",
+        "Accuracy"
+      ],
+      "statNote": "HP%-scaling Wind shield tank who adds Weaken.",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "azuma",
+    "name": "Azuma",
+    "title": "Thunderclap",
+    "iconUrl": "/icons/invokers/azuma.webp",
+    "rarity": "Legendary",
+    "element": "Wind",
+    "faction": "Cambion",
+    "class": "Melee Attacker",
+    "subRoles": [
+      "Nuker",
+      "Buffer"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "Physical",
+    "tags": [
+      "Speed Up",
+      "Single Target Burst",
+      "Weaken"
+    ],
+    "tierGrade": "S",
+    "modeGrades": {
+      "Crest Boss": "S+",
+      "Clan Boss": "S"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Critical Damage",
+        "Critical Rate"
+      ],
+      "statNote": "Fast Wind melee striker that ignores Yskara's slow and applies Weaken.",
+      "targetCritRate": "70–75%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "cordus",
+    "name": "Cordus",
+    "title": "the Tempest",
+    "iconUrl": "/icons/invokers/cordus.webp",
+    "rarity": "Epic",
+    "element": "Wind",
+    "faction": "Lightseekers",
+    "class": "Melee Attacker",
+    "subRoles": [
+      "Nuker",
+      "AoE"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "Physical",
+    "tags": [
+      "Single Target Burst",
+      "AoE",
+      "Speed Up"
+    ],
+    "tierGrade": "A",
+    "modeGrades": {
+      "Crest Boss": "S",
+      "Spire": "S"
+    },
+    "acquisition": "fusion",
+    "acquisitionNote": "Accessible Wind Melee DPS",
+    "gearProfile": {
+      "preferredSets": [
+        "Critical Rate",
+        "Attack"
+      ],
+      "statNote": "High-tempo Wind melee DPS great for Yskara and Wind Spire.",
+      "targetCritRate": "70–75%",
+      "needsAccuracy": false
+    }
+  },
+  {
+    "id": "kimoku",
+    "name": "Kimoku",
+    "title": "Kimoku",
+    "iconUrl": "/icons/invokers/kimoku.webp",
+    "rarity": "Rare",
+    "element": "Wind",
+    "faction": "Cambion",
+    "class": "Melee Attacker",
+    "subRoles": [
+      "Nuker",
+      "Buffer"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "Physical",
+    "tags": [
+      "Single Target Burst",
+      "Speed Up",
+      "Weaken"
+    ],
+    "tierGrade": "B",
+    "modeGrades": {
+      "Crest Boss": "A",
+      "Spire": "A"
+    },
+    "acquisition": "starter",
+    "acquisitionNote": "Accessible Rare Wind Melee DPS",
+    "gearProfile": {
+      "preferredSets": [
+        "Critical Rate",
+        "Attack"
+      ],
+      "statNote": "Easy-to-awaken Wind melee Weaken applier.",
+      "targetCritRate": "70–75%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "lucentia",
+    "name": "Lucentia",
+    "title": "Lucentia",
+    "iconUrl": "/icons/invokers/lucentia.webp",
+    "rarity": "Legendary",
+    "element": "Wind",
+    "faction": "Lightseekers",
+    "class": "Ranged Attacker",
+    "subRoles": [
+      "Nuker",
+      "Debuffer"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "Physical",
+    "tags": [
+      "Single Target Burst",
+      "DEF Down",
+      "Crit Rate Up"
+    ],
+    "tierGrade": "S",
+    "modeGrades": {
+      "Clan Boss": "S+",
+      "Omnissi": "S"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Critical Damage",
+        "Critical Rate"
+      ],
+      "statNote": "Crit-focused ranged boss killer — self-buffs Crit Rate so 65% base CR reaches cap.",
+      "targetCritRate": "65–70%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "hallea",
+    "name": "Hallea",
+    "title": "Hallea",
+    "iconUrl": "/icons/invokers/hallea.webp",
+    "rarity": "Rare",
+    "element": "Wind",
+    "faction": "Lightseekers",
+    "class": "Support",
+    "subRoles": [
+      "Healer",
+      "Buffer",
+      "Cleanser"
+    ],
+    "primaryScaling": "HP%",
+    "damageType": "Magical",
+    "tags": [
+      "Heal",
+      "Speed Up",
+      "Cleanse"
+    ],
+    "tierGrade": "A",
+    "modeGrades": {
+      "Spire": "S+",
+      "Crest Boss": "S",
+      "Campaign": "A"
+    },
+    "acquisition": "starter",
+    "acquisitionNote": "Accessible Wind Healer & Cleanser",
+    "gearProfile": {
+      "preferredSets": [
+        "Paragon",
+        "Health"
+      ],
+      "statNote": "Speed Up + Cleanse directly counters Yskara's Frost/Fatigue debuffs.",
+      "needsAccuracy": false
+    }
+  },
+  {
+    "id": "kalix",
+    "name": "Kalix",
+    "title": "Kalix",
+    "iconUrl": "/icons/invokers/kalix.webp",
+    "rarity": "Rare",
+    "element": "Light",
+    "faction": "Lightseekers",
+    "class": "Ranged Attacker",
+    "subRoles": [
+      "Debuffer",
+      "AoE"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "DoT",
+    "tags": [
+      "Burn",
+      "AoE",
+      "Weaken"
+    ],
+    "tierGrade": "A",
+    "modeGrades": {
+      "Campaign": "A",
+      "Spire": "S"
+    },
+    "acquisition": "starter",
+    "acquisitionNote": "Common F2P Burn starter",
+    "gearProfile": {
+      "preferredSets": [
+        "Attack",
+        "Accuracy"
+      ],
+      "statNote": "Stack ATK% and Accuracy to scale Burn ticks. Avoid running Kalix against Sakiel or Fire Omnissi.",
+      "targetCritRate": "60–70% (ATK% & ACC first)",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "virtus",
+    "name": "Virtus",
+    "title": "the Heavensent",
+    "iconUrl": "/icons/invokers/virtus.webp",
+    "rarity": "Legendary",
+    "element": "Light",
+    "faction": "Lightseekers",
+    "class": "Tank",
+    "subRoles": [
+      "Shielder",
+      "Cleanser",
+      "Bruiser"
+    ],
+    "primaryScaling": "HP%",
+    "damageType": "Physical",
+    "tags": [
+      "Shield",
+      "Cleanse",
+      "Taunt",
+      "Immunity",
+      "DEF Down"
+    ],
+    "tierGrade": "S+",
+    "modeGrades": {
+      "Clan Boss": "S+",
+      "Relic Boss": "S+",
+      "Arena": "S+"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Health",
+        "Paragon"
+      ],
+      "statNote": "Top-tier S+ Light Tank combining team Shields, Immunity, Cleanse, and DEF Down.",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "jutsubo",
+    "name": "Jutsubo",
+    "title": "Jutsubo",
+    "iconUrl": "/icons/invokers/jutsubo.webp",
+    "rarity": "Legendary",
+    "element": "Light",
+    "faction": "Cambion",
+    "class": "Support",
+    "subRoles": [
+      "Healer",
+      "Buffer",
+      "Debuffer"
+    ],
+    "primaryScaling": "HP%",
+    "damageType": "Magical",
+    "tags": [
+      "Heal",
+      "DEF Down",
+      "Weaken",
+      "Buff Strip"
+    ],
+    "tierGrade": "S+",
+    "modeGrades": {
+      "Clan Boss": "S+",
+      "Relic Boss": "S+",
+      "Crest Boss": "S+"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Paragon",
+        "Accuracy"
+      ],
+      "statNote": "S+ meta support packing Healing, DEF Down, Weaken, and Buff Strip — hit encounter ACC first.",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "crestelle",
+    "name": "Crestelle",
+    "title": "Moonveil",
+    "iconUrl": "/icons/invokers/crestelle.webp",
+    "rarity": "Legendary",
+    "element": "Light",
+    "faction": "Eldrin",
+    "class": "Support",
+    "subRoles": [
+      "Healer",
+      "Cleanser",
+      "Shielder"
+    ],
+    "primaryScaling": "HP%",
+    "damageType": "Magical",
+    "tags": [
+      "Heal",
+      "Cleanse",
+      "Immunity",
+      "Shield"
+    ],
+    "tierGrade": "S+",
+    "modeGrades": {
+      "Clan Boss": "S+",
+      "Relic Boss": "S+",
+      "Crest Boss": "S+"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Paragon",
+        "Health"
+      ],
+      "statNote": "Stack HP%, Resistance, and Skill Speed — premier raid healer/cleanser for Sorgott, Sedula, and Pentiax.",
+      "needsAccuracy": false
+    }
+  },
+  {
+    "id": "gurgos",
+    "name": "Gurgos",
+    "title": "Ironchain",
+    "iconUrl": "/icons/invokers/gurgos.webp",
+    "rarity": "Legendary",
+    "element": "Light",
+    "faction": "Ironbands",
+    "class": "Melee Attacker",
+    "subRoles": [
+      "Nuker",
+      "Bruiser"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "Physical",
+    "tags": [
+      "Single Target Burst",
+      "AoE",
+      "Buff Strip",
+      "DEF Down"
+    ],
+    "tierGrade": "S+",
+    "modeGrades": {
+      "Crest Boss": "S+",
+      "Relic Boss": "S+",
+      "Arena": "S+"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Critical Damage",
+        "Critical Rate"
+      ],
+      "statNote": "Light melee powerhouse immune to Yskara's Blizzard slow. Target 70–75% Crit Rate + Crit DMG.",
+      "targetCritRate": "70–75%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "sanctus",
+    "name": "Sanctus",
+    "title": "the Valiant",
+    "iconUrl": "/icons/invokers/sanctus.webp",
+    "rarity": "Epic",
+    "element": "Light",
+    "faction": "Lightseekers",
+    "class": "Melee Attacker",
+    "subRoles": [
+      "Bruiser",
+      "Cleanser"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "Physical",
+    "tags": [
+      "Single Target Burst",
+      "AoE",
+      "Cleanse"
+    ],
+    "tierGrade": "A",
+    "modeGrades": {
+      "Relic Boss": "S",
+      "Crest Boss": "A",
+      "Spire": "S"
+    },
+    "acquisition": "fusion",
+    "acquisitionNote": "Fusion Light Melee Fighter",
+    "gearProfile": {
+      "preferredSets": [
+        "Critical Rate",
+        "Attack"
+      ],
+      "statNote": "Light Melee DPS with AoE + Cleanse — shines vs Althar & Yskara.",
+      "targetCritRate": "70–75%",
+      "needsAccuracy": false
+    }
+  },
+  {
+    "id": "rebelle",
+    "name": "Rebelle",
+    "title": "the Starsailor",
+    "iconUrl": "/icons/invokers/rebelle.webp",
+    "rarity": "Legendary",
+    "element": "Light",
+    "faction": "Freeborn",
+    "class": "Ranged Attacker",
+    "subRoles": [
+      "Nuker",
+      "AoE"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "Physical",
+    "tags": [
+      "AoE",
+      "Single Target Burst",
+      "Crit Rate Up"
+    ],
+    "tierGrade": "S",
+    "modeGrades": {
+      "Relic Boss": "S+",
+      "Campaign": "S+",
+      "Spire": "S+"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Critical Damage",
+        "Attack"
+      ],
+      "statNote": "Light AoE + burst carry ideal for Althar's skeleton waves and Campaign.",
+      "targetCritRate": "65–70% (self CR buff)",
+      "needsAccuracy": false
+    }
+  },
+  {
+    "id": "kaelis",
+    "name": "Kaelis",
+    "title": "Princess Kaelis",
+    "iconUrl": "/icons/invokers/kaelis.webp",
+    "rarity": "Epic",
+    "element": "Light",
+    "faction": "Eldrin",
+    "class": "Ranged Attacker",
+    "subRoles": [
+      "Debuffer",
+      "Buffer"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "Magical",
+    "tags": [
+      "DEF Down",
+      "RES Down",
+      "Buff Strip",
+      "AoE"
+    ],
+    "tierGrade": "S",
+    "modeGrades": {
+      "Relic Boss": "S+",
+      "Arena": "S",
+      "Crest Boss": "S"
+    },
+    "acquisition": "login",
+    "acquisitionNote": "Early progression Light AoE Debuffer",
+    "gearProfile": {
+      "preferredSets": [
+        "Accuracy",
+        "Critical Rate"
+      ],
+      "statNote": "Triple-utility Light mage (DEF Down + RES Down + Buff Strip) — amazing vs Sakiel, Galvos, and Althar.",
+      "targetCritRate": "70–75%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "dylaine",
+    "name": "Dylaine",
+    "title": "Fatefinder Dylaine",
+    "iconUrl": "/icons/invokers/dylaine.webp",
+    "rarity": "Epic",
+    "element": "Light",
+    "faction": "Magi",
+    "class": "Support",
+    "subRoles": [
+      "Healer",
+      "Cleanser"
+    ],
+    "primaryScaling": "HP%",
+    "damageType": "Magical",
+    "tags": [
+      "Heal",
+      "Cleanse",
+      "DEF Up"
+    ],
+    "tierGrade": "A",
+    "modeGrades": {
+      "Campaign": "S",
+      "Clan Boss": "A",
+      "Spire": "S"
+    },
+    "acquisition": "fusion",
+    "acquisitionNote": "Accessible Light Healer & Cleanser",
+    "gearProfile": {
+      "preferredSets": [
+        "Health",
+        "Paragon"
+      ],
+      "statNote": "Reliable Light Healer + Cleanse for Sorgott, Althar, and Light Spire.",
+      "needsAccuracy": false
+    }
+  },
+  {
+    "id": "marilla",
+    "name": "Marilla",
+    "title": "the Black Salvo",
+    "iconUrl": "/icons/invokers/marilla.webp",
+    "rarity": "Legendary",
+    "element": "Dark",
+    "faction": "Nocturna",
+    "class": "Ranged Attacker",
+    "subRoles": [
+      "Nuker",
+      "AoE",
+      "Debuffer"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "Physical",
+    "tags": [
+      "AoE",
+      "DEF Down",
+      "Weaken",
+      "Single Target Burst"
+    ],
+    "tierGrade": "S+",
+    "modeGrades": {
+      "Clan Boss": "S+",
+      "Relic Boss": "S+",
+      "Campaign": "S+"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Critical Damage",
+        "Attack"
+      ],
+      "statNote": "Premier Dark ranged carry — aim 70–75% Crit Rate, high Crit DMG, and encounter Accuracy to land DEF Down + Weaken.",
+      "targetCritRate": "70–75%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "khrono",
+    "name": "Khrono",
+    "title": "the Timewinder",
+    "iconUrl": "/icons/invokers/khrono.webp",
+    "rarity": "Legendary",
+    "element": "Dark",
+    "faction": "Magi",
+    "class": "Support",
+    "subRoles": [
+      "Buffer",
+      "Cleanser",
+      "Controller"
+    ],
+    "primaryScaling": "HP%",
+    "damageType": "Magical",
+    "tags": [
+      "Speed Up",
+      "Immunity",
+      "Cleanse",
+      "Slow",
+      "RES Down"
+    ],
+    "tierGrade": "S+",
+    "modeGrades": {
+      "Arena": "S+",
+      "Clan Boss": "S+",
+      "Crest Boss": "S+"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Paragon",
+        "Accuracy"
+      ],
+      "statNote": "Build maximum Skill Speed + Paragon 5pc so Khrono accelerates the entire squad's cooldowns.",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "kryxa",
+    "name": "Kryxa",
+    "title": "the Giantfeller",
+    "iconUrl": "/icons/invokers/kryxa.webp",
+    "rarity": "Legendary",
+    "element": "Dark",
+    "faction": "Ironbands",
+    "class": "Tank",
+    "subRoles": [
+      "Debuffer",
+      "Bruiser"
+    ],
+    "primaryScaling": "DEF%",
+    "damageType": "Physical",
+    "tags": [
+      "Taunt",
+      "Weaken",
+      "DEF Down",
+      "Shield"
+    ],
+    "tierGrade": "S",
+    "modeGrades": {
+      "Clan Boss": "S+",
+      "Spire": "S+"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Defense",
+        "Accuracy"
+      ],
+      "statNote": "Role-compressed Dark Tank bringing both DEF Down and Weaken — stack DEF% and encounter Accuracy.",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "belmor",
+    "name": "Belmor",
+    "title": "Belmor",
+    "iconUrl": "/icons/invokers/belmor.webp",
+    "rarity": "Rare",
+    "element": "Dark",
+    "faction": "Stonehearts",
+    "class": "Tank",
+    "subRoles": [
+      "Controller"
+    ],
+    "primaryScaling": "HP%",
+    "damageType": "Physical",
+    "tags": [
+      "Taunt",
+      "Launch",
+      "Shock"
+    ],
+    "tierGrade": "C",
+    "modeGrades": {
+      "Arena": "B",
+      "Campaign": "B"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Health",
+        "Accuracy"
+      ],
+      "statNote": "Control-heavy Rare tank — useful for Campaign waves, penalized on Control-immune bosses.",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "durlag",
+    "name": "Durlag",
+    "title": "the Kingsbane",
+    "iconUrl": "/icons/invokers/durlag.webp",
+    "rarity": "Legendary",
+    "element": "Dark",
+    "faction": "Ironbands",
+    "class": "Melee Attacker",
+    "subRoles": [
+      "Bruiser",
+      "Debuffer"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "Physical",
+    "tags": [
+      "Bleed",
+      "DEF Down",
+      "Heal Reduction",
+      "Single Target Burst"
+    ],
+    "tierGrade": "S",
+    "modeGrades": {
+      "Relic Boss": "S+",
+      "Crest Boss": "S+"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Critical Rate",
+        "Accuracy"
+      ],
+      "statNote": "Melee Bleed + Heal Reduction bruiser — top counter to both Ulgorim and Yskara.",
+      "targetCritRate": "70–75%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "hasuna",
+    "name": "Hasuna",
+    "title": "Hasuna",
+    "iconUrl": "/icons/invokers/hasuna.webp",
+    "rarity": "Epic",
+    "element": "Dark",
+    "faction": "Cambion",
+    "class": "Melee Attacker",
+    "subRoles": [
+      "Nuker",
+      "Debuffer"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "Physical",
+    "tags": [
+      "Single Target Burst",
+      "Bleed",
+      "DEF Down"
+    ],
+    "tierGrade": "S",
+    "modeGrades": {
+      "Clan Boss": "S",
+      "Crest Boss": "S"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Critical Damage",
+        "Critical Rate"
+      ],
+      "statNote": "High single-target Dark melee boss DPS with DEF Down. Aim for 70–75% Crit Rate + Accuracy.",
+      "targetCritRate": "70–75%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "kanraku",
+    "name": "Kanraku",
+    "title": "Duchess Kanraku",
+    "iconUrl": "/icons/invokers/kanraku.webp",
+    "rarity": "Legendary",
+    "element": "Dark",
+    "faction": "Cambion",
+    "class": "Ranged Attacker",
+    "subRoles": [
+      "Controller",
+      "Debuffer"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "Magical",
+    "tags": [
+      "Shock",
+      "Buff Strip",
+      "RES Down",
+      "AoE"
+    ],
+    "tierGrade": "S",
+    "modeGrades": {
+      "Arena": "S+",
+      "Relic Boss": "A"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Paragon",
+        "Accuracy"
+      ],
+      "statNote": "Arena control specialist with AoE Shock + Buff Strip. Less effective on Control-immune bosses.",
+      "targetCritRate": "70–75%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "kera",
+    "name": "Kera",
+    "title": "Deathkiss",
+    "iconUrl": "/icons/invokers/kera.webp",
+    "rarity": "Epic",
+    "element": "Dark",
+    "faction": "Freeborn",
+    "class": "Ranged Attacker",
+    "subRoles": [
+      "Debuffer",
+      "Nuker"
+    ],
+    "primaryScaling": "ATK%",
+    "damageType": "Magical",
+    "tags": [
+      "Weaken",
+      "RES Down",
+      "Buff Strip",
+      "Single Target Burst"
+    ],
+    "tierGrade": "S",
+    "modeGrades": {
+      "Clan Boss": "S",
+      "Crest Boss": "S"
+    },
+    "acquisition": "summon",
+    "gearProfile": {
+      "preferredSets": [
+        "Accuracy",
+        "Critical Rate"
+      ],
+      "statNote": "High-value debuffer for Galvos & Sedula — meet Accuracy threshold first, then Crit Rate.",
+      "targetCritRate": "70–75%",
+      "needsAccuracy": true
+    }
+  },
+  {
+    "id": "lumisa",
+    "name": "Lumisa",
+    "title": "Darkseer Lumisa",
+    "iconUrl": "/icons/invokers/lumisa.webp",
+    "rarity": "Rare",
+    "element": "Dark",
+    "faction": "Lightseekers",
+    "class": "Support",
+    "subRoles": [
+      "Healer",
+      "Cleanser"
+    ],
+    "primaryScaling": "HP%",
+    "damageType": "Magical",
+    "tags": [
+      "Heal",
+      "Cleanse",
+      "RES Down"
+    ],
+    "tierGrade": "A",
+    "modeGrades": {
+      "Spire": "S+",
+      "Clan Boss": "A",
+      "Campaign": "A"
+    },
+    "acquisition": "starter",
+    "acquisitionNote": "Free Starter Dark Healer & Cleanser",
+    "gearProfile": {
+      "preferredSets": [
+        "Health",
+        "Paragon"
+      ],
+      "statNote": "Accessible Dark Healer + Cleanse + RES Down for Sorgott and Dark Spire.",
+      "needsAccuracy": true
+    }
+  }
+]

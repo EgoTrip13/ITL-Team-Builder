@@ -1,0 +1,182 @@
+{
+  "relicSets": [
+    {
+      "id": "critical_rate",
+      "name": "Critical Rate",
+      "threePieceBonus": "+12% Crit Rate",
+      "fivePieceBonus": "+24% Crit Rate & +15% Crit DMG",
+      "bestFor": ["Melee Attacker", "Ranged Attacker", "Nuker", "Bruiser"]
+    },
+    {
+      "id": "attack",
+      "name": "Attack",
+      "threePieceBonus": "+15% ATK",
+      "fivePieceBonus": "+30% ATK & +10% Armor Penetration",
+      "bestFor": ["ATK% DPS", "Burn", "Bleed", "Nuker"]
+    },
+    {
+      "id": "accuracy",
+      "name": "Accuracy",
+      "threePieceBonus": "+40 Accuracy",
+      "fivePieceBonus": "+90 Accuracy & +15% Debuff Duration chance",
+      "bestFor": ["Debuffer", "Controller", "Burn", "Heal Reduction"]
+    },
+    {
+      "id": "health",
+      "name": "Health",
+      "threePieceBonus": "+15% HP",
+      "fivePieceBonus": "+32% HP & +10% Shield/Heal Potency",
+      "bestFor": ["HP% Tank", "Healer", "Shielder", "Support"]
+    },
+    {
+      "id": "defense",
+      "name": "Defense",
+      "threePieceBonus": "+18% DEF",
+      "fivePieceBonus": "+36% DEF & 10% Damage Mitigation",
+      "bestFor": ["DEF% Tank", "Bruiser"]
+    },
+    {
+      "id": "critical_damage",
+      "name": "Critical Damage",
+      "threePieceBonus": "+22% Crit DMG",
+      "fivePieceBonus": "+45% Crit DMG on critical hits",
+      "bestFor": ["Late-game Carry", "Nuker"]
+    },
+    {
+      "id": "paragon",
+      "name": "Paragon",
+      "threePieceBonus": "+12% Skill Speed & +15 Resistance",
+      "fivePieceBonus": "+22% Skill Speed, +35 Resistance & +10% Team Aura",
+      "bestFor": ["Cleanser", "Buffer", "Healer", "Arena Support"]
+    }
+  ],
+  "accessorySlots": [
+    {
+      "slot": "Amulet",
+      "requiredAwakening": 0,
+      "possibleMainStats": ["ATK", "DEF"],
+      "recommendedByRole": {
+        "dps": "ATK (Flat) w/ Crit Rate & ATK% subs",
+        "debuffer": "ATK or DEF w/ Accuracy & Skill Speed subs",
+        "tank": "DEF (Flat) w/ HP% & DEF% subs",
+        "support": "DEF (Flat) w/ HP% & Skill Speed subs"
+      }
+    },
+    {
+      "slot": "Earrings",
+      "requiredAwakening": 2,
+      "possibleMainStats": ["HP"],
+      "recommendedByRole": {
+        "dps": "HP (Flat) w/ Crit Rate & Crit DMG subs",
+        "debuffer": "HP (Flat) w/ Accuracy & Speed subs",
+        "tank": "HP (Flat) w/ HP% & DEF% subs",
+        "support": "HP (Flat) w/ HP% & Resistance subs"
+      }
+    },
+    {
+      "slot": "Banner",
+      "requiredAwakening": 4,
+      "possibleMainStats": ["ATK%", "DEF%", "HP%", "Crit Rate", "Crit DMG"],
+      "recommendedByRole": {
+        "dps": "Crit DMG (or Crit Rate until 70–75% cap)",
+        "debuffer": "HP% or ATK% w/ high Accuracy subs",
+        "tank": "HP% (or DEF% if DEF-scaling)",
+        "support": "HP% w/ Skill Speed & Resistance subs"
+      }
+    },
+    {
+      "slot": "Talisman",
+      "requiredAwakening": 5,
+      "possibleMainStats": ["Combo SPD", "Skill SPD", "Skill Recovery", "Mana Gen"],
+      "recommendedByRole": {
+        "dps": "Combo SPD or Skill SPD",
+        "debuffer": "Skill SPD or Skill Recovery (higher debuff uptime)",
+        "tank": "Skill Recovery or Mana Gen (shield/taunt uptime)",
+        "support": "Skill SPD or Skill Recovery (faster heals/cleanse)"
+      }
+    },
+    {
+      "slot": "Flask",
+      "requiredAwakening": 6,
+      "possibleMainStats": ["Accuracy", "Resistance", "Instinct"],
+      "recommendedByRole": {
+        "dps": "Instinct (or Accuracy if landing boss debuffs)",
+        "debuffer": "Accuracy (easiest way to clear boss ACC threshold)",
+        "tank": "Resistance (or Accuracy if landing Taunt/Heal Reduction)",
+        "support": "Resistance (prevents stuns/corruptions on Cleanser)"
+      }
+    }
+  ],
+  "slotMainStatDefaults": {
+    "dps_atk": {
+      "Weapon": "ATK (Fixed)",
+      "Helmet": "HP (Fixed)",
+      "Shield": "DEF (Fixed)",
+      "Pauldrons": "ATK% / Crit DMG",
+      "Gloves": "Crit Rate (aim 70–75%) or Crit DMG",
+      "Chest": "ATK%",
+      "Belt": "ATK% or Accuracy (if debuffer)",
+      "Boots": "Skill SPD / ATK%"
+    },
+    "dps_def": {
+      "Weapon": "ATK (Fixed)",
+      "Helmet": "HP (Fixed)",
+      "Shield": "DEF (Fixed)",
+      "Pauldrons": "DEF% / Crit DMG",
+      "Gloves": "Crit Rate (aim 70–75%) or DEF%",
+      "Chest": "DEF%",
+      "Belt": "DEF%",
+      "Boots": "Skill SPD / DEF%"
+    },
+    "dps_hp": {
+      "Weapon": "ATK (Fixed)",
+      "Helmet": "HP (Fixed)",
+      "Shield": "DEF (Fixed)",
+      "Pauldrons": "HP% / Crit DMG",
+      "Gloves": "Crit Rate (aim 70–75%) or HP%",
+      "Chest": "HP%",
+      "Belt": "HP%",
+      "Boots": "Skill SPD / HP%"
+    },
+    "tank_hp": {
+      "Weapon": "ATK (Fixed)",
+      "Helmet": "HP (Fixed)",
+      "Shield": "DEF (Fixed)",
+      "Pauldrons": "HP%",
+      "Gloves": "HP%",
+      "Chest": "HP%",
+      "Belt": "HP% or Accuracy (for Taunt/Debuffs)",
+      "Boots": "Skill SPD / HP%"
+    },
+    "tank_def": {
+      "Weapon": "ATK (Fixed)",
+      "Helmet": "HP (Fixed)",
+      "Shield": "DEF (Fixed)",
+      "Pauldrons": "DEF%",
+      "Gloves": "DEF% or HP%",
+      "Chest": "DEF%",
+      "Belt": "DEF% or Accuracy (for Taunt/Debuffs)",
+      "Boots": "Skill SPD / DEF%"
+    },
+    "support_hp": {
+      "Weapon": "ATK (Fixed)",
+      "Helmet": "HP (Fixed)",
+      "Shield": "DEF (Fixed)",
+      "Pauldrons": "HP%",
+      "Gloves": "HP%",
+      "Chest": "HP%",
+      "Belt": "Resistance or Accuracy",
+      "Boots": "Skill SPD"
+    },
+    "support_atk": {
+      "Weapon": "ATK (Fixed)",
+      "Helmet": "HP (Fixed)",
+      "Shield": "DEF (Fixed)",
+      "Pauldrons": "ATK% / HP%",
+      "Gloves": "HP% or Crit Rate",
+      "Chest": "ATK% or HP%",
+      "Belt": "Accuracy or Resistance",
+      "Boots": "Skill SPD"
+    }
+  }
+}

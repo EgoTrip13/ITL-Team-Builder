@@ -230,11 +230,15 @@ export function matchTeamTitans(
   encounter: Encounter,
   activeElement: ExtendedElement,
   titans: Titan[],
-  roster: UserRoster
+  roster: UserRoster,
+  bannedTitanIds: string[] = []
 ): { primary: TitanRecommendation | null; pairings: TitanRecommendation[] } {
   if (team.length === 0) return { primary: null, pairings: [] };
 
-  const ownedTitans = titans.filter((t) => roster.titans[t.id]?.owned);
+  const bannedSet = new Set(bannedTitanIds);
+  const ownedTitans = titans.filter(
+    (t) => roster.titans[t.id]?.owned && !bannedSet.has(t.id)
+  );
   if (ownedTitans.length === 0) return { primary: null, pairings: [] };
 
   const coveredSet = new Set(coveredTags);

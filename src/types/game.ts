@@ -409,6 +409,7 @@ export interface EngineRequest {
   roster: UserRoster;
   pinnedInvokerIds: string[];
   bannedInvokerIds: string[];
+  bannedTitanIds?: string[];
   invokers: Invoker[];
   titans: Titan[];
   encounters: Encounter[];

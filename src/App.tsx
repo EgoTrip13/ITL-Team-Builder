@@ -46,6 +46,7 @@ export default function App() {
     titans: store.allTitans,
     pinnedInvokerIds: store.pinnedInvokerIds,
     bannedInvokerIds: store.bannedInvokerIds,
+    bannedTitanIds: store.bannedTitanIds,
   });
 
   return (
@@ -115,10 +116,13 @@ export default function App() {
                 result={result}
                 isComputing={isComputing}
                 bannedInvokerIds={store.bannedInvokerIds}
+                bannedTitanIds={store.bannedTitanIds}
                 pinnedInvokerIds={store.pinnedInvokerIds}
                 allInvokers={store.allInvokers}
+                allTitans={store.allTitans}
                 onTogglePin={store.togglePin}
                 onToggleBan={store.toggleBan}
+                onToggleBanTitan={store.toggleBanTitan}
                 onResetOverrides={store.resetOverrides}
                 onApplyBenchSwap={store.applyBenchSwap}
                 onOpenGear={(slot) => setGearModalSlot(slot)}

@@ -665,4 +665,56 @@ describe('ITL Team Builder 5-Layer Scoring Engine', () => {
     expect(arataxState.skillLevel).toBe(15);
     expect(arataxState.skillMax).toBe(20);
   });
+
+  it('v0.2.1 Titan Exclusion: removes excluded Titans from Primary and Squad pairings and promotes the next-best legal Titan', () => {
+    const roster = makeRoster(
+      ['ruthos', 'kalix', 'pyla', 'droviss', 'hasuna'],
+      { awakening: 5, builtTier: 'maxed' },
+      ['reltalis', 'visciant', 'aratax', 'litria']
+    );
+
+    const baseline = solveTeam({
+      encounterId: 'relic_ulgorim',
+      roster,
+      pinnedInvokerIds: [],
+      bannedInvokerIds: [],
+      bannedTitanIds: [],
+      invokers,
+      titans,
+      encounters,
+      gearRules,
+    });
+    const firstPrimaryId = baseline.titanRecommendation!.titan.id;
+    expect(baseline.titanPairings.some((p) => p.titan.id === firstPrimaryId)).toBe(true);
+
+    const withBan = solveTeam({
+      encounterId: 'relic_ulgorim',
+      roster,
+      pinnedInvokerIds: [],
+      bannedInvokerIds: [],
+      bannedTitanIds: [firstPrimaryId],
+      invokers,
+      titans,
+      encounters,
+      gearRules,
+    });
+    expect(withBan.titanRecommendation).not.toBeNull();
+    expect(withBan.titanRecommendation!.titan.id).not.toBe(firstPrimaryId);
+    expect(withBan.titanPairings.some((p) => p.titan.id === firstPrimaryId)).toBe(false);
+
+    // Excluding all owned Titans leaves titanRecommendation null cleanly
+    const allBanned = solveTeam({
+      encounterId: 'relic_ulgorim',
+      roster,
+      pinnedInvokerIds: [],
+      bannedInvokerIds: [],
+      bannedTitanIds: ['reltalis', 'visciant', 'aratax', 'litria'],
+      invokers,
+      titans,
+      encounters,
+      gearRules,
+    });
+    expect(allBanned.titanRecommendation).toBeNull();
+    expect(allBanned.titanPairings).toHaveLength(0);
+  });
 });

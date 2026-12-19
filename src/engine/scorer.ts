@@ -513,7 +513,8 @@ export function solveTeam(request: EngineRequest): EngineResult {
       encounter,
       activeElement,
       request.titans,
-      request.roster
+      request.roster,
+      request.bannedTitanIds ?? []
     );
     const titanScore = titanRec ? titanRec.score : 0;
 
@@ -628,7 +629,8 @@ export function solveTeam(request: EngineRequest): EngineResult {
     encounter,
     activeElement,
     request.titans,
-    request.roster
+    request.roster,
+    request.bannedTitanIds ?? []
   );
   const titanSynergy = titanRec ? titanRec.score : 0;
 

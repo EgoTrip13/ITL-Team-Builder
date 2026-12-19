@@ -1,4 +1,4 @@
-import { Link2, Sparkles, Star } from 'lucide-react';
+import { Ban, Link2, Sparkles, Star } from 'lucide-react';
 import type { TitanRecommendation } from '../types/game';
 import { ELEMENT_BADGE, GRADE_BADGE, RARITY_TEXT } from '../utils/styles';
 import { UnitAvatar } from './UnitAvatar';
@@ -6,12 +6,18 @@ import { UnitAvatar } from './UnitAvatar';
 interface TitanPairingCardProps {
   recommendation: TitanRecommendation | null;
   pairings: TitanRecommendation[];
+  bannedTitanCount?: number;
+  onBanTitan: (id: string) => void;
+  onResetTitanBans?: () => void;
   onOpenRoster: () => void;
 }
 
 export function TitanPairingCard({
   recommendation,
   pairings,
+  bannedTitanCount = 0,
+  onBanTitan,
+  onResetTitanBans,
   onOpenRoster,
 }: TitanPairingCardProps) {
   if (!recommendation) {
@@ -23,21 +29,40 @@ export function TitanPairingCard({
           </div>
           <div>
             <h3 className="text-sm font-bold text-white">
-              No Compatible Owned Titans for This Squad&apos;s Factions
+              {bannedTitanCount > 0
+                ? 'All Compatible Owned Titans Are Excluded'
+                : "No Compatible Owned Titans for This Squad's Factions"}
             </h3>
             <p className="text-xs text-[#9aabbf]">
-              Titans bond strictly to Invokers of their own faction (except universal Dragon{' '}
-              <strong className="text-[#e5e5c7]">Litria</strong>). Add matching-faction Titans or Litria in My Roster.
+              {bannedTitanCount > 0
+                ? 'Un-exclude one or more Titans above (or click Reset) to re-enable Titan pairings for this fight.'
+                : (
+                  <>
+                    Titans bond strictly to Invokers of their own faction (except universal Dragon{' '}
+                    <strong className="text-[#e5e5c7]">Litria</strong>). Add matching-faction Titans or Litria in My Roster.
+                  </>
+                )}
             </p>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={onOpenRoster}
-          className="itl-btn-gold shrink-0 rounded-xl px-3 py-1.5 text-xs font-extrabold"
-        >
-          Manage Titans
-        </button>
+        <div className="flex shrink-0 items-center gap-2">
+          {bannedTitanCount > 0 && onResetTitanBans && (
+            <button
+              type="button"
+              onClick={onResetTitanBans}
+              className="rounded-xl border border-[#f05d56]/45 bg-[#f05d56]/15 px-3 py-1.5 text-xs font-bold text-[#ff9b96] transition hover:bg-[#f05d56]/25"
+            >
+              Restore Excluded
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onOpenRoster}
+            className="itl-btn-gold shrink-0 rounded-xl px-3 py-1.5 text-xs font-extrabold"
+          >
+            Manage Titans
+          </button>
+        </div>
       </div>
     );
   }
@@ -108,21 +133,32 @@ export function TitanPairingCard({
           </div>
         </div>
 
-        <div className="flex items-center gap-2 rounded-xl border border-[#d6bb63]/40 bg-[#090f1b]/85 px-3 py-2">
-          <Link2 className="h-4 w-4 text-[#ffdd6e]" />
-          <div>
-            <div className="text-[9px] font-bold uppercase tracking-wider text-[#d6bb63]">
-              Bonded Bearer ({recommendation.bondedToInvokerFaction})
-            </div>
-            <div className="mt-0.5 flex items-center gap-1.5 text-xs font-bold text-white">
-              <span>{recommendation.bondedToInvokerName}</span>
-              <span
-                className={`rounded border px-1.5 py-0.2 text-[9px] font-semibold ${ELEMENT_BADGE[recommendation.inheritedElement]}`}
-              >
-                Inherits {recommendation.inheritedElement}
-              </span>
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 rounded-xl border border-[#d6bb63]/40 bg-[#090f1b]/85 px-3 py-2">
+            <Link2 className="h-4 w-4 text-[#ffdd6e]" />
+            <div>
+              <div className="text-[9px] font-bold uppercase tracking-wider text-[#d6bb63]">
+                Bonded Bearer ({recommendation.bondedToInvokerFaction})
+              </div>
+              <div className="mt-0.5 flex items-center gap-1.5 text-xs font-bold text-white">
+                <span>{recommendation.bondedToInvokerName}</span>
+                <span
+                  className={`rounded border px-1.5 py-0.2 text-[9px] font-semibold ${ELEMENT_BADGE[recommendation.inheritedElement]}`}
+                >
+                  Inherits {recommendation.inheritedElement}
+                </span>
+              </div>
             </div>
           </div>
+          <button
+            type="button"
+            onClick={() => onBanTitan(titan.id)}
+            title={`Exclude ${titan.name} from this fight & recompute`}
+            aria-label={`Exclude Titan ${titan.name}`}
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#20374f] bg-[#090f1b]/85 text-[#9aabbf] transition hover:border-[#f05d56]/55 hover:bg-[#f05d56]/15 hover:text-[#ff9b96]"
+          >
+            <Ban className="h-4 w-4" />
+          </button>
         </div>
       </div>
 
@@ -174,9 +210,20 @@ export function TitanPairingCard({
                     <span className="truncate text-xs font-bold text-white">
                       {pair.titan.name}
                     </span>
-                    <span className="shrink-0 rounded bg-[#ffdd6e]/14 px-1.5 py-0.5 text-[9px] font-bold text-[#ffdd6e]">
-                      {pair.titan.boundPassive}
-                    </span>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <span className="rounded bg-[#ffdd6e]/14 px-1.5 py-0.5 text-[9px] font-bold text-[#ffdd6e]">
+                        {pair.titan.boundPassive}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => onBanTitan(pair.titan.id)}
+                        title={`Exclude ${pair.titan.name} from this fight & recompute`}
+                        aria-label={`Exclude Titan ${pair.titan.name}`}
+                        className="rounded-md border border-[#20374f] bg-[#0b1322] p-1 text-[#9aabbf] transition hover:border-[#f05d56]/55 hover:bg-[#f05d56]/15 hover:text-[#ff9b96]"
+                      >
+                        <Ban className="h-3 w-3" />
+                      </button>
+                    </div>
                   </div>
                   <div className="truncate text-[11px] text-[#e5e5c7]">
                     → <strong className="text-white">{pair.bondedToInvokerName}</strong>{' '}

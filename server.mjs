@@ -8,7 +8,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, 'dist');
 const PORT = Number(process.env.PORT || 3000);
 const HOST = '0.0.0.0';
-const APP_VERSION = 'v0.2.0 Beta';
+const APP_VERSION = 'v0.2.1 Beta';
 
 const SAFE_LAMB_SLUG_RE = /^\/api\/lamb\/([a-zA-Z0-9_-]{4,80})\/?$/;
 const SAFE_MEDIA_FILE_RE = /^\/media\/([a-fA-F0-9]{16,128}\.(?:webp|png|jpe?g))$/;

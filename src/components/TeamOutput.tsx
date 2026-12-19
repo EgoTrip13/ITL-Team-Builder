@@ -4,6 +4,7 @@ import type {
   EngineResult,
   Invoker,
   RecommendedSlot,
+  Titan,
 } from '../types/game';
 import { BackupBench } from './BackupBench';
 import { MissingPieceAlerts } from './MissingPieceAlerts';
@@ -15,10 +16,13 @@ interface TeamOutputProps {
   result: EngineResult | null;
   isComputing: boolean;
   bannedInvokerIds: string[];
+  bannedTitanIds: string[];
   pinnedInvokerIds: string[];
   allInvokers: Invoker[];
+  allTitans: Titan[];
   onTogglePin: (id: string) => void;
   onToggleBan: (id: string) => void;
+  onToggleBanTitan: (id: string) => void;
   onResetOverrides: () => void;
   onApplyBenchSwap: (replacesId: string, candidateId: string) => void;
   onOpenGear: (slot: RecommendedSlot) => void;
@@ -31,10 +35,13 @@ export function TeamOutput({
   result,
   isComputing,
   bannedInvokerIds,
+  bannedTitanIds,
   pinnedInvokerIds,
   allInvokers,
+  allTitans,
   onTogglePin,
   onToggleBan,
+  onToggleBanTitan,
   onResetOverrides,
   onApplyBenchSwap,
   onOpenGear,
@@ -42,7 +49,9 @@ export function TeamOutput({
   onOpenRoster,
 }: TeamOutputProps) {
   const hasOverrides =
-    pinnedInvokerIds.length > 0 || bannedInvokerIds.length > 0;
+    pinnedInvokerIds.length > 0 ||
+    bannedInvokerIds.length > 0 ||
+    bannedTitanIds.length > 0;
 
   if (!result) {
     return (
@@ -116,14 +125,20 @@ export function TeamOutput({
                 className="inline-flex items-center gap-1 rounded-lg border border-[#d6bb63]/55 bg-[#ffdd6e]/15 px-2.5 py-1 text-[11px] font-bold text-[#ffdd6e] transition hover:bg-[#ffdd6e]/25"
               >
                 <RotateCcw className="h-3 w-3" />
-                Reset ({pinnedInvokerIds.length + bannedInvokerIds.length})
+                Reset (
+                {pinnedInvokerIds.length +
+                  bannedInvokerIds.length +
+                  bannedTitanIds.length}
+                )
               </button>
             )}
           </div>
         </div>
 
         {/* Compact Kit Coverage & Excluded Chips */}
-        {(result.coveredTags.length > 0 || bannedInvokerIds.length > 0) && (
+        {(result.coveredTags.length > 0 ||
+          bannedInvokerIds.length > 0 ||
+          bannedTitanIds.length > 0) && (
           <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-[#94aad2]/14 pt-2.5">
             <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#d6bb63]">
               <Sparkles className="h-3 w-3" />
@@ -138,7 +153,7 @@ export function TeamOutput({
               </span>
             ))}
 
-            {bannedInvokerIds.length > 0 && (
+            {(bannedInvokerIds.length > 0 || bannedTitanIds.length > 0) && (
               <div className="ml-auto flex flex-wrap items-center gap-1">
                 <span className="text-[10px] font-bold text-[#ff9b96]">
                   Excluded:
@@ -147,12 +162,26 @@ export function TeamOutput({
                   const name = allInvokers.find((i) => i.id === id)?.name ?? id;
                   return (
                     <button
-                      key={id}
+                      key={`inv-${id}`}
                       type="button"
                       onClick={() => onToggleBan(id)}
                       className="rounded border border-[#f05d56]/45 bg-[#f05d56]/15 px-1.5 py-0.5 text-[10px] font-bold text-[#ff9b96] hover:bg-[#f05d56]/25"
                     >
                       {name} ×
+                    </button>
+                  );
+                })}
+                {bannedTitanIds.map((id) => {
+                  const name = allTitans.find((t) => t.id === id)?.name ?? id;
+                  return (
+                    <button
+                      key={`tit-${id}`}
+                      type="button"
+                      onClick={() => onToggleBanTitan(id)}
+                      title={`Restore Titan ${name}`}
+                      className="rounded border border-[#8e7cff]/50 bg-[#8e7cff]/20 px-1.5 py-0.5 text-[10px] font-bold text-[#d0c7ff] hover:bg-[#8e7cff]/30"
+                    >
+                      Titan: {name} ×
                     </button>
                   );
                 })}
@@ -198,6 +227,7 @@ export function TeamOutput({
                   titanPairing={slotTitan}
                   onTogglePin={onTogglePin}
                   onBan={onToggleBan}
+                  onBanTitan={onToggleBanTitan}
                   onOpenGear={onOpenGear}
                 />
               );
@@ -213,6 +243,9 @@ export function TeamOutput({
             <TitanPairingCard
               recommendation={result.titanRecommendation}
               pairings={result.titanPairings}
+              bannedTitanCount={bannedTitanIds.length}
+              onBanTitan={onToggleBanTitan}
+              onResetTitanBans={onResetOverrides}
               onOpenRoster={onOpenRoster}
             />
           )}

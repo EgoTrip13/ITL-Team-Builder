@@ -19,6 +19,7 @@ interface UseTeamSolverParams {
   titans: Titan[];
   pinnedInvokerIds: string[];
   bannedInvokerIds: string[];
+  bannedTitanIds: string[];
 }
 
 export function useTeamSolver({
@@ -30,6 +31,7 @@ export function useTeamSolver({
   titans,
   pinnedInvokerIds,
   bannedInvokerIds,
+  bannedTitanIds,
 }: UseTeamSolverParams) {
   const workerRef = useRef<Worker | null>(null);
   const [result, setResult] = useState<EngineResult | null>(null);
@@ -63,6 +65,7 @@ export function useTeamSolver({
       roster,
       pinnedInvokerIds,
       bannedInvokerIds,
+      bannedTitanIds,
       invokers,
       titans,
       encounters: ENCOUNTERS,
@@ -76,7 +79,7 @@ export function useTeamSolver({
       setResult(solveTeam(request));
       setIsComputing(false);
     }
-  }, [encounterId, stageId, activeElement, roster, invokers, titans, pinnedInvokerIds, bannedInvokerIds]);
+  }, [encounterId, stageId, activeElement, roster, invokers, titans, pinnedInvokerIds, bannedInvokerIds, bannedTitanIds]);
 
   return { result, isComputing };
 }

@@ -24,6 +24,7 @@ interface SlotCardProps {
   titanPairing?: TitanRecommendation;
   onTogglePin: (id: string) => void;
   onBan: (id: string) => void;
+  onBanTitan: (id: string) => void;
   onOpenGear: (slot: RecommendedSlot) => void;
 }
 
@@ -33,6 +34,7 @@ export function SlotCard({
   titanPairing,
   onTogglePin,
   onBan,
+  onBanTitan,
   onOpenGear,
 }: SlotCardProps) {
   const { invoker, state, gearChecklist } = slot;
@@ -222,6 +224,15 @@ export function SlotCard({
                   • <span className="text-[#e5e5c7]">{titanPairing.titan.boundPassive}</span>
                 </div>
               </div>
+              <button
+                type="button"
+                onClick={() => onBanTitan(titanPairing.titan.id)}
+                title={`Exclude ${titanPairing.titan.name} from this fight & recompute`}
+                aria-label={`Exclude Titan ${titanPairing.titan.name}`}
+                className="shrink-0 rounded-lg border border-[#20374f] bg-[#0b1322]/90 p-1 text-[#9aabbf] transition hover:border-[#f05d56]/55 hover:bg-[#f05d56]/15 hover:text-[#ff9b96]"
+              >
+                <Ban className="h-2.5 w-2.5" />
+              </button>
             </div>
           ) : (
             <div className="mt-3 rounded-xl border border-dashed border-[#20374f] bg-[#090f1b]/65 px-2.5 py-1.5 text-[10px] text-[#6e829e]">

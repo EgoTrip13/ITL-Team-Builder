@@ -347,6 +347,7 @@ export function useRosterStore() {
   );
   const [pinnedInvokerIds, setPinnedInvokerIds] = useState<string[]>([]);
   const [bannedInvokerIds, setBannedInvokerIds] = useState<string[]>([]);
+  const [bannedTitanIds, setBannedTitanIds] = useState<string[]>([]);
 
   const allInvokers = useMemo(
     () => [...INVOKERS, ...customInvokers],
@@ -396,6 +397,7 @@ export function useRosterStore() {
     }
     setPinnedInvokerIds([]);
     setBannedInvokerIds([]);
+    setBannedTitanIds([]);
   }, []);
 
   const selectStage = useCallback(
@@ -519,6 +521,7 @@ export function useRosterStore() {
     setLambSyncMessage(null);
     setPinnedInvokerIds([]);
     setBannedInvokerIds([]);
+    setBannedTitanIds([]);
   }, []);
 
   const syncFromLambLink = useCallback(async (input: string) => {
@@ -533,6 +536,7 @@ export function useRosterStore() {
       setSessionShareSlug(res.sessionShareSlug);
       setPinnedInvokerIds([]);
       setBannedInvokerIds([]);
+      setBannedTitanIds([]);
       setLambSyncMessage({
         ok: true,
         text: `Synced ${res.profile.name}'s box: ${res.profile.uniqueInvokers} unique Rare+ Invokers (${res.matchedBaseInvokers} curated + ${res.addedDynamicInvokers} synced) and ${res.profile.uniqueTitans} Titans. Share link is kept in memory only.`,
@@ -587,6 +591,7 @@ export function useRosterStore() {
     });
     setPinnedInvokerIds([]);
     setBannedInvokerIds([]);
+    setBannedTitanIds([]);
   }, []);
 
   const markFilteredOwned = useCallback((ids: string[], owned: boolean) => {
@@ -617,6 +622,12 @@ export function useRosterStore() {
     setPinnedInvokerIds((prev) => prev.filter((x) => x !== id));
   }, []);
 
+  const toggleBanTitan = useCallback((id: string) => {
+    setBannedTitanIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  }, []);
+
   const applyBenchSwap = useCallback((replacesId: string, candidateId: string) => {
     setBannedInvokerIds((prev) =>
       prev.includes(replacesId) ? prev : [...prev, replacesId]
@@ -632,6 +643,7 @@ export function useRosterStore() {
   const resetOverrides = useCallback(() => {
     setPinnedInvokerIds([]);
     setBannedInvokerIds([]);
+    setBannedTitanIds([]);
   }, []);
 
   const importRosterJson = useCallback((rawJson: string): { ok: boolean; message: string } => {
@@ -657,6 +669,7 @@ export function useRosterStore() {
           setRoster({ invokers: nextInv, titans: nextTit });
           setPinnedInvokerIds([]);
           setBannedInvokerIds([]);
+          setBannedTitanIds([]);
           return {
             ok: true,
             message: `Imported ${Object.keys(nextInv).length} Invokers and ${Object.keys(nextTit).length} Titans.`,
@@ -692,6 +705,7 @@ export function useRosterStore() {
           setRoster({ invokers: validInv, titans: validTit });
           setPinnedInvokerIds([]);
           setBannedInvokerIds([]);
+          setBannedTitanIds([]);
           return {
             ok: true,
             message: `Imported ${Object.keys(validInv).length} Invokers and ${Object.keys(validTit).length} Titans.`,
@@ -728,6 +742,7 @@ export function useRosterStore() {
     activeElement,
     pinnedInvokerIds,
     bannedInvokerIds,
+    bannedTitanIds,
     ownedInvokerCount,
     ownedTitanCount,
     selectEncounter,
@@ -747,6 +762,7 @@ export function useRosterStore() {
     markFilteredOwned,
     togglePin,
     toggleBan,
+    toggleBanTitan,
     applyBenchSwap,
     resetOverrides,
     importRosterJson,

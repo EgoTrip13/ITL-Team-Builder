@@ -20,6 +20,9 @@
       "Burn",
       "DEF Up"
     ],
+    "tolerances": [
+      "Blight"
+    ],
     "tierGrade": "A",
     "modeGrades": {
       "Campaign": "S",
@@ -56,6 +59,10 @@
       "Weaken",
       "RES Down",
       "Poison"
+    ],
+    "tolerances": [
+      "Blight",
+      "Daze"
     ],
     "tierGrade": "S",
     "modeGrades": {
@@ -94,6 +101,10 @@
       "Taunt",
       "DEF Up"
     ],
+    "tolerances": [
+      "Fatigue",
+      "Frost"
+    ],
     "tierGrade": "S",
     "modeGrades": {
       "Clan Boss": "S",
@@ -128,6 +139,10 @@
       "Burn",
       "Single Target Burst",
       "Weaken"
+    ],
+    "tolerances": [
+      "Bloodrot",
+      "Paralysis"
     ],
     "tierGrade": "S",
     "modeGrades": {
@@ -165,6 +180,10 @@
       "AoE",
       "Single Target Burst"
     ],
+    "tolerances": [
+      "Bloodrot",
+      "Mana Shock"
+    ],
     "tierGrade": "A",
     "modeGrades": {
       "Crest Boss": "S",
@@ -200,6 +219,9 @@
       "Burn",
       "Single Target Burst",
       "DEF Down"
+    ],
+    "tolerances": [
+      "Manaburn"
     ],
     "tierGrade": "B",
     "modeGrades": {
@@ -239,6 +261,10 @@
       "ATK Up",
       "DEF Down"
     ],
+    "tolerances": [
+      "Atrophy",
+      "Daze"
+    ],
     "tierGrade": "S+",
     "modeGrades": {
       "Crest Boss": "S+",
@@ -275,6 +301,10 @@
       "Burn",
       "AoE",
       "DEF Down"
+    ],
+    "tolerances": [
+      "Bloodrot",
+      "Paralysis"
     ],
     "tierGrade": "A",
     "modeGrades": {
@@ -314,6 +344,10 @@
       "Immunity",
       "Cleanse"
     ],
+    "tolerances": [
+      "Mindfog",
+      "Nightmare"
+    ],
     "tierGrade": "S",
     "modeGrades": {
       "Spire": "S+",
@@ -351,6 +385,10 @@
       "Cleanse",
       "Heal Reduction",
       "Taunt"
+    ],
+    "tolerances": [
+      "Fatigue",
+      "Nightmare"
     ],
     "tierGrade": "S",
     "modeGrades": {
@@ -395,6 +433,9 @@
       "ATK Up",
       "Crit Rate Up"
     ],
+    "tolerances": [
+      "Frost"
+    ],
     "tierGrade": "S",
     "modeGrades": {
       "Campaign": "S",
@@ -433,6 +474,10 @@
       "DEF Up",
       "Cleanse"
     ],
+    "tolerances": [
+      "Bloodrot",
+      "Mana Shock"
+    ],
     "tierGrade": "S",
     "modeGrades": {
       "Clan Boss": "S+",
@@ -469,6 +514,9 @@
       "Shield",
       "Launch",
       "DEF Up"
+    ],
+    "tolerances": [
+      "Bloodrot"
     ],
     "tierGrade": "B",
     "modeGrades": {
@@ -507,6 +555,10 @@
       "DEF Up",
       "Heal Reduction"
     ],
+    "tolerances": [
+      "Fatigue",
+      "Frost"
+    ],
     "tierGrade": "S",
     "modeGrades": {
       "Crest Boss": "S+",
@@ -544,6 +596,10 @@
       "Heal Reduction",
       "Single Target Burst"
     ],
+    "tolerances": [
+      "Mindfog",
+      "Nightmare"
+    ],
     "tierGrade": "A",
     "modeGrades": {
       "Relic Boss": "S",
@@ -579,6 +635,9 @@
     "tags": [
       "DEF Down",
       "Single Target Burst"
+    ],
+    "tolerances": [
+      "Blight"
     ],
     "tierGrade": "B",
     "modeGrades": {
@@ -618,6 +677,10 @@
       "Weaken",
       "AoE"
     ],
+    "tolerances": [
+      "Fatigue",
+      "Nightmare"
+    ],
     "tierGrade": "S",
     "modeGrades": {
       "Clan Boss": "S",
@@ -653,6 +716,10 @@
       "DEF Down",
       "Single Target Burst",
       "Buff Strip"
+    ],
+    "tolerances": [
+      "Bloodrot",
+      "Paralysis"
     ],
     "tierGrade": "A",
     "modeGrades": {
@@ -691,6 +758,10 @@
       "Slow",
       "DEF Up"
     ],
+    "tolerances": [
+      "Crush",
+      "Manaburn"
+    ],
     "tierGrade": "S",
     "modeGrades": {
       "Spire": "S+",
@@ -726,6 +797,10 @@
       "Taunt",
       "DEF Up",
       "Buff Strip"
+    ],
+    "tolerances": [
+      "Mindfog",
+      "Nightmare"
     ],
     "tierGrade": "A",
     "modeGrades": {
@@ -763,6 +838,10 @@
       "Single Target Burst",
       "Buff Strip"
     ],
+    "tolerances": [
+      "Bloodrot",
+      "Mana Shock"
+    ],
     "tierGrade": "S+",
     "modeGrades": {
       "Relic Boss": "S+",
@@ -799,6 +878,10 @@
       "Single Target Burst",
       "DEF Down",
       "Slow"
+    ],
+    "tolerances": [
+      "Fatigue",
+      "Frost"
     ],
     "tierGrade": "S",
     "modeGrades": {
@@ -839,6 +922,10 @@
       "Slow",
       "Single Target Burst"
     ],
+    "tolerances": [
+      "Daze",
+      "Manaburn"
+    ],
     "tierGrade": "S+",
     "modeGrades": {
       "Relic Boss": "S+",
@@ -876,6 +963,10 @@
       "Single Target Burst",
       "Buff Strip"
     ],
+    "tolerances": [
+      "Blight",
+      "Daze"
+    ],
     "tierGrade": "A",
     "modeGrades": {
       "Relic Boss": "S",
@@ -911,6 +1002,9 @@
       "AoE",
       "Slow",
       "Buff Strip"
+    ],
+    "tolerances": [
+      "Frost"
     ],
     "tierGrade": "B",
     "modeGrades": {
@@ -951,6 +1045,10 @@
       "DEF Up",
       "Buff Strip"
     ],
+    "tolerances": [
+      "Daze",
+      "Manaburn"
+    ],
     "tierGrade": "S",
     "modeGrades": {
       "Relic Boss": "S+",
@@ -986,6 +1084,9 @@
       "Heal",
       "Cleanse",
       "RES Down"
+    ],
+    "tolerances": [
+      "Manaburn"
     ],
     "tierGrade": "A",
     "modeGrades": {
@@ -1027,6 +1128,10 @@
       "Heal",
       "Cleanse"
     ],
+    "tolerances": [
+      "Frost",
+      "Mindfog"
+    ],
     "tierGrade": "S+",
     "modeGrades": {
       "Clan Boss": "S+",
@@ -1066,6 +1171,10 @@
       "Weaken",
       "Slow"
     ],
+    "tolerances": [
+      "Crush",
+      "Fatigue"
+    ],
     "tierGrade": "S+",
     "modeGrades": {
       "Clan Boss": "S+",
@@ -1103,6 +1212,10 @@
       "DEF Up",
       "Launch"
     ],
+    "tolerances": [
+      "Crush",
+      "Fatigue"
+    ],
     "tierGrade": "S",
     "modeGrades": {
       "Spire": "S+",
@@ -1137,6 +1250,10 @@
       "Taunt",
       "Shield",
       "Weaken"
+    ],
+    "tolerances": [
+      "Fatigue",
+      "Frost"
     ],
     "tierGrade": "A",
     "modeGrades": {
@@ -1173,6 +1290,10 @@
       "Single Target Burst",
       "Weaken"
     ],
+    "tolerances": [
+      "Crush",
+      "Fatigue"
+    ],
     "tierGrade": "S",
     "modeGrades": {
       "Crest Boss": "S+",
@@ -1208,6 +1329,10 @@
       "Single Target Burst",
       "AoE",
       "Speed Up"
+    ],
+    "tolerances": [
+      "Fatigue",
+      "Frost"
     ],
     "tierGrade": "A",
     "modeGrades": {
@@ -1246,6 +1371,9 @@
       "Speed Up",
       "Weaken"
     ],
+    "tolerances": [
+      "Fatigue"
+    ],
     "tierGrade": "B",
     "modeGrades": {
       "Crest Boss": "A",
@@ -1282,6 +1410,10 @@
       "Single Target Burst",
       "DEF Down",
       "Crit Rate Up"
+    ],
+    "tolerances": [
+      "Atrophy",
+      "Daze"
     ],
     "tierGrade": "S",
     "modeGrades": {
@@ -1320,6 +1452,9 @@
       "Speed Up",
       "Cleanse"
     ],
+    "tolerances": [
+      "Daze"
+    ],
     "tierGrade": "A",
     "modeGrades": {
       "Spire": "S+",
@@ -1356,6 +1491,9 @@
       "Burn",
       "AoE",
       "Weaken"
+    ],
+    "tolerances": [
+      "Daze"
     ],
     "tierGrade": "A",
     "modeGrades": {
@@ -1397,6 +1535,10 @@
       "Immunity",
       "DEF Down"
     ],
+    "tolerances": [
+      "Blight",
+      "Daze"
+    ],
     "tierGrade": "S+",
     "modeGrades": {
       "Clan Boss": "S+",
@@ -1434,6 +1576,10 @@
       "DEF Down",
       "Weaken",
       "Buff Strip"
+    ],
+    "tolerances": [
+      "Crush",
+      "Manaburn"
     ],
     "tierGrade": "S+",
     "modeGrades": {
@@ -1473,6 +1619,10 @@
       "Immunity",
       "Shield"
     ],
+    "tolerances": [
+      "Crush",
+      "Manaburn"
+    ],
     "tierGrade": "S+",
     "modeGrades": {
       "Clan Boss": "S+",
@@ -1510,6 +1660,10 @@
       "Buff Strip",
       "DEF Down"
     ],
+    "tolerances": [
+      "Crush",
+      "Fatigue"
+    ],
     "tierGrade": "S+",
     "modeGrades": {
       "Crest Boss": "S+",
@@ -1546,6 +1700,10 @@
       "Single Target Burst",
       "AoE",
       "Cleanse"
+    ],
+    "tolerances": [
+      "Blight",
+      "Daze"
     ],
     "tierGrade": "A",
     "modeGrades": {
@@ -1585,6 +1743,10 @@
       "Single Target Burst",
       "Crit Rate Up"
     ],
+    "tolerances": [
+      "Blight",
+      "Mana Shock"
+    ],
     "tierGrade": "S",
     "modeGrades": {
       "Relic Boss": "S+",
@@ -1622,6 +1784,10 @@
       "RES Down",
       "Buff Strip",
       "AoE"
+    ],
+    "tolerances": [
+      "Bloodrot",
+      "Mana Shock"
     ],
     "tierGrade": "S",
     "modeGrades": {
@@ -1661,6 +1827,10 @@
       "Cleanse",
       "DEF Up"
     ],
+    "tolerances": [
+      "Atrophy",
+      "Daze"
+    ],
     "tierGrade": "A",
     "modeGrades": {
       "Campaign": "S",
@@ -1699,6 +1869,10 @@
       "DEF Down",
       "Weaken",
       "Single Target Burst"
+    ],
+    "tolerances": [
+      "Crush",
+      "Fatigue"
     ],
     "tierGrade": "S+",
     "modeGrades": {
@@ -1740,6 +1914,10 @@
       "Slow",
       "RES Down"
     ],
+    "tolerances": [
+      "Crush",
+      "Fatigue"
+    ],
     "tierGrade": "S+",
     "modeGrades": {
       "Arena": "S+",
@@ -1777,6 +1955,10 @@
       "DEF Down",
       "Shield"
     ],
+    "tolerances": [
+      "Atrophy",
+      "Daze"
+    ],
     "tierGrade": "S",
     "modeGrades": {
       "Clan Boss": "S+",
@@ -1810,6 +1992,9 @@
       "Taunt",
       "Launch",
       "Shock"
+    ],
+    "tolerances": [
+      "Daze"
     ],
     "tierGrade": "C",
     "modeGrades": {
@@ -1847,6 +2032,10 @@
       "Heal Reduction",
       "Single Target Burst"
     ],
+    "tolerances": [
+      "Fatigue",
+      "Frost"
+    ],
     "tierGrade": "S",
     "modeGrades": {
       "Relic Boss": "S+",
@@ -1882,6 +2071,10 @@
       "Single Target Burst",
       "Bleed",
       "DEF Down"
+    ],
+    "tolerances": [
+      "Manaburn",
+      "Mana Shock"
     ],
     "tierGrade": "S",
     "modeGrades": {
@@ -1920,6 +2113,10 @@
       "RES Down",
       "AoE"
     ],
+    "tolerances": [
+      "Blight",
+      "Daze"
+    ],
     "tierGrade": "S",
     "modeGrades": {
       "Arena": "S+",
@@ -1957,6 +2154,10 @@
       "Buff Strip",
       "Single Target Burst"
     ],
+    "tolerances": [
+      "Crush",
+      "Manaburn"
+    ],
     "tierGrade": "S",
     "modeGrades": {
       "Clan Boss": "S",
@@ -1992,6 +2193,9 @@
       "Heal",
       "Cleanse",
       "RES Down"
+    ],
+    "tolerances": [
+      "Bloodrot"
     ],
     "tierGrade": "A",
     "modeGrades": {

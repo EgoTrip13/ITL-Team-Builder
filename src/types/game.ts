@@ -1,6 +1,20 @@
 export type Element = 'Fire' | 'Water' | 'Earth' | 'Wind' | 'Light' | 'Dark';
 export type ExtendedElement = Element | 'Astral' | 'Neutral';
 
+export type CorruptionType =
+  | 'Blight'
+  | 'Daze'
+  | 'Fatigue'
+  | 'Crush'
+  | 'Bloodrot'
+  | 'Mana Shock'
+  | 'Frost'
+  | 'Mindfog'
+  | 'Nightmare'
+  | 'Atrophy'
+  | 'Manaburn'
+  | 'Paralysis';
+
 export type Faction =
   | 'Lightseekers'
   | 'Eldrin'
@@ -107,6 +121,7 @@ export interface Invoker {
   primaryScaling: PrimaryScaling;
   damageType: DamageType;
   tags: CombatTag[];
+  tolerances?: CorruptionType[];
   tierGrade: TierGrade;
   modeGrades?: Partial<Record<EncounterMode, TierGrade>>;
   acquisition: AcquisitionSource;
@@ -250,6 +265,11 @@ export interface OwnedInvokerState {
   owned: boolean;
   awakening: number; // 0 to 6 purple stars
   builtTier: BuiltTier;
+  level?: number; // 1 to 60 (editable manually or synced from LAMB)
+  combatSkillLevel?: number; // sum of combat skills (Active1..3, Ult, Combo), 0 to 30
+  combatSkillMax?: number; // default 30 (5 skills * max 6)
+  toleranceSkillLevel?: number; // sum of Tolerance1 + Tolerance2, 0 to 12
+  liveTolerances?: Partial<Record<CorruptionType, number>>; // exact % per corruption (e.g. 80, 140)
   liveLevel?: number;
   liveRank?: number;
   livePower?: number;
@@ -260,6 +280,10 @@ export interface OwnedInvokerState {
 export interface OwnedTitanState {
   owned: boolean;
   awakening: number; // 0 to 6
+  level?: number; // 1 to 60
+  empowerment?: number; // 0 to 6
+  skillLevel?: number; // sum of Active1, Active2, Combo, AnimaIn (0 to 20)
+  skillMax?: number; // default 20
   liveLevel?: number;
   liveRank?: number;
   livePower?: number;
@@ -312,6 +336,23 @@ export interface GearChecklist {
   accessories: AccessoryRecommendation[];
 }
 
+export interface ToleranceCheckEntry {
+  corruption: CorruptionType;
+  unitTolerancePct: number;
+  stageModPct: number;
+  effectiveTolerancePct: number;
+  isLive: boolean;
+  matched: boolean;
+}
+
+export interface SlotToleranceSummary {
+  matchedCount: number;
+  requiredCount: number;
+  stageModPct: number;
+  scoreDelta: number;
+  entries: ToleranceCheckEntry[];
+}
+
 export interface RecommendedSlot {
   invoker: Invoker;
   state: OwnedInvokerState;
@@ -321,6 +362,7 @@ export interface RecommendedSlot {
   warnings: string[];
   pinned: boolean;
   gearChecklist: GearChecklist;
+  toleranceSummary?: SlotToleranceSummary;
 }
 
 export interface TitanRecommendation {

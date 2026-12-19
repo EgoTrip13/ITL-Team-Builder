@@ -95,7 +95,7 @@ export default function App() {
               onToggleInvoker={store.toggleInvokerOwned}
               onUpdateInvoker={store.updateInvokerState}
               onToggleTitan={store.toggleTitanOwned}
-              onUpdateTitanAwakening={store.updateTitanAwakening}
+              onUpdateTitanState={store.updateTitanState}
               onMarkFilteredOwned={store.markFilteredOwned}
               onContinueToSolver={() => setActiveTab('optimizer')}
             />

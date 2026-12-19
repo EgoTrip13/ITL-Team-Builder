@@ -62,24 +62,50 @@ export function GearingChecklistModal({
             </div>
           </div>
 
-          {/* Live Imported Box Stats (when synced via LAMB link) */}
-          {state.livePower != null && state.livePower > 0 && (
-            <div className="rounded-xl border border-[#7ad36a]/35 bg-[#7ad36a]/10 p-3">
+          {/* Current Unit Investment, Skills & Boss Tolerance Readiness */}
+          {((state.livePower != null && state.livePower > 0) ||
+            (state.level ?? state.liveLevel) != null ||
+            state.combatSkillLevel != null ||
+            slot.toleranceSummary != null) && (
+            <div className="space-y-2.5 rounded-xl border border-[#7ad36a]/35 bg-[#7ad36a]/10 p-3">
               <div className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#7ad36a]">
-                Your Current Live Box Stats
+                {state.livePower != null && state.livePower > 0
+                  ? 'Your Current Live Box Stats & Readiness'
+                  : 'Unit Level, Skills & Tolerance Readiness'}
               </div>
-              <div className="tabular-nums mt-1.5 flex flex-wrap items-center gap-3 text-xs text-[#d5deee]">
-                {state.liveLevel != null && (
+              <div className="tabular-nums flex flex-wrap items-center gap-3 text-xs text-[#d5deee]">
+                {(state.level ?? state.liveLevel) != null && (
                   <span>
-                    Level: <strong className="text-white">{state.liveLevel}</strong>
+                    Level:{' '}
+                    <strong className="text-white">
+                      {state.level ?? state.liveLevel}
+                    </strong>
                   </span>
                 )}
-                <span>
-                  Power:{' '}
-                  <strong className="text-[#ffdd6e]">
-                    {state.livePower.toLocaleString()}
-                  </strong>
-                </span>
+                {state.livePower != null && state.livePower > 0 && (
+                  <span>
+                    Power:{' '}
+                    <strong className="text-[#ffdd6e]">
+                      {state.livePower.toLocaleString()}
+                    </strong>
+                  </span>
+                )}
+                {state.combatSkillLevel != null && (
+                  <span>
+                    Combat Skills:{' '}
+                    <strong className="text-[#8ce8ed]">
+                      {state.combatSkillLevel}/{state.combatSkillMax ?? 30}
+                    </strong>
+                  </span>
+                )}
+                {state.toleranceSkillLevel != null && (
+                  <span>
+                    Tolerance Skills:{' '}
+                    <strong className="text-[#d0c7ff]">
+                      {state.toleranceSkillLevel}/12
+                    </strong>
+                  </span>
+                )}
                 {state.liveAccuracy != null && (
                   <span>
                     Current ACC:{' '}
@@ -104,6 +130,60 @@ export function GearingChecklistModal({
                   </span>
                 )}
               </div>
+
+              {slot.toleranceSummary && (
+                <div className="border-t border-[#7ad36a]/20 pt-2">
+                  <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-[#e5e5c7]">
+                    <span>
+                      Boss Corruption Tolerance ({slot.toleranceSummary.matchedCount}/
+                      {slot.toleranceSummary.requiredCount} Matched)
+                    </span>
+                    <span className="tabular-nums text-[#9aabbf]">
+                      Stage Mod:{' '}
+                      {slot.toleranceSummary.stageModPct >= 0
+                        ? `+${slot.toleranceSummary.stageModPct}%`
+                        : `${slot.toleranceSummary.stageModPct}%`}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {slot.toleranceSummary.entries.map((entry) => {
+                      const effGood = entry.effectiveTolerancePct >= 0;
+                      return (
+                        <div
+                          key={entry.corruption}
+                          className={`tabular-nums flex items-center justify-between rounded-lg border px-2.5 py-1.5 text-xs ${
+                            entry.matched && effGood
+                              ? 'border-[#7ad36a]/40 bg-[#0b1322]/85 text-[#9be88d]'
+                              : entry.matched
+                              ? 'border-[#d6bb63]/40 bg-[#0b1322]/85 text-[#ffe89a]'
+                              : 'border-[#f05d56]/35 bg-[#0b1322]/85 text-[#ff9b96]'
+                          }`}
+                        >
+                          <div>
+                            <div className="font-bold text-white">
+                              {entry.corruption}
+                            </div>
+                            <div className="text-[10px] text-[#9aabbf]">
+                              Unit: {entry.unitTolerancePct}%
+                              {entry.isLive ? ' (Live)' : ' (Est.)'}
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-xs font-extrabold">
+                              {entry.effectiveTolerancePct >= 0
+                                ? `+${entry.effectiveTolerancePct}%`
+                                : `${entry.effectiveTolerancePct}%`}
+                            </div>
+                            <div className="text-[9px] uppercase tracking-wider opacity-80">
+                              Effective
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
           )}
 

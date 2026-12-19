@@ -7,6 +7,7 @@ import type {
   InvokerClass,
   InvokerRarity,
   OwnedInvokerState,
+  OwnedTitanState,
   Titan,
   UserRoster,
 } from '../types/game';
@@ -26,7 +27,7 @@ interface RosterManagerProps {
   onToggleInvoker: (id: string) => void;
   onUpdateInvoker: (id: string, patch: Partial<OwnedInvokerState>) => void;
   onToggleTitan: (id: string) => void;
-  onUpdateTitanAwakening: (id: string, awakening: number) => void;
+  onUpdateTitanState: (id: string, patch: Partial<OwnedTitanState>) => void;
   onMarkFilteredOwned: (ids: string[], owned: boolean) => void;
   onContinueToSolver: () => void;
 }
@@ -52,7 +53,7 @@ export function RosterManager({
   onToggleInvoker,
   onUpdateInvoker,
   onToggleTitan,
-  onUpdateTitanAwakening,
+  onUpdateTitanState,
   onMarkFilteredOwned,
   onContinueToSolver,
 }: RosterManagerProps) {
@@ -74,7 +75,7 @@ export function RosterManager({
         if (classFilter !== 'All' && inv.class !== classFilter) return false;
         if (rarityFilter !== 'All' && inv.rarity !== rarityFilter) return false;
         if (q) {
-          const hay = `${inv.name} ${inv.title} ${inv.faction} ${inv.tags.join(' ')} ${inv.subRoles.join(' ')}`.toLowerCase();
+          const hay = `${inv.name} ${inv.title} ${inv.faction} ${inv.tags.join(' ')} ${inv.subRoles.join(' ')} ${(inv.tolerances ?? []).join(' ')}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -129,7 +130,7 @@ export function RosterManager({
             Manage Owned Invokers &amp; Titans
           </h2>
           <p className="mt-0.5 text-xs text-[#c7d4e6]">
-            Toggle owned units, set Purple Awakening stars (0–6★ unlocks Accessory slots), and mark Build Tier—or paste your Look At My Box link above to auto-sync.
+            Toggle owned units, tune Level, Skill upgrades, Purple Awakening (0–6★), and Build Tier—or paste your Look At My Box link above to auto-sync Levels, Skills, and Tolerances.
           </p>
         </div>
 
@@ -330,7 +331,9 @@ export function RosterManager({
                           name={inv.name}
                           rarity={inv.rarity}
                           size="md"
-                          levelBadge={owned ? state?.liveLevel : undefined}
+                          levelBadge={
+                            owned ? (state?.level ?? state?.liveLevel) : undefined
+                          }
                         />
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-1.5">
@@ -368,7 +371,12 @@ export function RosterManager({
                           {(state.livePower / 1000).toFixed(1)}K Pwr
                         </span>
                       )}
-                      {inv.tags.slice(0, 4).map((tag) => (
+                      {inv.tolerances && inv.tolerances.length > 0 && (
+                        <span className="rounded bg-[#59c3c9]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[#8ce8ed] ring-1 ring-[#59c3c9]/25">
+                          Tol: {inv.tolerances.join(', ')}
+                        </span>
+                      )}
+                      {inv.tags.slice(0, 3).map((tag) => (
                         <span
                           key={tag}
                           className="rounded bg-[#090f1b]/90 px-1.5 py-0.5 text-[10px] text-[#c7d4e6] ring-1 ring-[#20374f]/80"
@@ -380,64 +388,115 @@ export function RosterManager({
                   </div>
 
                   {owned && state && (
-                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#94aad2]/14 pt-2.5">
-                      <div
-                        className="flex items-center gap-0.5"
-                        aria-label={`Awakening stars for ${inv.name}`}
-                      >
-                        {[1, 2, 3, 4, 5, 6].map((star) => {
-                          const active = star <= state.awakening;
-                          return (
+                    <div className="mt-3 space-y-2 border-t border-[#94aad2]/14 pt-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div
+                          className="flex items-center gap-0.5"
+                          aria-label={`Awakening stars for ${inv.name}`}
+                        >
+                          {[1, 2, 3, 4, 5, 6].map((star) => {
+                            const active = star <= state.awakening;
+                            return (
+                              <button
+                                key={star}
+                                type="button"
+                                title={`Set Awakening to ${
+                                  star === state.awakening ? star - 1 : star
+                                }★`}
+                                onClick={() =>
+                                  onUpdateInvoker(inv.id, {
+                                    awakening:
+                                      star === state.awakening ? star - 1 : star,
+                                  })
+                                }
+                                className="p-0.5 transition hover:scale-110"
+                              >
+                                <Star
+                                  className={`h-3.5 w-3.5 ${
+                                    active
+                                      ? 'fill-[#d75cfb] text-[#e69bff]'
+                                      : 'text-[#20374f] hover:text-[#3b5a8c]'
+                                  }`}
+                                />
+                              </button>
+                            );
+                          })}
+                          <span className="tabular-nums ml-1 text-[10px] font-bold text-[#d0c7ff]">
+                            {state.awakening}★
+                          </span>
+                        </div>
+
+                        <div className="flex rounded-lg border border-[#20374f] bg-[#060d1c] p-0.5">
+                          {BUILT_TIERS.map((bt) => (
                             <button
-                              key={star}
+                              key={bt.value}
                               type="button"
-                              title={`Set Awakening to ${
-                                star === state.awakening ? star - 1 : star
-                              }★`}
                               onClick={() =>
-                                onUpdateInvoker(inv.id, {
-                                  awakening:
-                                    star === state.awakening ? star - 1 : star,
-                                })
+                                onUpdateInvoker(inv.id, { builtTier: bt.value })
                               }
-                              className="p-0.5 transition hover:scale-110"
+                              className={`rounded-md px-2 py-0.5 text-[10px] font-bold transition ${
+                                state.builtTier === bt.value
+                                  ? bt.value === 'maxed'
+                                    ? 'bg-[#7ad36a]/22 text-[#9be88d]'
+                                    : bt.value === 'mid'
+                                    ? 'bg-[#34adef]/22 text-[#7fd3ff]'
+                                    : 'bg-[#20374f] text-[#e5e5c7]'
+                                  : 'text-[#6e829e] hover:text-[#c7d4e6]'
+                              }`}
                             >
-                              <Star
-                                className={`h-3.5 w-3.5 ${
-                                  active
-                                    ? 'fill-[#d75cfb] text-[#e69bff]'
-                                    : 'text-[#20374f] hover:text-[#3b5a8c]'
-                                }`}
-                              />
+                              {bt.label}
                             </button>
-                          );
-                        })}
-                        <span className="tabular-nums ml-1 text-[10px] font-bold text-[#d0c7ff]">
-                          {state.awakening}★
-                        </span>
+                          ))}
+                        </div>
                       </div>
 
-                      <div className="flex rounded-lg border border-[#20374f] bg-[#060d1c] p-0.5">
-                        {BUILT_TIERS.map((bt) => (
-                          <button
-                            key={bt.value}
-                            type="button"
-                            onClick={() =>
-                              onUpdateInvoker(inv.id, { builtTier: bt.value })
-                            }
-                            className={`rounded-md px-2 py-0.5 text-[10px] font-bold transition ${
-                              state.builtTier === bt.value
-                                ? bt.value === 'maxed'
-                                  ? 'bg-[#7ad36a]/22 text-[#9be88d]'
-                                  : bt.value === 'mid'
-                                  ? 'bg-[#34adef]/22 text-[#7fd3ff]'
-                                  : 'bg-[#20374f] text-[#e5e5c7]'
-                                : 'text-[#6e829e] hover:text-[#c7d4e6]'
-                            }`}
+                      <div className="tabular-nums flex flex-wrap items-center justify-between gap-2 text-[10px]">
+                        <label className="flex items-center gap-1.5 text-[#9aabbf]">
+                          <span className="font-semibold">Lv</span>
+                          <input
+                            type="number"
+                            min={1}
+                            max={60}
+                            aria-label={`${inv.name} level`}
+                            value={state.level ?? state.liveLevel ?? 45}
+                            onChange={(e) => {
+                              const n = Math.min(
+                                60,
+                                Math.max(1, Number(e.target.value) || 1)
+                              );
+                              onUpdateInvoker(inv.id, { level: n });
+                            }}
+                            className="w-12 rounded-md border border-[#20374f] bg-[#060d1c] px-1.5 py-0.5 text-center font-bold text-white focus:border-[#d6bb63] focus:outline-none"
+                          />
+                        </label>
+
+                        <label className="flex items-center gap-1.5 text-[#9aabbf]">
+                          <span className="font-semibold">Skills</span>
+                          <select
+                            aria-label={`${inv.name} average skill level`}
+                            value={Math.min(
+                              6,
+                              Math.max(
+                                0,
+                                Math.round((state.combatSkillLevel ?? 15) / 5)
+                              )
+                            )}
+                            onChange={(e) => {
+                              const avg = Number(e.target.value);
+                              onUpdateInvoker(inv.id, {
+                                combatSkillLevel: avg * 5,
+                                combatSkillMax: 30,
+                              });
+                            }}
+                            className="rounded-md border border-[#20374f] bg-[#060d1c] px-1.5 py-0.5 font-bold text-[#8ce8ed] focus:border-[#d6bb63] focus:outline-none"
                           >
-                            {bt.label}
-                          </button>
-                        ))}
+                            {[0, 1, 2, 3, 4, 5, 6].map((avg) => (
+                              <option key={avg} value={avg}>
+                                Avg {avg}/6 ({avg * 5}/30)
+                              </option>
+                            ))}
+                          </select>
+                        </label>
                       </div>
                     </div>
                   )}
@@ -490,7 +549,9 @@ export function RosterManager({
                           name={titan.name}
                           rarity={titan.rarity}
                           size="md"
-                          levelBadge={owned ? state?.liveLevel : undefined}
+                          levelBadge={
+                            owned ? (state?.level ?? state?.liveLevel) : undefined
+                          }
                         />
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
@@ -533,35 +594,103 @@ export function RosterManager({
                   </div>
 
                   {owned && state && (
-                    <div className="mt-3 flex items-center justify-between border-t border-[#94aad2]/14 pt-2.5">
-                      <span className="text-[10px] text-[#9aabbf]">
-                        Best Bond:{' '}
-                        <strong className="capitalize text-[#e5e5c7]">
-                          {titan.recommendedBondTarget}
-                        </strong>
-                      </span>
-                      <div className="flex items-center gap-0.5">
-                        {[1, 2, 3, 4, 5, 6].map((star) => (
-                          <button
-                            key={star}
-                            type="button"
-                            onClick={() =>
-                              onUpdateTitanAwakening(
-                                titan.id,
-                                star === state.awakening ? star - 1 : star
-                              )
-                            }
-                            className="p-0.5 transition hover:scale-110"
+                    <div className="mt-3 space-y-2 border-t border-[#94aad2]/14 pt-2.5">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[10px] text-[#9aabbf]">
+                          Best Bond:{' '}
+                          <strong className="capitalize text-[#e5e5c7]">
+                            {titan.recommendedBondTarget}
+                          </strong>
+                        </span>
+                        <div className="flex items-center gap-0.5">
+                          {[1, 2, 3, 4, 5, 6].map((star) => (
+                            <button
+                              key={star}
+                              type="button"
+                              onClick={() =>
+                                onUpdateTitanState(titan.id, {
+                                  awakening:
+                                    star === state.awakening ? star - 1 : star,
+                                })
+                              }
+                              className="p-0.5 transition hover:scale-110"
+                            >
+                              <Star
+                                className={`h-3.5 w-3.5 ${
+                                  star <= state.awakening
+                                    ? 'fill-[#d75cfb] text-[#e69bff]'
+                                    : 'text-[#20374f] hover:text-[#3b5a8c]'
+                                }`}
+                              />
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="tabular-nums flex flex-wrap items-center justify-between gap-1.5 text-[10px]">
+                        <label className="flex items-center gap-1 text-[#9aabbf]">
+                          <span className="font-semibold">Lv</span>
+                          <input
+                            type="number"
+                            min={1}
+                            max={60}
+                            aria-label={`${titan.name} level`}
+                            value={state.level ?? state.liveLevel ?? 35}
+                            onChange={(e) => {
+                              const n = Math.min(
+                                60,
+                                Math.max(1, Number(e.target.value) || 1)
+                              );
+                              onUpdateTitanState(titan.id, { level: n });
+                            }}
+                            className="w-12 rounded-md border border-[#20374f] bg-[#060d1c] px-1.5 py-0.5 text-center font-bold text-white focus:border-[#d6bb63] focus:outline-none"
+                          />
+                        </label>
+
+                        <label className="flex items-center gap-1 text-[#9aabbf]">
+                          <span className="font-semibold">Sk</span>
+                          <select
+                            aria-label={`${titan.name} average skill level`}
+                            value={Math.min(
+                              5,
+                              Math.max(0, Math.round((state.skillLevel ?? 8) / 4))
+                            )}
+                            onChange={(e) => {
+                              const avg = Number(e.target.value);
+                              onUpdateTitanState(titan.id, {
+                                skillLevel: avg * 4,
+                                skillMax: 20,
+                              });
+                            }}
+                            className="rounded-md border border-[#20374f] bg-[#060d1c] px-1.5 py-0.5 font-bold text-[#8ce8ed] focus:border-[#d6bb63] focus:outline-none"
                           >
-                            <Star
-                              className={`h-3.5 w-3.5 ${
-                                star <= state.awakening
-                                  ? 'fill-[#d75cfb] text-[#e69bff]'
-                                  : 'text-[#20374f] hover:text-[#3b5a8c]'
-                              }`}
-                            />
-                          </button>
-                        ))}
+                            {[0, 1, 2, 3, 4, 5].map((avg) => (
+                              <option key={avg} value={avg}>
+                                {avg}/5 ({avg * 4}/20)
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+
+                        <label className="flex items-center gap-1 text-[#9aabbf]">
+                          <span className="font-semibold">Emp</span>
+                          <select
+                            aria-label={`${titan.name} empowerment`}
+                            value={state.empowerment ?? 0}
+                            onChange={(e) =>
+                              onUpdateTitanState(titan.id, {
+                                empowerment: Number(e.target.value),
+                              })
+                            }
+                            className="rounded-md border border-[#20374f] bg-[#060d1c] px-1.5 py-0.5 font-bold text-[#ffdd6e] focus:border-[#d6bb63] focus:outline-none"
+                          >
+                            {[0, 1, 2, 3, 4, 5, 6].map((emp) => (
+                              <option key={emp} value={emp}>
+                                +{emp}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
                       </div>
                     </div>
                   )}

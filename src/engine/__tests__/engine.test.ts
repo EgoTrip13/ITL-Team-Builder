@@ -14,6 +14,7 @@ import type {
 import { buildGearChecklist } from '../gearAdvisor';
 import { evaluateHardRules } from '../hardRules';
 import { computeInvestmentScore, solveTeam } from '../scorer';
+import { evaluateToleranceFit } from '../tolerances';
 import { extractLambSlug, parseLambPayload, type RawLambPayload } from '../../utils/lambImporter';
 import { getTodaysBossElement } from '../../utils/bossRotation';
 import { getEncounterStages, resolveEncounterContext } from '../../utils/dungeonStages';
@@ -474,5 +475,194 @@ describe('ITL Team Builder 5-Layer Scoring Engine', () => {
     expect(res.activeElement).toBe('Fire');
     expect(res.accuracyTarget).toBe(635);
     expect(res.toleranceMod).toBe(-100);
+  });
+
+  it('v0.2.0 Data Integrity: every curated Invoker has official innate Tolerances (1 for Rare, 2 for Epic/Legendary)', () => {
+    for (const inv of invokers) {
+      expect(Array.isArray(inv.tolerances)).toBe(true);
+      const expectedCount = inv.rarity === 'Rare' ? 1 : 2;
+      expect(inv.tolerances).toHaveLength(expectedCount);
+    }
+  });
+
+  it('v0.2.0 Invoker Levels & Skills: higher level and booked skills decisively outscore underleveled / unbooked peers', () => {
+    const ulgorim = encounters.find((e) => e.id === 'relic_ulgorim')!;
+    const pyla = invokers.find((i) => i.id === 'pyla')!;
+
+    const lv60Booked = computeInvestmentScore(
+      pyla,
+      {
+        owned: true,
+        awakening: 4,
+        builtTier: 'mid',
+        level: 60,
+        combatSkillLevel: 30,
+        combatSkillMax: 30,
+      },
+      ulgorim
+    );
+    const lv20Unbooked = computeInvestmentScore(
+      pyla,
+      {
+        owned: true,
+        awakening: 4,
+        builtTier: 'mid',
+        level: 20,
+        combatSkillLevel: 0,
+        combatSkillMax: 30,
+      },
+      ulgorim
+    );
+
+    expect(lv60Booked - lv20Unbooked).toBeGreaterThanOrEqual(35);
+  });
+
+  it('v0.2.0 Corruption Tolerances: scales lightly at Stage 1, strongly at Stage 20 (-100%), and stays neutral on Sedula', () => {
+    const ulgorim = encounters.find((e) => e.id === 'relic_ulgorim')!; // Corruptions: Blight, Daze
+    const sedula = encounters.find((e) => e.id === 'clan_sedula')!; // Corruptions: []
+    const pyla = invokers.find((i) => i.id === 'pyla')!; // Innate: Blight, Daze
+
+    const maxedTolState = {
+      owned: true,
+      awakening: 5,
+      builtTier: 'maxed' as const,
+      level: 60,
+      liveTolerances: { Blight: 150, Daze: 140 },
+    };
+    const zeroTolState = {
+      owned: true,
+      awakening: 5,
+      builtTier: 'maxed' as const,
+      level: 60,
+      liveTolerances: { Frost: 120 },
+    };
+
+    // Sedula has no Corruptions -> neutral
+    const sedEval = evaluateToleranceFit(pyla, maxedTolState, sedula, 0);
+    expect(sedEval.scoreDelta).toBe(0);
+    expect(sedEval.summary).toBeUndefined();
+
+    // Stage 1 (+75% mod): mild bonus for match, zero penalty for unmatched
+    const s1Match = evaluateToleranceFit(pyla, maxedTolState, ulgorim, 75);
+    const s1Miss = evaluateToleranceFit(pyla, zeroTolState, ulgorim, 75);
+    expect(s1Match.scoreDelta).toBeGreaterThan(0);
+    expect(s1Match.scoreDelta).toBeLessThanOrEqual(8);
+    expect(s1Miss.scoreDelta).toBe(0);
+
+    // Stage 20 (-100% mod): large positive swing for 2/2 matched vs penalty for 0/2
+    const s20Match = evaluateToleranceFit(pyla, maxedTolState, ulgorim, -100);
+    const s20Miss = evaluateToleranceFit(pyla, zeroTolState, ulgorim, -100);
+    expect(s20Match.scoreDelta).toBeGreaterThanOrEqual(30);
+    expect(s20Miss.scoreDelta).toBeLessThanOrEqual(-14);
+    expect(s20Miss.warnings.length).toBeGreaterThan(0);
+  });
+
+  it('v0.2.0 Titan Levels, Skills & Empowerment: built Lv 45 skilled Titan outscores unleveled Lv 1 Titan of same faction', () => {
+    // Both Aratax (Epic) and Cindrake (Legendary) are Ironbands Titans; Pyla is Ironbands
+    const roster: UserRoster = {
+      invokers: {
+        ruthos: { owned: true, awakening: 5, builtTier: 'maxed', level: 60, combatSkillLevel: 25, combatSkillMax: 30 },
+        pyla: { owned: true, awakening: 5, builtTier: 'maxed', level: 60, combatSkillLevel: 25, combatSkillMax: 30 },
+        droviss: { owned: true, awakening: 5, builtTier: 'maxed', level: 60, combatSkillLevel: 25, combatSkillMax: 30 },
+        almea: { owned: true, awakening: 5, builtTier: 'maxed', level: 60, combatSkillLevel: 25, combatSkillMax: 30 },
+        hasuna: { owned: true, awakening: 5, builtTier: 'maxed', level: 60, combatSkillLevel: 25, combatSkillMax: 30 },
+      },
+      titans: {
+        aratax: { owned: true, awakening: 4, level: 50, empowerment: 2, skillLevel: 16, skillMax: 20, livePower: 9500 },
+        cindrake: { owned: true, awakening: 1, level: 1, empowerment: 0, skillLevel: 0, skillMax: 20, livePower: 400 },
+      },
+    };
+
+    const res = solveTeam({
+      encounterId: 'relic_ulgorim',
+      stageId: 'stage_15',
+      roster,
+      pinnedInvokerIds: [],
+      bannedInvokerIds: [],
+      invokers,
+      titans,
+      encounters,
+      gearRules,
+    });
+
+    expect(res.titanRecommendation?.titan.id).toBe('aratax');
+    expect(res.titanRecommendation?.reasons.some((r) => r.includes('Lv 50'))).toBe(true);
+    expect(res.titanRecommendation?.reasons.some((r) => r.includes('Emp +2'))).toBe(true);
+  });
+
+  it('v0.2.0 LAMB Importer: extracts Invoker/Titan skillLevels, empowerment, and all 12 Corruption Tolerances', () => {
+    const payload: RawLambPayload = {
+      profile: { name: 'SyntheticTester', level: 48, totalPower: 310000 },
+      heroes: [
+        {
+          character: {
+            name: 'Pyla the Fumebanner',
+            shortName: 'Pyla',
+            characterUrl: '/invokers/ironbands/pyla-the-fumebanner/',
+            rarity: 'Epic',
+            element: 'Fire',
+            class: 'Support',
+            faction: 'Ironbands',
+          },
+          level: 55,
+          rank: 6,
+          awakeLevel: 4,
+          power: 9200,
+          skillLevels: [
+            { kind: 'ActiveSkill1', level: 6 },
+            { kind: 'ActiveSkill2', level: 5 },
+            { kind: 'ActiveSkill3', level: 6 },
+            { kind: 'Ultimate', level: 5 },
+            { kind: 'Combo', level: 4 },
+            { kind: 'Tolerance1', level: 5 },
+            { kind: 'Tolerance2', level: 4 },
+          ],
+          stats: {
+            accuracy: 210,
+            criticalRate: 0.25,
+            blightTolerance: 1.5,
+            dazeTolerance: 1.4,
+            frostTolerance: 0,
+          },
+        },
+      ],
+      titans: [
+        {
+          character: {
+            name: 'Aratax',
+            shortName: 'Aratax',
+            characterUrl: '/titans/ironbands/aratax/',
+            rarity: 'Epic',
+            faction: 'Ironbands',
+            role: 'Damage',
+          },
+          level: 45,
+          rank: 4,
+          empowerment: 2,
+          power: 8400,
+          skillLevels: [
+            { kind: 'ActiveSkill1', level: 4 },
+            { kind: 'ActiveSkill2', level: 5 },
+            { kind: 'Combo', level: 3 },
+            { kind: 'AnimaIn', level: 3 },
+          ],
+          boundEffect: { stat: 'accuracy' },
+        },
+      ],
+    };
+
+    const parsed = parseLambPayload(payload, invokers, titans, 'synthetic-test-1234');
+    const pylaState = parsed.roster.invokers['pyla'];
+    expect(pylaState.level).toBe(55);
+    expect(pylaState.combatSkillLevel).toBe(26);
+    expect(pylaState.combatSkillMax).toBe(30);
+    expect(pylaState.toleranceSkillLevel).toBe(9);
+    expect(pylaState.liveTolerances).toEqual({ Blight: 150, Daze: 140 });
+
+    const arataxState = parsed.roster.titans['aratax'];
+    expect(arataxState.level).toBe(45);
+    expect(arataxState.empowerment).toBe(2);
+    expect(arataxState.skillLevel).toBe(15);
+    expect(arataxState.skillMax).toBe(20);
   });
 });

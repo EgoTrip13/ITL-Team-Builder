@@ -55,7 +55,7 @@ export function TitanPairingCard({
             name={titan.name}
             rarity={titan.rarity}
             size="lg"
-            levelBadge={state.liveLevel}
+            levelBadge={state.level ?? state.liveLevel}
           />
           <div>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -89,6 +89,21 @@ export function TitanPairingCard({
                 <Star className="h-2.5 w-2.5 fill-[#d75cfb] text-[#d75cfb]" />
                 {state.awakening}★
               </span>
+              {(state.level ?? state.liveLevel) != null && (
+                <span className="tabular-nums rounded bg-[#16273f] px-1.5 py-0.5 text-[10px] font-bold text-[#8ce8ed] ring-1 ring-[#59c3c9]/25">
+                  Lv {state.level ?? state.liveLevel}
+                </span>
+              )}
+              {state.skillLevel != null && (
+                <span className="tabular-nums rounded bg-[#16273f] px-1.5 py-0.5 text-[10px] font-bold text-[#e5e5c7] ring-1 ring-[#d6bb63]/25">
+                  Sk {state.skillLevel}/{state.skillMax ?? 20}
+                </span>
+              )}
+              {state.empowerment != null && state.empowerment > 0 && (
+                <span className="tabular-nums rounded bg-[#ffdd6e]/15 px-1.5 py-0.5 text-[10px] font-bold text-[#ffdd6e]">
+                  Emp +{state.empowerment}
+                </span>
+              )}
             </div>
           </div>
         </div>
@@ -152,6 +167,7 @@ export function TitanPairingCard({
                   name={pair.titan.name}
                   rarity={pair.titan.rarity}
                   size="sm"
+                  levelBadge={pair.state.level ?? pair.state.liveLevel}
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-1">
@@ -166,8 +182,22 @@ export function TitanPairingCard({
                     → <strong className="text-white">{pair.bondedToInvokerName}</strong>{' '}
                     <span className="text-[#9aabbf]">({pair.bondedToInvokerFaction})</span>
                   </div>
-                  <div className="truncate text-[10px] text-[#9aabbf]">
-                    {pair.reasons[1] ?? pair.reasons[0]}
+                  <div className="tabular-nums truncate text-[10px] text-[#9aabbf]">
+                    {[
+                      (pair.state.level ?? pair.state.liveLevel) != null
+                        ? `Lv ${pair.state.level ?? pair.state.liveLevel}`
+                        : null,
+                      pair.state.skillLevel != null
+                        ? `Sk ${pair.state.skillLevel}/${pair.state.skillMax ?? 20}`
+                        : null,
+                      pair.state.empowerment && pair.state.empowerment > 0
+                        ? `Emp +${pair.state.empowerment}`
+                        : null,
+                    ]
+                      .filter(Boolean)
+                      .join(' • ') ||
+                      pair.reasons[1] ||
+                      pair.reasons[0]}
                   </div>
                 </div>
               </div>

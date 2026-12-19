@@ -2,6 +2,7 @@ import type {
   BoundPassiveType,
   BuiltTier,
   CombatTag,
+  CorruptionType,
   Element,
   Faction,
   ImportedProfile,
@@ -36,13 +37,20 @@ interface RawLambCharacter {
   role?: string | null;
 }
 
+interface RawLambSkillLevel {
+  kind?: string;
+  level?: number;
+}
+
 interface RawLambHero {
   heroId?: number;
   character?: RawLambCharacter;
   rank?: number;
   level?: number;
+  maxLevel?: number;
   awakeLevel?: number;
   power?: number;
+  skillLevels?: RawLambSkillLevel[];
   stats?: {
     health?: number;
     attack?: number;
@@ -51,6 +59,18 @@ interface RawLambHero {
     criticalRate?: number;
     increaseHealingDone?: number;
     increaseShieldsDone?: number;
+    blightTolerance?: number;
+    dazeTolerance?: number;
+    fatigueTolerance?: number;
+    crushTolerance?: number;
+    bloodRotTolerance?: number;
+    manaShockTolerance?: number;
+    frostTolerance?: number;
+    mindFogTolerance?: number;
+    nightmareTolerance?: number;
+    atrophyTolerance?: number;
+    manaBurnTolerance?: number;
+    paralysisTolerance?: number;
   };
 }
 
@@ -59,8 +79,10 @@ interface RawLambTitan {
   character?: RawLambCharacter;
   rank?: number;
   level?: number;
+  maxLevel?: number;
   empowerment?: number;
   power?: number;
+  skillLevels?: RawLambSkillLevel[];
   boundEffect?: {
     stat?: string;
   };
@@ -199,6 +221,111 @@ function mapBoundPassive(stat?: string): BoundPassiveType {
   }
 }
 
+const LAMB_TOLERANCE_KEY_MAP: ReadonlyArray<
+  [keyof NonNullable<RawLambHero['stats']>, CorruptionType]
+> = [
+  ['blightTolerance', 'Blight'],
+  ['dazeTolerance', 'Daze'],
+  ['fatigueTolerance', 'Fatigue'],
+  ['crushTolerance', 'Crush'],
+  ['bloodRotTolerance', 'Bloodrot'],
+  ['manaShockTolerance', 'Mana Shock'],
+  ['frostTolerance', 'Frost'],
+  ['mindFogTolerance', 'Mindfog'],
+  ['nightmareTolerance', 'Nightmare'],
+  ['atrophyTolerance', 'Atrophy'],
+  ['manaBurnTolerance', 'Manaburn'],
+  ['paralysisTolerance', 'Paralysis'],
+];
+
+const HERO_COMBAT_SKILL_KINDS = new Set([
+  'ActiveSkill1',
+  'ActiveSkill2',
+  'ActiveSkill3',
+  'Ultimate',
+  'Combo',
+]);
+
+const HERO_TOLERANCE_SKILL_KINDS = new Set(['Tolerance1', 'Tolerance2']);
+
+const TITAN_SKILL_KINDS = new Set([
+  'ActiveSkill1',
+  'ActiveSkill2',
+  'Combo',
+  'AnimaIn',
+]);
+
+function extractLiveTolerances(
+  stats?: RawLambHero['stats']
+): Partial<Record<CorruptionType, number>> {
+  const result: Partial<Record<CorruptionType, number>> = {};
+  if (!stats) return result;
+  for (const [key, corruption] of LAMB_TOLERANCE_KEY_MAP) {
+    const raw = stats[key];
+    if (typeof raw === 'number' && Number.isFinite(raw) && raw > 0) {
+      // LAMB stores tolerance as a ratio (0.5 = 50%, 1.5 = 150%), guard if already > 3
+      const pct = raw <= 3 ? Math.round(raw * 100) : Math.round(raw);
+      if (pct > 0) {
+        result[corruption] = Math.min(300, pct);
+      }
+    }
+  }
+  return result;
+}
+
+function extractHeroSkillTotals(skillLevels?: RawLambSkillLevel[]): {
+  combatSkillLevel?: number;
+  combatSkillMax?: number;
+  toleranceSkillLevel?: number;
+} {
+  if (!Array.isArray(skillLevels) || skillLevels.length === 0) {
+    return {};
+  }
+  let combatSum = 0;
+  let combatCount = 0;
+  let tolSum = 0;
+  let tolCount = 0;
+  for (const s of skillLevels) {
+    const kind = s?.kind ?? '';
+    const lvl = Math.max(0, Math.min(10, Math.round(Number(s?.level ?? 0))));
+    if (HERO_COMBAT_SKILL_KINDS.has(kind)) {
+      combatSum += lvl;
+      combatCount++;
+    } else if (HERO_TOLERANCE_SKILL_KINDS.has(kind)) {
+      tolSum += lvl;
+      tolCount++;
+    }
+  }
+  return {
+    combatSkillLevel: combatCount > 0 ? combatSum : undefined,
+    combatSkillMax: combatCount > 0 ? Math.max(30, combatCount * 6) : undefined,
+    toleranceSkillLevel: tolCount > 0 ? tolSum : undefined,
+  };
+}
+
+function extractTitanSkillTotals(skillLevels?: RawLambSkillLevel[]): {
+  skillLevel?: number;
+  skillMax?: number;
+} {
+  if (!Array.isArray(skillLevels) || skillLevels.length === 0) {
+    return {};
+  }
+  let sum = 0;
+  let count = 0;
+  for (const s of skillLevels) {
+    const kind = s?.kind ?? '';
+    const lvl = Math.max(0, Math.min(10, Math.round(Number(s?.level ?? 0))));
+    if (TITAN_SKILL_KINDS.has(kind) || kind) {
+      sum += lvl;
+      count++;
+    }
+  }
+  return {
+    skillLevel: count > 0 ? sum : undefined,
+    skillMax: count > 0 ? Math.max(20, count * 5) : undefined,
+  };
+}
+
 function deriveBuiltTier(hero: RawLambHero): BuiltTier {
   const level = hero.level ?? 1;
   const rank = hero.rank ?? 1;
@@ -288,6 +415,9 @@ function synthesizeInvoker(hero: RawLambHero, slug: string): Invoker {
       ? ['Critical Rate', 'Accuracy']
       : ['Critical Damage', 'Critical Rate'];
 
+  const liveTolerances = extractLiveTolerances(hero.stats);
+  const innateTolerances = Object.keys(liveTolerances) as CorruptionType[];
+
   return {
     id: `lamb_${slug}`,
     slug,
@@ -302,6 +432,7 @@ function synthesizeInvoker(hero: RawLambHero, slug: string): Invoker {
     primaryScaling,
     damageType: cls === 'Support' ? 'Magical' : 'Physical',
     tags,
+    tolerances: innateTolerances.length > 0 ? innateTolerances : undefined,
     tierGrade,
     acquisition: 'summon',
     gearProfile: {
@@ -438,11 +569,21 @@ export function parseLambPayload(
       customInvokers.push(synthesizeInvoker(hero, slug));
     }
 
+    const heroLevel = Math.min(60, Math.max(1, Math.round(hero.level ?? 1)));
+    const heroSkills = extractHeroSkillTotals(hero.skillLevels);
+    const liveTolerances = extractLiveTolerances(hero.stats);
+
     invokerRoster[invokerId] = {
       owned: true,
       awakening: Math.min(6, Math.max(0, Math.round(hero.awakeLevel ?? 0))),
       builtTier: deriveBuiltTier(hero),
-      liveLevel: hero.level ?? 1,
+      level: heroLevel,
+      combatSkillLevel: heroSkills.combatSkillLevel,
+      combatSkillMax: heroSkills.combatSkillMax,
+      toleranceSkillLevel: heroSkills.toleranceSkillLevel,
+      liveTolerances:
+        Object.keys(liveTolerances).length > 0 ? liveTolerances : undefined,
+      liveLevel: heroLevel,
       liveRank: hero.rank ?? 1,
       livePower: Math.round(hero.power ?? 0),
       liveAccuracy:
@@ -484,10 +625,18 @@ export function parseLambPayload(
       customTitans.push(synthesizeTitan(rawTit, slug));
     }
 
+    const titanLevel = Math.min(60, Math.max(1, Math.round(rawTit.level ?? 1)));
+    const titanEmp = Math.min(6, Math.max(0, Math.round(rawTit.empowerment ?? 0)));
+    const titanSkills = extractTitanSkillTotals(rawTit.skillLevels);
+
     titanRoster[titanId] = {
       owned: true,
       awakening: Math.min(6, Math.max(0, Math.round(rawTit.rank ?? 1))),
-      liveLevel: rawTit.level ?? 1,
+      level: titanLevel,
+      empowerment: titanEmp,
+      skillLevel: titanSkills.skillLevel,
+      skillMax: titanSkills.skillMax,
+      liveLevel: titanLevel,
       liveRank: rawTit.rank ?? 1,
       livePower: Math.round(rawTit.power ?? 0),
     };

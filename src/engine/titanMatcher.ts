@@ -39,6 +39,44 @@ function scoreTitanInvokerPair(
 
   let score = TITAN_GRADE_SCORE[titan.tierGrade] + state.awakening * 2.5;
 
+  // 0. Titan Level, Skills, Empowerment & Live Power investment weighting
+  const titanLevel = state.level ?? state.liveLevel;
+  if (titanLevel != null) {
+    const clampedLevel = Math.min(60, Math.max(1, titanLevel));
+    const levelDelta =
+      clampedLevel >= 30
+        ? ((clampedLevel - 30) / 30) * 18 // 0 at Lv30 -> +18 at Lv60
+        : -((30 - clampedLevel) / 29) * 16; // 0 at Lv30 -> -16 at Lv1
+    score += levelDelta;
+  }
+
+  if (state.skillLevel != null) {
+    const maxSkills = Math.max(1, state.skillMax ?? 20);
+    const ratio = Math.min(1, Math.max(0, state.skillLevel / maxSkills));
+    score += ratio * 16 - 2; // -2 at 0/20 -> +14 at 20/20
+  }
+
+  if (state.empowerment && state.empowerment > 0) {
+    score += Math.min(6, state.empowerment) * 3.5;
+  }
+
+  if (state.livePower && state.livePower > 0) {
+    score += Math.min(12, Math.round((state.livePower / 1000) * 1.1));
+  }
+
+  // Concise investment tag when level, skills, or empowerment are tracked
+  const investParts: string[] = [];
+  if (titanLevel != null) investParts.push(`Lv ${titanLevel}`);
+  if (state.skillLevel != null) {
+    investParts.push(`Skills ${state.skillLevel}/${state.skillMax ?? 20}`);
+  }
+  if (state.empowerment && state.empowerment > 0) {
+    investParts.push(`Emp +${state.empowerment}`);
+  }
+  if (investParts.length > 0) {
+    reasons.push(investParts.join(' • '));
+  }
+
   // 1. Faction lock vs Universal Guardian Dragon
   if (titan.faction === inv.faction) {
     score += 14;

@@ -15,6 +15,7 @@ import { buildGearChecklist } from './gearAdvisor';
 import { evaluateHardRules, type HardRuleEvaluation } from './hardRules';
 import { detectMissingPieces } from './missingPieces';
 import { matchTeamTitans } from './titanMatcher';
+import { evaluateToleranceFit, type ToleranceEvaluation } from './tolerances';
 import { resolveEncounterContext } from '../utils/dungeonStages';
 
 const GRADE_BASE_SCORE: Record<TierGrade, number> = {
@@ -45,11 +46,31 @@ export function computeInvestmentScore(
     state.awakening * 3.2 +
     (state.awakening >= 4 ? 3 : 0) +
     (state.awakening >= 6 ? 4 : 0);
+
+  // Continuous Invoker Level curve (Lv 1 -> -12, Lv 40 -> 0, Lv 60 -> +14)
+  const effectiveLevel =
+    state.level ??
+    state.liveLevel ??
+    (state.builtTier === 'maxed' ? 60 : state.builtTier === 'mid' ? 45 : 20);
+  const clampedLevel = Math.min(60, Math.max(1, effectiveLevel));
+  const levelBonus =
+    clampedLevel >= 40
+      ? ((clampedLevel - 40) / 20) * 14
+      : -((40 - clampedLevel) / 39) * 12;
+
+  // Combat Skill investment bonus (Active 1-3, Ultimate, Combo: 0/30 -> -4, 30/30 -> +18)
+  let skillBonus = 0;
+  if (state.combatSkillLevel != null) {
+    const maxSkills = Math.max(1, state.combatSkillMax ?? 30);
+    const ratio = Math.min(1, Math.max(0, state.combatSkillLevel / maxSkills));
+    skillBonus = ratio * 22 - 4;
+  }
+
   // When imported from a live LAMB box, smoothly reward genuinely built/geared power
   const livePowerBonus = state.livePower
     ? Math.min(20, Math.round((state.livePower / 1000) * 1.35))
     : 0;
-  return scaled + awakeningBonus + livePowerBonus;
+  return scaled + awakeningBonus + levelBonus + skillBonus + livePowerBonus;
 }
 
 interface PreparedCandidate {
@@ -57,6 +78,7 @@ interface PreparedCandidate {
   state: OwnedInvokerState;
   pinned: boolean;
   hardEval: HardRuleEvaluation;
+  tolEval: ToleranceEvaluation;
   investmentScore: number;
   prioritySoloScore: number;
   soloTotal: number;
@@ -109,7 +131,7 @@ function scoreTeamCombination(
 
   for (let i = 0; i < members.length; i++) {
     const m = members[i];
-    hardRules += m.hardEval.scoreDelta;
+    hardRules += m.hardEval.scoreDelta + m.tolEval.scoreDelta;
     tierInvestment += m.investmentScore;
 
     const inv = m.invoker;
@@ -319,7 +341,10 @@ function buildSlotReasons(
   candidate: PreparedCandidate,
   encounter: Encounter
 ): string[] {
-  const reasons: string[] = [...candidate.hardEval.reasons];
+  const reasons: string[] = [
+    ...candidate.hardEval.reasons,
+    ...candidate.tolEval.reasons,
+  ];
   const inv = candidate.invoker;
 
   // Encounter priority matches
@@ -341,8 +366,20 @@ function buildSlotReasons(
     reasons.push(`Brings ${keyTags.slice(0, 3).join(' + ')}`);
   }
 
-  // Investment highlight
-  if (candidate.state.builtTier === 'maxed') {
+  // Level, Skill & Investment highlight
+  const effectiveLevel = candidate.state.level ?? candidate.state.liveLevel;
+  const skillLvl = candidate.state.combatSkillLevel;
+  const skillMax = candidate.state.combatSkillMax ?? 30;
+  if (
+    (effectiveLevel != null && effectiveLevel >= 55) ||
+    (skillLvl != null && skillLvl >= Math.round(skillMax * 0.7))
+  ) {
+    const parts: string[] = [];
+    if (effectiveLevel != null) parts.push(`Lv ${effectiveLevel}`);
+    if (skillLvl != null) parts.push(`Skills ${skillLvl}/${skillMax}`);
+    if (candidate.state.awakening > 0) parts.push(`${candidate.state.awakening}★`);
+    reasons.push(`High investment (${parts.join(' • ')})`);
+  } else if (candidate.state.builtTier === 'maxed') {
     reasons.push(
       `Maxed investment (${candidate.state.awakening}★) boosts real combat output`
     );
@@ -393,15 +430,18 @@ export function solveTeam(request: EngineRequest): EngineResult {
     const hardEval = evaluateHardRules(inv, encounter, activeElement);
     if (hardEval.disqualified) continue;
 
+    const tolEval = evaluateToleranceFit(inv, state, encounter, stage?.toleranceMod);
     const investmentScore = computeInvestmentScore(inv, state, encounter);
     const prioritySoloScore = evaluatePrioritySolo(inv, encounter);
-    const soloTotal = investmentScore + hardEval.scoreDelta + prioritySoloScore;
+    const soloTotal =
+      investmentScore + hardEval.scoreDelta + tolEval.scoreDelta + prioritySoloScore;
 
     allEligible.push({
       invoker: inv,
       state,
       pinned: pinnedSet.has(inv.id),
       hardEval,
+      tolEval,
       investmentScore,
       prioritySoloScore,
       soloTotal,
@@ -435,7 +475,13 @@ export function solveTeam(request: EngineRequest): EngineResult {
       titanRecommendation: null,
       titanPairings: [],
       backupSwaps: [],
-      missingPieces: detectMissingPieces([], encounter, request.invokers, request.roster),
+      missingPieces: detectMissingPieces(
+        [],
+        encounter,
+        request.invokers,
+        request.roster,
+        stage?.toleranceMod
+      ),
       coveredTags: [],
       combinationsEvaluated: 0,
       candidatePoolSize: 0,
@@ -455,9 +501,10 @@ export function solveTeam(request: EngineRequest): EngineResult {
       roleLabel: getSlotRoleLabel(c.invoker),
       individualScore: Math.round(c.soloTotal),
       reasons: buildSlotReasons(c, encounter),
-      warnings: c.hardEval.warnings,
+      warnings: [...c.hardEval.warnings, ...c.tolEval.warnings],
       pinned: c.pinned,
       gearChecklist: buildGearChecklist(c.invoker, c.state, encounter, request.gearRules),
+      toleranceSummary: c.tolEval.summary,
     }));
 
     const { primary: titanRec, pairings: titanPairings } = matchTeamTitans(
@@ -490,7 +537,13 @@ export function solveTeam(request: EngineRequest): EngineResult {
       titanRecommendation: titanRec,
       titanPairings,
       backupSwaps: [],
-      missingPieces: detectMissingPieces(slots, encounter, request.invokers, request.roster),
+      missingPieces: detectMissingPieces(
+        slots,
+        encounter,
+        request.invokers,
+        request.roster,
+        stage?.toleranceMod
+      ),
       coveredTags: scored.coveredTags,
       combinationsEvaluated: 1,
       candidatePoolSize: allEligible.length,
@@ -562,9 +615,10 @@ export function solveTeam(request: EngineRequest): EngineResult {
     roleLabel: getSlotRoleLabel(c.invoker),
     individualScore: Math.round(c.soloTotal),
     reasons: buildSlotReasons(c, encounter),
-    warnings: c.hardEval.warnings,
+    warnings: [...c.hardEval.warnings, ...c.tolEval.warnings],
     pinned: c.pinned,
     gearChecklist: buildGearChecklist(c.invoker, c.state, encounter, request.gearRules),
+    toleranceSummary: c.tolEval.summary,
   }));
 
   // Stage 3: Team-wide Faction-Legal Titan Pairing
@@ -638,7 +692,8 @@ export function solveTeam(request: EngineRequest): EngineResult {
     recommendedSlots,
     encounter,
     request.invokers,
-    request.roster
+    request.roster,
+    stage?.toleranceMod
   );
 
   return {

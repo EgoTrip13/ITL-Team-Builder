@@ -102,7 +102,7 @@ export function SlotCard({
               name={invoker.name}
               rarity={invoker.rarity}
               size="md"
-              levelBadge={state.liveLevel}
+              levelBadge={state.level ?? state.liveLevel}
             />
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-1.5">
@@ -148,6 +148,35 @@ export function SlotCard({
                     {state.builtTier}
                   </span>
                 )}
+                {state.combatSkillLevel != null && (
+                  <span
+                    title="Combat skill upgrades (Active 1–3, Ultimate, Combo)"
+                    className="tabular-nums rounded bg-[#16273f] px-1.5 py-0.2 text-[10px] font-bold text-[#8ce8ed] ring-1 ring-[#59c3c9]/25"
+                  >
+                    Sk {state.combatSkillLevel}/{state.combatSkillMax ?? 30}
+                  </span>
+                )}
+                {slot.toleranceSummary && (
+                  <span
+                    title={slot.toleranceSummary.entries
+                      .map(
+                        (e) =>
+                          `${e.corruption}: ${e.unitTolerancePct}% (${e.stageModPct >= 0 ? '+' : ''}${e.stageModPct}% stage = ${e.effectiveTolerancePct}%)`
+                      )
+                      .join(' • ')}
+                    className={`tabular-nums rounded px-1.5 py-0.2 text-[10px] font-bold ${
+                      slot.toleranceSummary.matchedCount ===
+                      slot.toleranceSummary.requiredCount
+                        ? 'bg-[#7ad36a]/18 text-[#9be88d] ring-1 ring-[#7ad36a]/35'
+                        : slot.toleranceSummary.matchedCount > 0
+                        ? 'bg-[#ffdd6e]/15 text-[#ffe89a] ring-1 ring-[#d6bb63]/35'
+                        : 'bg-[#f05d56]/15 text-[#ff9b96] ring-1 ring-[#f05d56]/35'
+                    }`}
+                  >
+                    {slot.toleranceSummary.matchedCount}/
+                    {slot.toleranceSummary.requiredCount} Tol
+                  </span>
+                )}
               </div>
             </div>
           </div>
@@ -180,6 +209,13 @@ export function SlotCard({
                   )}
                 </div>
                 <div className="truncate text-[9px] text-[#c7d4e6]">
+                  {(titanPairing.state.level ?? titanPairing.state.liveLevel) !=
+                    null && (
+                    <span className="tabular-nums font-bold text-[#8ce8ed]">
+                      Lv {titanPairing.state.level ?? titanPairing.state.liveLevel}{' '}
+                      •{' '}
+                    </span>
+                  )}
                   {titanPairing.titan.universal
                     ? 'Universal Dragon'
                     : titanPairing.titan.faction}{' '}

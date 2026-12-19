@@ -5,6 +5,7 @@ import invokersData from '../data/invokers.json';
 import titansData from '../data/titans.json';
 import type {
   BuiltTier,
+  CorruptionType,
   Encounter,
   ExtendedElement,
   GearRulesDatabase,
@@ -37,6 +38,94 @@ const STORAGE_KEY = 'itl_team_builder_state_v3';
 
 export type PresetName = 'f2p' | 'midgame' | 'endgame' | 'empty';
 
+const VALID_CORRUPTIONS: ReadonlySet<CorruptionType> = new Set([
+  'Blight',
+  'Daze',
+  'Fatigue',
+  'Crush',
+  'Bloodrot',
+  'Mana Shock',
+  'Frost',
+  'Mindfog',
+  'Nightmare',
+  'Atrophy',
+  'Manaburn',
+  'Paralysis',
+]);
+
+function clampInt(val: unknown, min: number, max: number): number | undefined {
+  if (val == null || val === '') return undefined;
+  const n = Number(val);
+  if (!Number.isFinite(n)) return undefined;
+  return Math.min(max, Math.max(min, Math.round(n)));
+}
+
+function sanitizeLiveTolerances(
+  raw: unknown
+): Partial<Record<CorruptionType, number>> | undefined {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
+  const out: Partial<Record<CorruptionType, number>> = {};
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    if (!VALID_CORRUPTIONS.has(k as CorruptionType)) continue;
+    const pct = clampInt(v, 0, 300);
+    if (pct != null && pct > 0) {
+      out[k as CorruptionType] = pct;
+    }
+  }
+  return Object.keys(out).length > 0 ? out : undefined;
+}
+
+function sanitizeInvokerEntry(raw: Partial<OwnedInvokerState>): OwnedInvokerState {
+  const builtTier: BuiltTier =
+    raw.builtTier === 'unbuilt' || raw.builtTier === 'maxed'
+      ? raw.builtTier
+      : 'mid';
+  return {
+    owned: true,
+    awakening: clampInt(raw.awakening, 0, 6) ?? 0,
+    builtTier,
+    level: clampInt(raw.level ?? raw.liveLevel, 1, 60),
+    combatSkillLevel: clampInt(raw.combatSkillLevel, 0, 40),
+    combatSkillMax: clampInt(raw.combatSkillMax, 1, 40),
+    toleranceSkillLevel: clampInt(raw.toleranceSkillLevel, 0, 16),
+    liveTolerances: sanitizeLiveTolerances(raw.liveTolerances),
+    liveLevel: clampInt(raw.liveLevel, 1, 60),
+    liveRank: clampInt(raw.liveRank, 1, 6),
+    livePower: clampInt(raw.livePower, 0, 500000),
+    liveAccuracy: clampInt(raw.liveAccuracy, 0, 1000),
+    liveCritRate: clampInt(raw.liveCritRate, 0, 300),
+  };
+}
+
+function sanitizeTitanEntry(raw: Partial<OwnedTitanState>): OwnedTitanState {
+  return {
+    owned: true,
+    awakening: clampInt(raw.awakening, 0, 6) ?? 0,
+    level: clampInt(raw.level ?? raw.liveLevel, 1, 60),
+    empowerment: clampInt(raw.empowerment, 0, 6),
+    skillLevel: clampInt(raw.skillLevel, 0, 30),
+    skillMax: clampInt(raw.skillMax, 1, 30),
+    liveLevel: clampInt(raw.liveLevel, 1, 60),
+    liveRank: clampInt(raw.liveRank, 1, 6),
+    livePower: clampInt(raw.livePower, 0, 500000),
+  };
+}
+
+function defaultStatsForTier(builtTier: BuiltTier): {
+  level: number;
+  combatSkillLevel: number;
+  combatSkillMax: number;
+  toleranceSkillLevel: number;
+} {
+  if (builtTier === 'maxed') {
+    return { level: 60, combatSkillLevel: 25, combatSkillMax: 30, toleranceSkillLevel: 8 };
+  }
+  if (builtTier === 'mid') {
+    return { level: 45, combatSkillLevel: 14, combatSkillMax: 30, toleranceSkillLevel: 4 };
+  }
+  return { level: 20, combatSkillLevel: 2, combatSkillMax: 30, toleranceSkillLevel: 0 };
+}
+
 export function buildPresetRoster(preset: PresetName): UserRoster {
   const invokers: Record<string, OwnedInvokerState> = {};
   const titans: Record<string, OwnedTitanState> = {};
@@ -47,10 +136,25 @@ export function buildPresetRoster(preset: PresetName): UserRoster {
 
   if (preset === 'endgame') {
     for (const inv of INVOKERS) {
-      invokers[inv.id] = { owned: true, awakening: 6, builtTier: 'maxed' };
+      invokers[inv.id] = {
+        owned: true,
+        awakening: 6,
+        builtTier: 'maxed',
+        level: 60,
+        combatSkillLevel: 30,
+        combatSkillMax: 30,
+        toleranceSkillLevel: 12,
+      };
     }
     for (const t of TITANS) {
-      titans[t.id] = { owned: true, awakening: 5 };
+      titans[t.id] = {
+        owned: true,
+        awakening: 5,
+        level: 60,
+        empowerment: 3,
+        skillLevel: 18,
+        skillMax: 20,
+      };
     }
     return { invokers, titans };
   }
@@ -74,12 +178,12 @@ export function buildPresetRoster(preset: PresetName): UserRoster {
       ['bastrel', 3, 'unbuilt'],
     ];
     for (const [id, awakening, builtTier] of f2pUnits) {
-      invokers[id] = { owned: true, awakening, builtTier };
+      invokers[id] = { owned: true, awakening, builtTier, ...defaultStatsForTier(builtTier) };
     }
-    titans['litria'] = { owned: true, awakening: 3 };
-    titans['aratax'] = { owned: true, awakening: 3 };
-    titans['eldathir'] = { owned: true, awakening: 3 };
-    titans['visciant'] = { owned: true, awakening: 2 };
+    titans['litria'] = { owned: true, awakening: 3, level: 40, empowerment: 1, skillLevel: 10, skillMax: 20 };
+    titans['aratax'] = { owned: true, awakening: 3, level: 40, empowerment: 1, skillLevel: 12, skillMax: 20 };
+    titans['eldathir'] = { owned: true, awakening: 3, level: 35, empowerment: 0, skillLevel: 8, skillMax: 20 };
+    titans['visciant'] = { owned: true, awakening: 2, level: 25, empowerment: 0, skillLevel: 4, skillMax: 20 };
     return { invokers, titans };
   }
 
@@ -111,15 +215,15 @@ export function buildPresetRoster(preset: PresetName): UserRoster {
     ['kera', 3, 'mid'],
   ];
   for (const [id, awakening, builtTier] of midUnits) {
-    invokers[id] = { owned: true, awakening, builtTier };
+    invokers[id] = { owned: true, awakening, builtTier, ...defaultStatsForTier(builtTier) };
   }
-  titans['litria'] = { owned: true, awakening: 4 };
-  titans['aratax'] = { owned: true, awakening: 4 };
-  titans['reltalis'] = { owned: true, awakening: 2 };
-  titans['visciant'] = { owned: true, awakening: 3 };
-  titans['baggodal'] = { owned: true, awakening: 2 };
-  titans['eldathir'] = { owned: true, awakening: 3 };
-  titans['cindrake'] = { owned: true, awakening: 1 };
+  titans['litria'] = { owned: true, awakening: 4, level: 50, empowerment: 2, skillLevel: 14, skillMax: 20 };
+  titans['aratax'] = { owned: true, awakening: 4, level: 50, empowerment: 1, skillLevel: 14, skillMax: 20 };
+  titans['reltalis'] = { owned: true, awakening: 2, level: 30, empowerment: 0, skillLevel: 6, skillMax: 20 };
+  titans['visciant'] = { owned: true, awakening: 3, level: 40, empowerment: 1, skillLevel: 10, skillMax: 20 };
+  titans['baggodal'] = { owned: true, awakening: 2, level: 30, empowerment: 0, skillLevel: 6, skillMax: 20 };
+  titans['eldathir'] = { owned: true, awakening: 3, level: 40, empowerment: 1, skillLevel: 10, skillMax: 20 };
+  titans['cindrake'] = { owned: true, awakening: 1, level: 20, empowerment: 0, skillLevel: 3, skillMax: 20 };
 
   return { invokers, titans };
 }
@@ -175,8 +279,20 @@ function loadInitialState(): PersistedState {
               iconUrl: sanitizeMediaPath(t.iconUrl),
             }))
           : [];
+        const safeInvokers: Record<string, OwnedInvokerState> = {};
+        for (const [id, val] of Object.entries(parsed.roster.invokers)) {
+          if (val && typeof val === 'object' && val.owned !== false) {
+            safeInvokers[id] = sanitizeInvokerEntry(val);
+          }
+        }
+        const safeTitans: Record<string, OwnedTitanState> = {};
+        for (const [id, val] of Object.entries(parsed.roster.titans)) {
+          if (val && typeof val === 'object' && val.owned !== false) {
+            safeTitans[id] = sanitizeTitanEntry(val);
+          }
+        }
         return {
-          roster: parsed.roster,
+          roster: { invokers: safeInvokers, titans: safeTitans },
           selectedEncounterId: encounterId,
           selectedStageByEncounter: parsed.selectedStageByEncounter ?? {},
           activeElement:
@@ -312,6 +428,9 @@ export function useRosterStore() {
             owned: true,
             awakening: existing?.awakening ?? 2,
             builtTier: existing?.builtTier ?? 'mid',
+            level: existing?.level ?? 45,
+            combatSkillLevel: existing?.combatSkillLevel ?? 12,
+            combatSkillMax: existing?.combatSkillMax ?? 30,
           },
         },
       };
@@ -350,21 +469,46 @@ export function useRosterStore() {
         ...prev,
         titans: {
           ...prev.titans,
-          [id]: { owned: true, awakening: existing?.awakening ?? 1 },
+          [id]: {
+            owned: true,
+            awakening: existing?.awakening ?? 1,
+            level: existing?.level ?? 35,
+            skillLevel: existing?.skillLevel ?? 8,
+            skillMax: existing?.skillMax ?? 20,
+          },
         },
       };
     });
   }, []);
 
-  const updateTitanAwakening = useCallback((id: string, awakening: number) => {
-    setRoster((prev) => ({
-      ...prev,
-      titans: {
-        ...prev.titans,
-        [id]: { owned: true, awakening },
-      },
-    }));
-  }, []);
+  const updateTitanState = useCallback(
+    (id: string, patch: Partial<OwnedTitanState>) => {
+      setRoster((prev) => {
+        const current = prev.titans[id] ?? {
+          owned: true,
+          awakening: 1,
+          level: 35,
+          skillLevel: 8,
+          skillMax: 20,
+        };
+        return {
+          ...prev,
+          titans: {
+            ...prev.titans,
+            [id]: { ...current, ...patch, owned: true },
+          },
+        };
+      });
+    },
+    []
+  );
+
+  const updateTitanAwakening = useCallback(
+    (id: string, awakening: number) => {
+      updateTitanState(id, { awakening });
+    },
+    [updateTitanState]
+  );
 
   const applyPreset = useCallback((preset: PresetName) => {
     setRoster(buildPresetRoster(preset));
@@ -529,14 +673,7 @@ export function useRosterStore() {
             if (val && typeof val === 'object') {
               const v = val as Partial<OwnedInvokerState>;
               if (v.owned !== false) {
-                validInv[id] = {
-                  owned: true,
-                  awakening: Math.min(6, Math.max(0, Number(v.awakening ?? 0))),
-                  builtTier:
-                    v.builtTier === 'unbuilt' || v.builtTier === 'maxed'
-                      ? v.builtTier
-                      : 'mid',
-                };
+                validInv[id] = sanitizeInvokerEntry(v);
               }
             }
           }
@@ -547,10 +684,7 @@ export function useRosterStore() {
               if (val && typeof val === 'object') {
                 const v = val as Partial<OwnedTitanState>;
                 if (v.owned !== false) {
-                  validTit[id] = {
-                    owned: true,
-                    awakening: Math.min(6, Math.max(0, Number(v.awakening ?? 0))),
-                  };
+                  validTit[id] = sanitizeTitanEntry(v);
                 }
               }
             }
@@ -604,6 +738,7 @@ export function useRosterStore() {
     updateInvokerState,
     toggleTitanOwned,
     updateTitanAwakening,
+    updateTitanState,
     applyPreset,
     syncFromLambLink,
     refreshLambLink,

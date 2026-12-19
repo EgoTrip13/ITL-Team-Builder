@@ -54,10 +54,10 @@ export function TeamOutput({
 
   const { breakdown } = result;
   const layerChips = [
-    { label: 'Hard/Elem', val: breakdown.hardRules },
+    { label: 'Rules/Tol', val: breakdown.hardRules },
     { label: 'Balance', val: breakdown.roleBalance },
     { label: 'Synergy', val: breakdown.debuffSynergy },
-    { label: 'Invest', val: breakdown.tierInvestment },
+    { label: 'Lv/Skills', val: breakdown.tierInvestment },
     { label: 'Titan', val: breakdown.titanSynergy },
   ];
 

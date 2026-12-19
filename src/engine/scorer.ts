@@ -288,7 +288,8 @@ function scoreTeamCombination(
 
 function selectCandidatePool(
   eligible: PreparedCandidate[],
-  teamSize: number
+  teamSize: number,
+  toleranceMod?: number
 ): PreparedCandidate[] {
   const MAX_POOL = teamSize === 5 ? 22 : 26;
   if (eligible.length <= MAX_POOL) return eligible;
@@ -308,8 +309,39 @@ function selectCandidatePool(
     if (c.pinned) addCandidate(c);
   }
 
-  // 2. Role-stratified top picks to guarantee balanced coverage
+  // 1b. On high-tolerance stages (Stage 11+, toleranceMod < 0), reserve class-stratified slots
+  // for Tolerance-matched Invokers so they are never crowded out of large LAMB boxes
   const bySolo = [...eligible].sort((a, b) => b.soloTotal - a.soloTotal);
+  if (toleranceMod != null && toleranceMod < 0) {
+    const tolMatched = eligible
+      .filter((c) => (c.tolEval.summary?.matchedCount ?? 0) > 0)
+      .sort((a, b) => {
+        const mDiff =
+          (b.tolEval.summary?.matchedCount ?? 0) -
+          (a.tolEval.summary?.matchedCount ?? 0);
+        if (mDiff !== 0) return mDiff;
+        return b.soloTotal - a.soloTotal;
+      });
+
+    const tolQuotas: Record<string, number> = {
+      Tank: 2,
+      'Melee Attacker': 3,
+      'Ranged Attacker': 3,
+      Support: 3,
+    };
+    for (const [cls, limit] of Object.entries(tolQuotas)) {
+      let added = 0;
+      for (const c of tolMatched) {
+        if (c.invoker.class === cls) {
+          addCandidate(c);
+          added++;
+          if (added >= limit) break;
+        }
+      }
+    }
+  }
+
+  // 2. Role-stratified top picks to guarantee balanced coverage
   const quotas: Record<string, number> = {
     Tank: 4,
     'Melee Attacker': 6,
@@ -487,8 +519,8 @@ export function solveTeam(request: EngineRequest): EngineResult {
       candidatePoolSize: 0,
       elapsedMs: elapsedNow(),
       insufficientRosterMessage: encounter.requiredElement
-        ? `No owned ${encounter.requiredElement} Invokers available for ${encounter.name}. Toggle more ${encounter.requiredElement} Invokers in your Roster.`
-        : 'No owned Invokers available. Add Invokers in Step 1 or load a Demo Box preset.',
+        ? `No owned ${encounter.requiredElement} Invokers available for ${encounter.name}. Paste your Look At My Box link above or toggle ${encounter.requiredElement} Invokers in My Roster Box.`
+        : 'Your roster box is empty. Paste your Look At My Box link above (Hub → My Box) or toggle owned Invokers in My Roster Box to generate a team.',
     };
   }
 
@@ -557,7 +589,7 @@ export function solveTeam(request: EngineRequest): EngineResult {
   }
 
   // Stage 1: Build candidate pool
-  const pool = selectCandidatePool(allEligible, teamSize);
+  const pool = selectCandidatePool(allEligible, teamSize, stage?.toleranceMod);
   const pinnedMembers = pool.filter((c) => c.pinned).slice(0, teamSize);
   const freePool = pool.filter((c) => !c.pinned);
   const slotsToFill = teamSize - pinnedMembers.length;

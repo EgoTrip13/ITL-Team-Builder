@@ -307,7 +307,7 @@ function loadInitialState(): PersistedState {
     // Ignore storage read errors and fall back to default preset
   }
   return {
-    roster: buildPresetRoster('midgame'),
+    roster: buildPresetRoster('empty'),
     selectedEncounterId: 'relic_ulgorim',
     selectedStageByEncounter: {},
     activeElement: getTodaysBossElement('clan_sedula'),
@@ -523,6 +523,10 @@ export function useRosterStore() {
     setBannedInvokerIds([]);
     setBannedTitanIds([]);
   }, []);
+
+  const clearRoster = useCallback(() => {
+    applyPreset('empty');
+  }, [applyPreset]);
 
   const syncFromLambLink = useCallback(async (input: string) => {
     setIsSyncingLamb(true);
@@ -755,6 +759,7 @@ export function useRosterStore() {
     updateTitanAwakening,
     updateTitanState,
     applyPreset,
+    clearRoster,
     syncFromLambLink,
     refreshLambLink,
     clearImportedProfile,

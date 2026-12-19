@@ -91,46 +91,69 @@ export function evaluateToleranceFit(
     };
   });
 
+  const matchedEntries = entries.filter((e) => e.matched);
+  const matchedCount = matchedEntries.length;
+  const requiredCount = entries.length;
+
   let scoreDelta = 0;
 
-  for (const entry of entries) {
-    if (stageModPct > 0) {
-      // Early stages (Stages 1-9) provide a positive Tolerance buffer: mild bonus for matches, no penalty
+  if (stageModPct > 0) {
+    // Early stages (Stages 1-9) provide a positive Tolerance buffer: mild bonus for matches, no penalty
+    for (const entry of entries) {
       if (entry.matched) {
-        const gentleBonus = Math.max(1.5, 4.5 - stageModPct * 0.04);
+        const gentleBonus = Math.max(2, 5 - stageModPct * 0.04);
         scoreDelta += gentleBonus;
       }
-    } else if (stageModPct === 0) {
-      // Midpoint (Stage 10): clear reward for matching Tolerances
+    }
+  } else if (stageModPct === 0) {
+    // Midpoint (Stage 10): solid reward for matching Tolerances
+    for (const entry of entries) {
       if (entry.matched) {
         const extra = Math.min(4, Math.max(0, (entry.unitTolerancePct - 50) * 0.04));
-        scoreDelta += 6 + extra;
+        scoreDelta += 8 + extra;
       } else {
-        scoreDelta -= 1.5;
+        scoreDelta -= 2;
       }
-    } else {
-      // High stages (Stages 11-20, -10% to -100%): progressive pressure scaling
-      const pressure = Math.abs(stageModPct);
-      const severity = Math.min(1, pressure / 100);
+    }
+  } else if (stageModPct > -60) {
+    // Mid-High stages (Stages 11-15, -10% to -50%): clear progressive Tolerance scaling
+    const severity = Math.min(1, Math.abs(stageModPct) / 50);
+    for (const entry of entries) {
       if (entry.matched) {
         if (entry.effectiveTolerancePct >= 0) {
-          // Fully counters the negative stage modifier
-          const surplus = Math.min(4, Math.max(0, entry.effectiveTolerancePct * 0.06));
-          scoreDelta += 7 + severity * 10 + surplus;
+          const surplus = Math.min(5, Math.max(0, entry.effectiveTolerancePct * 0.06));
+          scoreDelta += 12 + severity * 12 + surplus;
         } else {
-          // Partial coverage: better than 0%, still under stage pressure
-          scoreDelta += 3 + severity * 5;
+          scoreDelta += 5 + severity * 6;
         }
       } else {
-        // 0% Tolerance on a negative-tolerance stage
-        scoreDelta -= 2 + severity * 7;
+        scoreDelta -= 5 + severity * 10;
+      }
+    }
+  } else {
+    // High-End stages (Stages 16-20, -60% to -100%): heavy Tolerance enforcement
+    const highSeverity = Math.min(1, (Math.abs(stageModPct) - 60) / 40);
+    if (matchedCount === 0) {
+      // Zero boss Tolerances on Stage 16-20: steep -55 (Stg 16) to -95 (Stg 20) vulnerability penalty
+      // Still eligible as a fallback if the user's box lacks enough Tolerance units to form a full squad
+      scoreDelta = -(55 + highSeverity * 40);
+    } else {
+      for (const entry of entries) {
+        if (entry.matched) {
+          if (entry.effectiveTolerancePct >= 0) {
+            const surplus = Math.min(6, Math.max(0, entry.effectiveTolerancePct * 0.08));
+            scoreDelta += 26 + highSeverity * 12 + surplus;
+          } else {
+            scoreDelta += 13 + highSeverity * 6;
+          }
+        } else {
+          // 1/2 matched unit still stays positive while clearly favoring 2/2 matched units
+          scoreDelta -= 8 + highSeverity * 6;
+        }
       }
     }
   }
 
-  const matchedEntries = entries.filter((e) => e.matched);
-  const matchedCount = matchedEntries.length;
-  const requiredCount = entries.length;
   const roundedDelta = Math.round(scoreDelta);
 
   const reasons: string[] = [];

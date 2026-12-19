@@ -549,12 +549,60 @@ describe('ITL Team Builder 5-Layer Scoring Engine', () => {
     expect(s1Match.scoreDelta).toBeLessThanOrEqual(8);
     expect(s1Miss.scoreDelta).toBe(0);
 
-    // Stage 20 (-100% mod): large positive swing for 2/2 matched vs penalty for 0/2
+    // Stage 16 (-60% mod): steep -55 penalty on 0/2 units, strong bonus on 2/2 matched
+    const s16Match = evaluateToleranceFit(pyla, maxedTolState, ulgorim, -60);
+    const s16Miss = evaluateToleranceFit(pyla, zeroTolState, ulgorim, -60);
+    expect(s16Match.scoreDelta).toBeGreaterThanOrEqual(50);
+    expect(s16Miss.scoreDelta).toBeLessThanOrEqual(-55);
+
+    // Stage 20 (-100% mod): -95 penalty on 0/2 units, massive +75+ bonus on 2/2 maxed
     const s20Match = evaluateToleranceFit(pyla, maxedTolState, ulgorim, -100);
     const s20Miss = evaluateToleranceFit(pyla, zeroTolState, ulgorim, -100);
-    expect(s20Match.scoreDelta).toBeGreaterThanOrEqual(30);
-    expect(s20Miss.scoreDelta).toBeLessThanOrEqual(-14);
+    expect(s20Match.scoreDelta).toBeGreaterThanOrEqual(75);
+    expect(s20Miss.scoreDelta).toBeLessThanOrEqual(-95);
     expect(s20Miss.warnings.length).toBeGreaterThan(0);
+  });
+
+  it('v0.2.2 Stage 16+ Team Selection: strongly fills Stage 18/20 teams with Tolerance-matched Invokers while allowing fallback when scarce', () => {
+    const allIds = invokers.map((i) => i.id);
+    const fullRoster = makeRoster(allIds, { awakening: 5, builtTier: 'maxed' });
+
+    // Full 54-Invoker box on Ulgorim Stage 20 (-100% Blight / Daze):
+    // Every selected Invoker should have at least 1 matching boss Tolerance!
+    const s20Full = solveTeam({
+      encounterId: 'relic_ulgorim',
+      stageId: 'stage_20',
+      roster: fullRoster,
+      pinnedInvokerIds: [],
+      bannedInvokerIds: [],
+      invokers,
+      titans,
+      encounters,
+      gearRules,
+    });
+    expect(s20Full.team).toHaveLength(5);
+    const matchedSlots = s20Full.team.filter(
+      (s) => (s.toleranceSummary?.matchedCount ?? 0) >= 1
+    ).length;
+    expect(matchedSlots).toBe(5);
+
+    // Small box with only 5 owned Invokers (mostly 0/2 Tolerance) still builds a full 5-unit fallback team
+    const smallRoster = makeRoster(
+      ['ruthos', 'almea', 'droviss', 'hasuna', 'pyla'],
+      { awakening: 4, builtTier: 'maxed' }
+    );
+    const s20Fallback = solveTeam({
+      encounterId: 'relic_ulgorim',
+      stageId: 'stage_20',
+      roster: smallRoster,
+      pinnedInvokerIds: [],
+      bannedInvokerIds: [],
+      invokers,
+      titans,
+      encounters,
+      gearRules,
+    });
+    expect(s20Fallback.team).toHaveLength(5);
   });
 
   it('v0.2.0 Titan Levels, Skills & Empowerment: built Lv 45 skilled Titan outscores unleveled Lv 1 Titan of same faction', () => {

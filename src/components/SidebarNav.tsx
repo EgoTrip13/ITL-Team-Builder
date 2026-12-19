@@ -7,10 +7,10 @@ import {
   ShieldCheck,
   Sparkles,
   Swords,
+  Trash2,
   Users,
   X,
 } from 'lucide-react';
-import type { PresetName } from '../store/useRosterStore';
 import type {
   Encounter,
   EncounterMode,
@@ -38,7 +38,7 @@ interface SidebarNavProps {
   isSyncingLamb: boolean;
   onRefreshLamb: () => Promise<void>;
   onClearProfile: () => void;
-  onApplyPreset: (preset: PresetName) => void;
+  onClearRoster: () => void;
   onOpenImportExport: () => void;
   onOpenPrivacy: () => void;
   mobileOpen: boolean;
@@ -72,7 +72,7 @@ export function SidebarNav({
   isSyncingLamb,
   onRefreshLamb,
   onClearProfile,
-  onApplyPreset,
+  onClearRoster,
   onOpenImportExport,
   onOpenPrivacy,
   mobileOpen,
@@ -326,29 +326,16 @@ export function SidebarNav({
         )}
 
         <div className="flex items-center gap-1.5">
-          <label className="sr-only" htmlFor="preset-select">
-            Load preset box
-          </label>
-          <select
-            id="preset-select"
-            defaultValue=""
-            onChange={(e) => {
-              const val = e.target.value as PresetName | '';
-              if (val) {
-                onApplyPreset(val);
-                e.target.value = '';
-              }
-            }}
-            className="min-w-0 flex-1 rounded-lg border border-[#20374f] bg-[#0e1a2c] px-2 py-1.5 text-[11px] font-semibold text-[#e5e5c7] transition hover:border-[#3b5a8c] focus:border-[#ffdd6e] focus:outline-none"
+          <button
+            type="button"
+            disabled={ownedInvokerCount === 0 && ownedTitanCount === 0}
+            onClick={onClearRoster}
+            title="Clear all owned Invokers and Titans from your box"
+            className="inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#20374f] bg-[#0e1a2c] px-2.5 py-1.5 text-[11px] font-semibold text-[#c7d4e6] transition hover:border-[#f05d56]/55 hover:bg-[#f05d56]/12 hover:text-[#ff9b96] disabled:cursor-not-allowed disabled:opacity-45"
           >
-            <option value="" disabled>
-              Load Preset Box…
-            </option>
-            <option value="f2p">F2P Starter Box</option>
-            <option value="midgame">Mid-Game Box</option>
-            <option value="endgame">Endgame Full Box</option>
-            <option value="empty">Clear All Owned</option>
-          </select>
+            <Trash2 className="h-3 w-3 shrink-0" />
+            Clear Roster
+          </button>
 
           <button
             type="button"

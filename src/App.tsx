@@ -68,7 +68,7 @@ export default function App() {
         isSyncingLamb={store.isSyncingLamb}
         onRefreshLamb={store.refreshLambLink}
         onClearProfile={store.clearImportedProfile}
-        onApplyPreset={store.applyPreset}
+        onClearRoster={store.clearRoster}
         onOpenImportExport={() => setImportExportOpen(true)}
         onOpenPrivacy={() => setPrivacyOpen(true)}
         mobileOpen={mobileMenuOpen}

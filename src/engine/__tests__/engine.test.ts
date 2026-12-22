@@ -46,11 +46,12 @@ function makeRoster(
 
 describe('ITL Team Builder 5-Layer Scoring Engine', () => {
   it('Assets: every canonical Invoker and Titan defines a local WebP portrait icon path', () => {
-    expect(invokers.length).toBe(54);
-    expect(titans.length).toBe(17);
+    expect(invokers.length).toBe(221);
+    expect(titans.length).toBe(45);
 
     for (const inv of invokers) {
       expect(inv.iconUrl).toBe(`/icons/invokers/${inv.id}.webp`);
+      expect(['Tank', 'Melee Attacker', 'Ranged Attacker', 'Support']).toContain(inv.class);
     }
 
     for (const titan of titans) {
@@ -118,9 +119,9 @@ describe('ITL Team Builder 5-Layer Scoring Engine', () => {
   it('Layer B (Role Balance): enforces balanced core (Tank + Melee + Ranged + Support/Healer) over 4 raw DPS in Campaign', () => {
     const roster = makeRoster([
       'marilla',
-      'gurgos',
+      'roxxi-gumm',
       'ardell',
-      'walron',
+      'kalix',
       'ruthos',
       'droviss',
     ]);
@@ -296,7 +297,7 @@ describe('ITL Team Builder 5-Layer Scoring Engine', () => {
   });
 
   it('Missing Piece Alerts: flags missing Cleanse on Sorgott and recommends accessible F2P/fusion Invokers', () => {
-    const roster = makeRoster(['ballus', 'droviss', 'pyla', 'braith', 'rebelle']);
+    const roster = makeRoster(['ballus', 'droviss', 'pyla', 'braith', 'kalix']);
     const res = solveTeam({
       encounterId: 'clan_sorgott',
       roster,
@@ -318,7 +319,7 @@ describe('ITL Team Builder 5-Layer Scoring Engine', () => {
     ).toBe(true);
   });
 
-  it('Performance Benchmark: solves full 54-Invoker canonical roster on 5-slot boss in under 150ms', () => {
+  it('Performance Benchmark: solves full 221-Invoker canonical roster on 5-slot boss in under 150ms', () => {
     const allIds = invokers.map((i) => i.id);
     const allTitanIds = titans.map((t) => t.id);
 
@@ -366,16 +367,27 @@ describe('ITL Team Builder 5-Layer Scoring Engine', () => {
           character: { name: 'Ballus the Bull', shortName: 'Ballus', characterUrl: '/invokers/lightseekers/ballus-the-bull/', rarity: 'Rare', element: 'Fire', class: 'Tank', faction: 'Lightseekers' },
           level: 50, rank: 5, awakeLevel: 4, power: 7119, stats: { accuracy: 82, criticalRate: 0.13 },
         },
-        // Non-curated Legendary hero (should synthesize dynamically)
+        // Canonical Legendary hero already in full catalog (matches directly)
         {
           character: { name: 'Elder King Thalbrennar', shortName: 'Thalbrennar', portraitUrl: '/media/abcdef1234567890.webp', characterUrl: '/invokers/stonehearts/elder-king-thalbrennar/', rarity: 'Legendary', element: 'Wind', class: 'MeleeAttacker', faction: 'Stonehearts' },
           level: 60, rank: 6, awakeLevel: 4, power: 15790, stats: { accuracy: 88, criticalRate: 0.27 },
         },
+        // Unreleased / future hero not in static catalog (should synthesize dynamically)
+        {
+          character: { name: 'Chrono Vanguard Zephyra', shortName: 'Zephyra', portraitUrl: '/media/abcdef1234567891.webp', characterUrl: '/invokers/eldrin/chrono-vanguard-zephyra/', rarity: 'Legendary', element: 'Wind', class: 'RangedAttacker', faction: 'Eldrin' },
+          level: 60, rank: 6, awakeLevel: 5, power: 16200, stats: { accuracy: 145, criticalRate: 0.32 },
+        },
       ],
       titans: [
+        // Canonical Titan already in catalog
         {
           character: { name: 'Bragnott', shortName: 'Bragnott', portraitUrl: '/media/bragnott12345678.webp', characterUrl: '/titans/stonehearts/bragnott/', rarity: 'Epic', faction: 'Stonehearts', role: 'Damage' },
           level: 40, rank: 4, power: 8281, boundEffect: { stat: 'comboSpeed' },
+        },
+        // Unreleased / future Titan (should synthesize dynamically)
+        {
+          character: { name: 'Astraloth', shortName: 'Astraloth', portraitUrl: '/media/astraloth1234567.webp', characterUrl: '/titans/magi/astraloth/', rarity: 'Legendary', faction: 'Magi', role: 'Damage' },
+          level: 45, rank: 5, power: 9500, boundEffect: { stat: 'comboSpeed' },
         },
       ],
     };
@@ -386,14 +398,17 @@ describe('ITL Team Builder 5-Layer Scoring Engine', () => {
     expect('shareSlug' in parsed.profile).toBe(false);
     // External tracking avatar URL must be stripped
     expect(parsed.profile.avatarUrl).toBeNull();
-    expect(parsed.matchedBaseInvokers).toBe(1);
+    expect(parsed.matchedBaseInvokers).toBe(2);
     expect(parsed.addedDynamicInvokers).toBe(1);
+    expect(parsed.matchedBaseTitans).toBe(1);
+    expect(parsed.addedDynamicTitans).toBe(1);
     expect(parsed.roster.invokers['ballus'].livePower).toBe(7119);
     expect(parsed.roster.invokers['ballus'].awakening).toBe(4);
     expect(parsed.roster.invokers['ballus'].builtTier).toBe('mid');
-    expect(parsed.roster.invokers['lamb_elder-king-thalbrennar'].builtTier).toBe('maxed');
+    expect(parsed.roster.invokers['elder-king-thalbrennar'].builtTier).toBe('maxed');
+    expect(parsed.roster.invokers['lamb_chrono-vanguard-zephyra'].builtTier).toBe('maxed');
     expect(parsed.customTitans[0].boundPassive).toBe('Combo SPD Bonus');
-    expect(parsed.customTitans[0].faction).toBe('Stonehearts');
+    expect(parsed.customTitans[0].faction).toBe('Magi');
   });
 
   it('Privacy & Security Sanitizers: blocks unsafe URLs, prototype pollution, and control characters', () => {

@@ -8,7 +8,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, 'dist');
 const PORT = Number(process.env.PORT || 3000);
 const HOST = '0.0.0.0';
-const APP_VERSION = 'v0.3.0 Beta';
+const APP_VERSION = 'v0.3.2 Beta';
 
 const SAFE_LAMB_SLUG_RE = /^\/api\/lamb\/([a-zA-Z0-9_-]{4,80})\/?$/;
 const SAFE_MEDIA_FILE_RE = /^\/media\/([a-fA-F0-9]{16,128}\.(?:webp|png|jpe?g))$/;
@@ -40,10 +40,9 @@ const BASE_SECURITY_HEADERS = {
     "worker-src 'self' blob:",
     "object-src 'none'",
     "base-uri 'none'",
-    "frame-ancestors 'none'",
+    "frame-ancestors https://www.appbx.org https://appbx.org",
     "form-action 'self'",
   ].join('; '),
-  'X-Frame-Options': 'DENY',
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'no-referrer',
   'Permissions-Policy': 'camera=(), geolocation=(), microphone=(), payment=(), usb=()',
@@ -165,14 +164,21 @@ const server = http.createServer(async (req, res) => {
   // Privacy-hardened /api/lamb/:slug proxy
   if (pathname.startsWith('/api/lamb/')) {
     const fetchMetaHeaders = {
-      Vary: 'Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site',
+      Vary: 'Origin, Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site',
       'Cache-Control': 'no-store',
     };
 
-    const site = req.headers['sec-fetch-site'];
-    if (typeof site === 'string' && site !== 'same-origin' && site !== 'none') {
-      sendJson(res, 403, { error: 'Cross-site access denied' }, fetchMetaHeaders);
-      return;
+    // Allow same-origin fetches even when framed inside https://www.appbx.org
+    // (framed contexts send Sec-Fetch-Site: same-site/cross-site, whereas true cross-origin
+    // browser requests send a mismatched Origin header)
+    const origin = req.headers['origin'];
+    const host = req.headers['host'];
+    if (typeof origin === 'string' && host) {
+      const allowedOrigins = new Set([`https://${host}`, `http://${host}`]);
+      if (!allowedOrigins.has(origin)) {
+        sendJson(res, 403, { error: 'Cross-origin access denied' }, fetchMetaHeaders);
+        return;
+      }
     }
 
     if (isRateLimited(req)) {

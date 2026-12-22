@@ -8,7 +8,29 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, 'dist');
 const PORT = Number(process.env.PORT || 3000);
 const HOST = '0.0.0.0';
-const APP_VERSION = 'v0.3.0 Beta';
+const APP_VERSION = 'v0.3.1 Beta';
+
+// Compute exact SHA-256 CSP hash for our known inline frame-guard script in dist/index.html
+// (handles LF on Linux/Railway and CRLF on Windows without needing 'unsafe-inline')
+function computeFrameGuardScriptHash() {
+  try {
+    const html = fs.readFileSync(path.join(DIST_DIR, 'index.html'), 'utf8');
+    const re = /<script>([\s\S]*?)<\/script>/gi;
+    let match;
+    while ((match = re.exec(html)) !== null) {
+      const body = match[1];
+      if (body.includes('https://www.appbx.org/run-itl.html')) {
+        const digest = crypto.createHash('sha256').update(body, 'utf8').digest('base64');
+        return `'sha256-${digest}'`;
+      }
+    }
+  } catch {
+    // Ignore when dist/index.html is not yet built
+  }
+  return '';
+}
+
+const FRAME_GUARD_SCRIPT_HASH = computeFrameGuardScriptHash();
 
 const SAFE_LAMB_SLUG_RE = /^\/api\/lamb\/([a-zA-Z0-9_-]{4,80})\/?$/;
 const SAFE_MEDIA_FILE_RE = /^\/media\/([a-fA-F0-9]{16,128}\.(?:webp|png|jpe?g))$/;
@@ -32,7 +54,7 @@ const BASE_SECURITY_HEADERS = {
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
   'Content-Security-Policy': [
     "default-src 'self'",
-    "script-src 'self'",
+    FRAME_GUARD_SCRIPT_HASH ? `script-src 'self' ${FRAME_GUARD_SCRIPT_HASH}` : "script-src 'self'",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
     "font-src 'self'",
@@ -40,10 +62,9 @@ const BASE_SECURITY_HEADERS = {
     "worker-src 'self' blob:",
     "object-src 'none'",
     "base-uri 'none'",
-    "frame-ancestors 'none'",
+    "frame-ancestors 'self' https://www.appbx.org https://appbx.org",
     "form-action 'self'",
   ].join('; '),
-  'X-Frame-Options': 'DENY',
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'no-referrer',
   'Permissions-Policy': 'camera=(), geolocation=(), microphone=(), payment=(), usb=()',
@@ -165,14 +186,21 @@ const server = http.createServer(async (req, res) => {
   // Privacy-hardened /api/lamb/:slug proxy
   if (pathname.startsWith('/api/lamb/')) {
     const fetchMetaHeaders = {
-      Vary: 'Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site',
+      Vary: 'Origin, Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site',
       'Cache-Control': 'no-store',
     };
 
-    const site = req.headers['sec-fetch-site'];
-    if (typeof site === 'string' && site !== 'same-origin' && site !== 'none') {
-      sendJson(res, 403, { error: 'Cross-site access denied' }, fetchMetaHeaders);
-      return;
+    // Allow same-origin requests even when this app runs inside the https://www.appbx.org iframe
+    // (browsers mark ancestor-cross-site iframe fetches as Sec-Fetch-Site: cross-site,
+    // while true cross-origin browser requests send a mismatched Origin header and get blocked by CORS)
+    const origin = req.headers['origin'];
+    const host = req.headers['host'];
+    if (typeof origin === 'string' && host) {
+      const allowedOrigins = new Set([`https://${host}`, `http://${host}`]);
+      if (!allowedOrigins.has(origin)) {
+        sendJson(res, 403, { error: 'Cross-origin access denied' }, fetchMetaHeaders);
+        return;
+      }
     }
 
     if (isRateLimited(req)) {
